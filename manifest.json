@@ -1,0 +1,18 @@
+{
+  "name": "Daggerheart 幻境卡牌手冊",
+  "short_name": "DH 幻境手冊",
+  "description": "Daggerheart 繁體中文 394 張卡牌 3D 扇形手牌區與圖鑑庫",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1b22",
+  "theme_color": "#0c1b22",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Daggerheart 幻境卡牌手冊 · 3D 扇形版</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <meta name="theme-color" content="#0c1b22" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DH 幻境手冊" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;500;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 預設主題：風之詩 (Anemo / Celestial Sky) */
+      --bg-grad-1: #0d1626;
+      --bg-grad-2: #162b42;
+      --bg-grad-3: #102033;
+      --accent: #73e6cb;
+      --accent-2: #e5c687;
+      --accent-glow: rgba(115, 230, 203, 0.38);
+      --gold: #ebd096;
+      --gold-dim: rgba(235, 208, 150, 0.35);
+      --card-bg: linear-gradient(155deg, rgba(24, 38, 60, 0.92), rgba(13, 21, 36, 0.96));
+      --card-border: rgba(235, 208, 150, 0.48);
+      --panel-bg: rgba(13, 22, 38, 0.78);
+      --text-main: #f4f1ea;
+      --text-sub: #c6d0df;
+      --text-muted: #8ea0b8;
+      --particle-color: 115, 230, 203;
+      --app-font: 'Kaisei Decol', 'Noto Serif TC', serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --card-w: 256px;
+      --card-h: 376px;
+    }
+
+    /* 五大元素奇幻主題 */
+    body[data-theme="anemo"] {
+      --bg-grad-1: #0c1b22; --bg-grad-2: #14363d; --bg-grad-3: #0b1824;
+      --accent: #6ce8ca; --accent-2: #ebd096; --accent-glow: rgba(108, 232, 202, 0.4);
+      --gold: #ebd096; --card-bg: linear-gradient(155deg, rgba(19, 44, 52, 0.93), rgba(10, 21, 29, 0.97));
+      --card-border: rgba(108, 232, 202, 0.45); --particle-color: 108, 232, 202;
+    }
+    body[data-theme="hydro"] {
+      --bg-grad-1: #0a1428; --bg-grad-2: #132c52; --bg-grad-3: #091224;
+      --accent: #66b8ff; --accent-2: #f0d599; --accent-glow: rgba(102, 184, 255, 0.42);
+      --gold: #f0d599; --card-bg: linear-gradient(155deg, rgba(18, 37, 68, 0.93), rgba(9, 19, 36, 0.97));
+      --card-border: rgba(102, 184, 255, 0.48); --particle-color: 102, 184, 255;
+    }
+    body[data-theme="electro"] {
+      --bg-grad-1: #160e2a; --bg-grad-2: #2d184d; --bg-grad-3: #120b24;
+      --accent: #c58cff; --accent-2: #f2cf88; --accent-glow: rgba(197, 140, 255, 0.42);
+      --gold: #f2cf88; --card-bg: linear-gradient(155deg, rgba(40, 22, 68, 0.93), rgba(18, 10, 34, 0.97));
+      --card-border: rgba(197, 140, 255, 0.48); --particle-color: 197, 140, 255;
+    }
+    body[data-theme="pyro"] {
+      --bg-grad-1: #211011; --bg-grad-2: #421d1a; --bg-grad-3: #1c0c0e;
+      --accent: #ff8a5b; --accent-2: #f5d08a; --accent-glow: rgba(255, 138, 91, 0.42);
+      --gold: #f5d08a; --card-bg: linear-gradient(155deg, rgba(58, 25, 22, 0.93), rgba(28, 12, 12, 0.97));
+      --card-border: rgba(255, 138, 91, 0.48); --particle-color: 255, 138, 91;
+    }
+    body[data-theme="geo"] {
+      --bg-grad-1: #1a1610; --bg-grad-2: #362a19; --bg-grad-3: #14110b;
+      --accent: #f3c669; --accent-2: #ffe8b3; --accent-glow: rgba(243, 198, 105, 0.4);
+      --gold: #f3c669; --card-bg: linear-gradient(155deg, rgba(48, 38, 22, 0.93), rgba(22, 17, 10, 0.97));
+      --card-border: rgba(243, 198, 105, 0.5); --particle-color: 243, 198, 105;
+    }
+
+    /* 字體切換 */
+    body[data-font="kaisei"] { --app-font: 'Kaisei Decol', 'Noto Serif TC', serif; }
+    body[data-font="serif"] { --app-font: 'Noto Serif TC', serif; }
+    body[data-font="wenkai"] { --app-font: 'LXGW WenKai TC', 'Noto Serif TC', serif; }
+    body[data-font="sans"] { --app-font: 'Noto Sans TC', system-ui, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--app-font);
+      color: var(--text-main);
+      background: linear-gradient(145deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+      transition: background 0.6s ease;
+    }
+
+    /* 奇幻動畫背景層 */
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 浮空旋轉魔法陣裝飾 */
+    .magic-circle {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(82vw, 560px);
+      height: min(82vw, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(235, 208, 150, 0.14);
+      box-shadow: 0 0 60px var(--accent-glow), inset 0 0 50px rgba(235, 208, 150, 0.08);
+      pointer-events: none;
+      z-index: 1;
+      animation: spinSlow 60s linear infinite;
+    }
+    .magic-circle::before,
+    .magic-circle::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px dashed var(--accent);
+      opacity: 0.25;
+      animation: spinReverse 40s linear infinite;
+    }
+    .magic-circle::after {
+      inset: 24%;
+      border-style: double;
+      border-color: var(--gold);
+      opacity: 0.2;
+      animation: spinSlow 30s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* 主容器 */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    /* 頂部標題與控制列 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(10, 16, 28, 0.72), transparent);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-gem {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 35%, #fff, var(--accent) 45%, transparent 80%);
+      box-shadow: 0 0 14px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-shadow: 0 0 12px var(--accent-glow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      border: 1px solid var(--gold-dim);
+      background: rgba(16, 26, 44, 0.68);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover, .icon-btn:active {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* 視圖容器 */
+    .view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* =========================
+       視圖一：3D 扇形手牌區（整合 3d-hand-deck-v2）
+       ========================= */
+    .hand-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 14px 6px;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+    .hand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(12, 20, 34, 0.6);
+      backdrop-filter: blur(6px);
+    }
+    .hand-badge strong { color: var(--accent); }
+
+    .hand-filter-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      padding: 0 14px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+    .hand-filter-bar::-webkit-scrollbar { display: none; }
+
+    .stage-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1150px;
+      perspective-origin: 50% 50%;
+      cursor: grab;
+      touch-action: pan-y;
+      overflow: hidden;
+    }
+    .stage-wrap:active { cursor: grabbing; }
+
+    .deck {
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+      transform-style: preserve-3d;
+    }
+
+    .fan-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      backface-visibility: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    /* 金色內框裝飾 */
+    .fan-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 13px;
+      border: 1px solid rgba(235, 208, 150, 0.22);
+      pointer-events: none;
+    }
+    /* 底部微弱倒影 */
+    .fan-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      height: 40%;
+      border-radius: 18px;
+      background: inherit;
+      transform: scaleY(-1);
+      opacity: 0.12;
+      filter: blur(1px);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 80%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 80%);
+      pointer-events: none;
+    }
+    .fan-card.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.8), 0 0 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .fan-card.is-tapped {
+      filter: grayscale(0.55) brightness(0.66);
+    }
+    .card-status-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.64rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(235, 208, 150, 0.7);
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .card-cat {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(235, 208, 150, 0.14);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      display: inline-block;
+    }
+    .card-rc {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(108, 232, 202, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2px 0 4px;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+    }
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(235, 208, 150, 0.22);
+      position: relative;
+      z-index: 1;
+    }
+    .card-body {
+      flex: 1;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      line-height: 1.56;
+      color: #eae6dc;
+      white-space: pre-wrap;
+      padding-right: 4px;
+      position: relative;
+      z-index: 1;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dim) transparent;
+    }
+
+    /* 底部 3D 扇形控制與拉條列 */
+    .fan-controls {
+      position: relative;
+      z-index: 10;
+      width: min(540px, calc(100% - 24px));
+      margin: 0 auto calc(74px + var(--safe-bottom));
+      background: var(--panel-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 9px 12px 11px;
+      backdrop-filter: blur(10px);
+      flex-shrink: 0;
+    }
+    .active-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .active-info {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .active-info span {
+      color: var(--text-sub);
+      font-weight: 400;
+      font-size: 0.74rem;
+      margin-left: 6px;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .q-btn {
+      font-family: var(--app-font);
+      font-size: 0.72rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .q-btn.primary {
+      border-color: var(--accent);
+      background: rgba(115, 230, 203, 0.16);
+      color: var(--accent);
+    }
+    .q-btn.danger {
+      border-color: rgba(255, 118, 117, 0.55);
+      color: #ff9f9d;
+    }
+    .slider {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+    }
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* 手牌列表模式 */
+    .hand-list-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 14px calc(92px + var(--safe-bottom));
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+    .hand-list-wrap.active {
+      display: grid;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 20px;
+      width: min(320px, 86vw);
+      border-radius: 20px;
+      border: 1px dashed var(--gold-dim);
+      background: rgba(12, 20, 34, 0.65);
+      backdrop-filter: blur(8px);
+      margin: auto;
+    }
+    .empty-state h3 { margin: 0 0 8px; color: var(--gold); font-size: 1rem; }
+    .empty-state p { font-size: 0.82rem; color: var(--text-sub); line-height: 1.55; margin: 0 0 12px; }
+
+    /* =========================
+       視圖二：圖鑑庫
+       ========================= */
+    .filter-panel {
+      padding: 8px 14px 10px;
+      background: var(--panel-bg);
+      border-bottom: 1px solid rgba(235, 208, 150, 0.2);
+      backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .search-input {
+      flex: 1;
+      background: rgba(8, 14, 24, 0.72);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-family: var(--app-font);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid rgba(235, 208, 150, 0.3);
+      background: rgba(20, 32, 52, 0.65);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.74rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+    }
+    .chip.active, .chip.is-active {
+      background: var(--accent);
+      color: #0b1622;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .subfilter-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .select-mini {
+      background: rgba(8, 14, 24, 0.78);
+      border: 1px solid rgba(235, 208, 150, 0.32);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-family: var(--app-font);
+    }
+    .lib-count { margin-left: auto; font-size: 0.74rem; color: var(--gold); }
+
+    .library-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px calc(92px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      align-content: start;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mini-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(235, 208, 150, 0.32);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .mini-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .mini-card-desc {
+      font-size: 0.78rem;
+      line-height: 1.52;
+      color: var(--text-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+    .mini-card-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .card-act-btn {
+      flex: 1;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.74rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+    }
+    .card-act-btn.primary { border-color: var(--accent); background: rgba(115, 230, 203, 0.16); color: var(--accent); }
+    .card-act-btn.danger { border-color: rgba(255, 118, 117, 0.5); color: #ff9f9d; }
+
+    /* 右下角浮動切換按鈕 */
+    .fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 40;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, var(--accent), #1b3848 80%);
+      color: #07131a;
+      font-weight: 700;
+      font-family: var(--app-font);
+      font-size: 0.82rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45), 0 0 18px var(--accent-glow);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease;
+    }
+    .fab:active { transform: scale(0.94); }
+
+    /* 彈窗（設定 / 詳情） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 18, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(94vw, 440px);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .theme-btn {
+      border: 1px solid var(--gold-dim);
+      background: rgba(255,255,255,0.06);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: var(--app-font);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .theme-btn.active { border-color: var(--accent); background: rgba(115, 230, 203, 0.16); color: var(--accent); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 22, 36, 0.94);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 480px) {
+      :root {
+        --card-w: 214px;
+        --card-h: 320px;
+      }
+      .card-title { font-size: 1.04rem; }
+      .card-body { font-size: 0.76rem; line-height: 1.48; }
+      .fan-controls { margin-bottom: calc(68px + var(--safe-bottom)); }
+    }
+  </style>
+</head>
+<body data-theme="anemo" data-font="kaisei">
+  <canvas id="magic-canvas"></canvas>
+  <div class="magic-circle"></div>
+
+  <div class="app-shell">
+    <!-- 頂部列 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-gem"></div>
+        <div class="brand-title">Daggerheart 幻境手冊</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-toggle-hand-mode" title="切換扇形/列表">☰ 列表</button>
+        <button class="icon-btn" id="btn-open-settings" title="主題與字體">✦ 外觀</button>
+      </div>
+    </header>
+
+    <!-- 視圖一：預設主頁（3D 扇形手牌區） -->
+    <section id="view-hand" class="view active">
+      <div class="hand-status-bar">
+        <div class="hand-badge">已裝備手牌：<strong id="hand-count">0</strong> 張</div>
+        <div class="hand-badge">總庫藏：<strong id="total-count">0</strong> 張</div>
+      </div>
+
+      <!-- 手牌分類篩選列 -->
+      <nav class="hand-filter-bar" id="hand-filter-bar"></nav>
+
+      <!-- 3D 扇形舞台 -->
+      <main class="stage-wrap" id="fan-stage">
+        <div class="deck" id="fan-deck"></div>
+      </main>
+
+      <!-- 列表檢視 -->
+      <div class="hand-list-wrap" id="hand-list-wrap"></div>
+
+      <!-- 底部 3D 扇形控制與拉條 -->
+      <footer class="fan-controls" id="fan-controls">
+        <div class="active-row">
+          <div class="active-info" id="active-info">—</div>
+          <div class="quick-actions">
+            <button class="q-btn" id="btn-fan-detail">詳情</button>
+            <button class="q-btn primary" id="btn-fan-tap">標記已用</button>
+            <button class="q-btn danger" id="btn-fan-remove">放回</button>
+          </div>
+        </div>
+        <input type="range" id="fan-scrubber" class="slider" min="0" max="0" step="0.01" value="0" />
+      </footer>
+    </section>
+
+    <!-- 視圖二：圖鑑庫 -->
+    <section id="view-library" class="view">
+      <div class="filter-panel">
+        <div class="search-row">
+          <input type="search" id="search-input" class="search-input" placeholder="搜尋卡牌名稱、效果、領域、種族…" />
+        </div>
+        <div class="chip-scroll" id="category-chips"></div>
+        <div class="subfilter-row">
+          <select id="group-filter" class="select-mini">
+            <option value="">全部領域 / 所屬</option>
+          </select>
+          <select id="level-filter" class="select-mini">
+            <option value="">全部等級 / 位階</option>
+          </select>
+          <span class="lib-count" id="lib-count">0 張</span>
+        </div>
+      </div>
+      <div class="library-grid" id="library-grid"></div>
+    </section>
+  </div>
+
+  <!-- 右下角浮球切換 -->
+  <button class="fab" id="fab-switch">✦ 圖鑑庫</button>
+
+  <!-- 外觀設定與資料管理彈窗 -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>✦ 幻境視覺與資料管理</span>
+        <button class="icon-btn" id="btn-close-settings">✕</button>
+      </div>
+
+      <div style="font-size:0.82rem;color:var(--gold);margin-bottom:6px;">元素配色主題</div>
+      <div class="theme-grid" id="theme-grid">
+        <button class="theme-btn" data-theme="anemo"><span class="dot" style="background:#6ce8ca"></span>風之詩 (翠青)</button>
+        <button class="theme-btn" data-theme="hydro"><span class="dot" style="background:#66b8ff"></span>水之鏡 (蔚藍)</button>
+        <button class="theme-btn" data-theme="electro"><span class="dot" style="background:#c58cff"></span>雷之鳴 (暮紫)</button>
+        <button class="theme-btn" data-theme="pyro"><span class="dot" style="background:#ff8a5b"></span>火之炎 (緋紅)</button>
+        <button class="theme-btn" data-theme="geo"><span class="dot" style="background:#f3c669"></span>岩之契 (曜金)</button>
+      </div>
+
+      <div style="font-size:0.82rem;color:var(--gold);margin-bottom:6px;">字體風格</div>
+      <div class="theme-grid" id="font-grid">
+        <button class="theme-btn" data-font="kaisei">Kaisei Decol（預設）</button>
+        <button class="theme-btn" data-font="serif">思源宋體 (Serif)</button>
+        <button class="theme-btn" data-font="wenkai">霞鶩文楷 (手寫感)</button>
+        <button class="theme-btn" data-font="sans">思源黑體 (清晰)</button>
+      </div>
+
+      <div style="font-size:0.82rem;color:var(--gold);margin:12px 0 8px;">手牌匯出 / 匯入（JSON）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="icon-btn" id="btn-export-json">⬇ 匯出手牌 JSON</button>
+        <label class="icon-btn" style="cursor:pointer;">
+          ⬆ 匯入手牌 JSON
+          <input type="file" id="input-import-json" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button class="icon-btn" id="btn-reset-used">↻ 重置所有「已使用」</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 單卡詳情彈窗 -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-box" id="detail-content"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* 已內建 Daggerheart_内置卡包_繁體中文 394 張卡牌資料 */
+    const ALL_CARDS = [{"id":"1","category":"職業","name":"吟遊詩人","group":"優雅 / 典籍","sub":"","meta":"","rc":"","desc":"鼓舞人心： 每場遊戏一次，描述你如何将團隊凝聚在一起，并為你自己和你的每個盟友提供一個鼓舞骰。在 1 級時，你的鼓舞骰是 d6。玩家可以花費鼓舞骰進行投擲，将骰值加入其動作擲骰、反應擲骰、傷害擲骰中，或者清除等同於擲骰結果數值的壓力點。在每場遊戏結束時，清除所有未使用的鼓舞骰。\n在 5 級時，你的鼓舞骰增加到 d8。"},{"id":"2","category":"職業","name":"德魯伊","group":"賢者 / 奧術","sub":"","meta":"","rc":"","desc":"野獸形態： 標記 1 壓力點，即可魔法般變形成野獸形態列表中的一種生物，其位階必須等於或低於你的位階。你可以随時解除此形态。\n變身後，你無法使用武器或施展領域卡上的法術，但你仍然可以使用你擁有的其他特性或能力。你在變身前施展的法術保持激活狀态，并持續其正常持續時間，你也可以正常说話和交流。此外，你獲得該野獸形態的特性，将它們的閃避加值加入你的閃避值，并使用其指定的属性進行攻擊。当你处於野獸形態時，你的护甲成為你身體的一部分，你像往常一样標記護甲槽；当你解除野獸形態時，那些標記的護甲槽仍然保持標記狀态。如果你標記了最後一個生命點，将自動解除此形态。\n荒野恩澤： 你可以随意施展涉及自然的無害、微妙效果——比如随心所欲地讓花朵快速生長、召喚一陣微風或点燃營火。"},{"id":"3","category":"職業","name":"守護者","group":"勇氣 / 利刃","sub":"","meta":"","rc":"","desc":"勢不可挡： 每長休一次，你可以進入 「勢不可挡」 狀态，你将獲得一個威勢骰。在1級時，你的威勢骰是一個 d4。将它放在角色卡指定位置，初始点數面朝上為 1。每当你進行傷害擲骰并至少造成1生命點的傷害時，威勢骰的点數增加1。当骰值超過其最大值，或当前場景結束時， 「勢不可挡」 狀态終止，威勢骰被移除。在5級時，你的威勢骰提升為 d6。升級時保留当前骰点。\n处於 「勢不可挡」 狀态時，你獲得下列效果：\n- 所受物理傷害等級降低一級。\n- 将威勢骰当前点數加到你的傷害骰結果中。\n- 你免疫 「束縛」 或 「脆弱」 狀态。"},{"id":"4","category":"職業","name":"遊俠","group":"骸骨 / 賢者","sub":"","meta":"","rc":"","desc":"遊俠专注： 花費 1 希望點并对一個目標進行攻擊。成功時，造成你攻擊的正常傷害，并暫時将攻擊目標設為你的 「专注」 目標。在該效果持續期間，或你将 「专注」 轉移至其他生物之前，你对 「专注」 目標獲得下列增益：\n- 你精準地判斷目標所在的方位。\n- 当你对目標造成傷害時，其必須標記 1 壓力點。\n- 当你对目標攻擊失敗時，你可以結束遊俠专注效果并重新擲你的二元骰。"},{"id":"5","category":"職業","name":"遊蕩者","group":"午夜 / 優雅","sub":"","meta":"","rc":"","desc":"隱匿無踪： 任何時候当你处於 「隱藏」 狀态時，改為处於 「隱匿」 狀态。除了 「隱藏」 狀态的好处之外，当你处於 「隱匿」 狀态時，如果一個敵人移動到能看到你的位置時，只要你保持靜止就不會被看到。「隱匿」 狀态保持到你進行攻擊或在敵人的視線內結束移動為止。\n隱匿偷袭： 当你处於 「隱匿」 狀态下攻擊成功，或者当一名盟友在你的目標近戰範圍內時攻擊成功，你的傷害擲骰額外增加等同於你位階的 d6 骰子數量。"},{"id":"6","category":"職業","name":"神使","group":"輝耀 / 勇氣","sub":"","meta":"","rc":"","desc":"虔信骰： 在每場遊戏开始時，擲与你的子職業施法属性等量的d4，并将其放置在你角色卡上的指定位置。這些是你的虔信骰。你可以花費任意數量的虔信骰來帮助自己或一名遠距離範圍內的盟友。你可以使用虔信骰的骰值來減少受到的傷害，在擲骰完成後增加到擲骰結果中，或者獲得等同於骰值的希望點。在每場遊戏結束時，清除所有未使用的虔信骰。"},{"id":"7","category":"職業","name":"術士","group":"奧術 / 午夜","sub":"","meta":"","rc":"","desc":"奧術感应： 你可以在近距離範圍內感知魔法個體和物品的存在。\n次級幻術： 進行一次施法擲骰（10）。成功時，你在近距離範圍內創造一個不超過自身大小的次級視覺幻象。該幻象对处於近距離範圍或更遠距離的觀察者而言足以亂真。\n引导原力： 每長休一次，你可以将一张領域卡從你的配置中放入你的寶庫，并選擇下列選項之一：\n- 獲得等同於卡牌等級的希望點。\n- 增强一個造成傷害的法術，你的傷害擲骰獲得等同於卡牌等級兩倍的加值。"},{"id":"8","category":"職業","name":"戰士","group":"利刃 / 骸骨","sub":"","meta":"","rc":"","desc":"借機攻擊： 如果近戰範圍內的敵人試圖離开該範圍，你可以使用你選擇的属性進行一次反應擲骰，对抗其難度。成功時選擇一個效果，關鍵成功時選擇兩個：\n- 敵人只能原地不動。\n- 你对敵人造成相当於你主武器傷害的傷害。\n- 你随敵人一同移動。\n战鬥专訓： 裝备武器時，你忽略其負荷。当你造成物理傷害時，你的傷害擲骰獲得等同於你等級的加值。"},{"id":"9","category":"職業","name":"法師","group":"典籍 / 輝耀","sub":"","meta":"","rc":"","desc":"魔法伎俩： 你可以随意施展無害、微妙的魔法效果。例如，你可以改變物體的顏色、制造氣味、点燃蜡烛、讓小物體漂浮、照亮房間或修复小物件。\n奇异規律： 選擇一個介於 1 到 12 之間的數字。当你擲出二元骰，任意一個骰子的結果為該數字時，獲得 1 希望點或清除 1 壓力點。你可以在進行一次長休時改變這個數字。"},{"id":"10","category":"其他","name":"械靈","group":"","sub":"","meta":"","rc":"","desc":"種族\n械靈\n決定你是由誰創造以及為何目的而創造的。在創建角色時，選擇一個最符合此目的的經歷，永久獲得 +1 加值。\n械靈是具有感知能力的機械生命體，其由包括金属、木头、石头和陶土在內的多種材料構建而成，外觀可以与類人生物、動物，甚至是無生命的物體相似"},{"id":"11","category":"種族","name":"高效休整","group":"械靈","sub":"","meta":"","rc":"","desc":"当你進行短休時，你可以選擇一個長休的休整行動代替短休的休整行動。\n械靈是具有感知能力的機械生命體，其由包括金属、木头、石头和陶土在內的多種材料構建而成，外觀可以与類人生物、動物，甚至是無生命的物體相似"},{"id":"12","category":"種族","name":"鳞片保护","group":"龍人","sub":"","meta":"","rc":"","desc":"你的鳞片提供天然保护。当你受到嚴重傷害時，你可以標記 1 壓力點以少標記 1 生命點。\n龍人的外觀類似無翼的龍類，擁有類人形态和强大的元素吐息"},{"id":"13","category":"種族","name":"元素吐息","group":"龍人","sub":"","meta":"","rc":"","desc":"選擇一種元素作為你的吐息（例如電、火或冰）。你可以对鄰近範圍內的一個或一群目標使用此吐息，将其視為一種使用你的熟練度造成 d8 点魔法傷害的本能武器。\n龍人的外觀類似無翼的龍類，擁有類人形态和强大的元素吐息"},{"id":"14","category":"種族","name":"厚实皮肤","group":"矮人","sub":"","meta":"","rc":"","desc":"当你受到輕度傷害時，你可以標記 2 壓力點代替標記 1 生命點。\n矮人容易被辨識為身材矮小的類人生物，體格方正，肌肉結实，毛發濃密"},{"id":"15","category":"種族","name":"增强堅韧","group":"矮人","sub":"","meta":"","rc":"","desc":"花費 3 希望點，将受到的物理傷害減半。\n矮人容易被辨識為身材矮小的類人生物，體格方正，肌肉結实，毛發濃密"},{"id":"16","category":"種族","name":"快速反应","group":"精靈","sub":"","meta":"","rc":"","desc":"標記 1 壓力點，在反應擲骰上獲得優勢。\n精靈通常是身材高挑的類人生物，擁有尖尖的耳朵和异常敏锐的感官"},{"id":"17","category":"種族","name":"天界冥想","group":"精靈","sub":"","meta":"","rc":"","desc":"在休息期間，你可以進入冥想狀态，選擇一個額外的休整行動。\n精靈通常是身材高挑的類人生物，擁有尖尖的耳朵和异常敏锐的感官"},{"id":"18","category":"種族","name":"運氣操控者","group":"仙靈","sub":"","meta":"","rc":"","desc":"每場遊戏一次，在你或一個近距離範圍內的自愿盟友進行動作擲骰後，你可以花費 3 希望點重新擲二元骰。\n仙靈是擁有昆蟲特征的带翼人形生物"},{"id":"19","category":"種族","name":"翅膀","group":"仙靈","sub":"","meta":"","rc":"","desc":"你可以飛行。飛行時，在敵人对你進行攻擊之後，你可以標記 1 壓力點在該攻擊中閃避獲得 +2 加值。\n仙靈是擁有昆蟲特征的带翼人形生物"},{"id":"20","category":"種族","name":"跳跃","group":"羊蹄人","sub":"","meta":"","rc":"","desc":"你可以像使用正常移動一样跳跃到近距離範圍內的任何地方，讓你輕松跳過障礙物、跨越縫隙或攀爬障礙。\n羊蹄人類似於長有弯曲的角、方形瞳孔和分蹄的類人山羊"},{"id":"21","category":"種族","name":"踢擊","group":"羊蹄人","sub":"","meta":"","rc":"","desc":"当你对近戰範圍內的一個目標攻擊成功時，你可以標記 1 壓力點借力将自己踢離目標，造成額外 2d6 点傷害，并将你自己或目標擊退到鄰近範圍。\n羊蹄人類似於長有弯曲的角、方形瞳孔和分蹄的類人山羊"},{"id":"22","category":"種族","name":"冲撞","group":"費爾博格","sub":"","meta":"","rc":"","desc":"当你成功進行一次敏捷擲骰，從遠距離或極遠距離移動到一個或多個目標的近战距離內時，你可以標記 1 壓力點，对近战距離內的所有目標造成 1d12 点物理傷害。\n費爾博格是半牛半類人生物，通常以其宽阔的鼻子和長而下垂的耳朵而聞名"},{"id":"23","category":"種族","name":"堅定不移","group":"費爾博格","sub":"","meta":"","rc":"","desc":"当你本应標記 1 壓力點時，擲一個 d6。結果為 6 時，則無需標記。\n費爾博格是半牛半類人生物，通常以其宽阔的鼻子和長而下垂的耳朵而聞名"},{"id":"24","category":"種族","name":"孢菌網絡","group":"孢菌人","sub":"","meta":"","rc":"","desc":"進行一次 本能擲骰 (12)，使用你的菌丝与任何範圍的同種族成员交換信息。\n孢菌人類似人形蘑菇"},{"id":"25","category":"種族","name":"死亡連接","group":"孢菌人","sub":"","meta":"","rc":"","desc":"触摸一具最近死亡的尸體，你可以標記 1 壓力點，從尸體中提取一個与你選擇的特定情绪或感覺相關的記忆。\n孢菌人類似人形蘑菇"},{"id":"26","category":"種族","name":"龜甲","group":"龜人","sub":"","meta":"","rc":"","desc":"你的傷害閾值獲得等同於你熟練度的加值。\n龜人有著類似擬人化烏龜的外觀，擁有一副巨大而圓潤的甲壳，头部和四肢可以縮回其中"},{"id":"27","category":"種族","name":"縮壳","group":"龜人","sub":"","meta":"","rc":"","desc":"標記 1 壓力點來縮入你的龜壳中。在龜壳中時，你獲得物理傷害抗性，但動作擲骰有劣勢，并且無法移動。\n龜人有著類似擬人化烏龜的外觀，擁有一副巨大而圓潤的甲壳，头部和四肢可以縮回其中"},{"id":"28","category":"種族","name":"堅韧","group":"巨人","sub":"","meta":"","rc":"","desc":"在創建角色時，獲得一個額外的生命槽。\n巨人是高大的類人生物，肩膀宽阔，手臂修長，擁有一到三只眼睛"},{"id":"29","category":"種族","name":"長臂","group":"巨人","sub":"","meta":"","rc":"","desc":"将任何近戰範圍的武器、能力、法術或其他特性視為具有鄰近範圍。\n巨人是高大的類人生物，肩膀宽阔，手臂修長，擁有一到三只眼睛"},{"id":"30","category":"種族","name":"穩健脚步","group":"哥布林","sub":"","meta":"","rc":"","desc":"你在敏捷擲骰中忽略劣勢。\n哥布林是體型矮小的人形生物，很容易通過他們的大眼睛和巨大的薄膜狀耳朵來辨認"},{"id":"31","category":"種族","name":"危險感应","group":"哥布林","sub":"","meta":"","rc":"","desc":"每次休息一次，標記 1 壓力點，强制一個敵人重擲对你或你鄰近範圍內的盟友的攻擊。\n哥布林是體型矮小的人形生物，很容易通過他們的大眼睛和巨大的薄膜狀耳朵來辨認"},{"id":"32","category":"種族","name":"幸運使者","group":"半身人","sub":"","meta":"","rc":"","desc":"每場遊戏开始時，你隊伍中的所有人皆獲得 1 希望點。\n半身人是體型矮小的人形生物，有著毛茸茸的大脚和突出的圓形耳朵"},{"id":"33","category":"種族","name":"內在羅盤","group":"半身人","sub":"","meta":"","rc":"","desc":"当你擲出的希望骰結果為 1 時，你可以重擲此次擲骰。\n半身人是體型矮小的人形生物，有著毛茸茸的大脚和突出的圓形耳朵"},{"id":"34","category":"種族","name":"精力充沛","group":"人類","sub":"","meta":"","rc":"","desc":"角色創建時獲得一個額外的壓力槽。\n人類最容易辨識的特征是靈巧的雙手、圓圓的耳朵以及超强的耐力"},{"id":"35","category":"種族","name":"随機应變","group":"人類","sub":"","meta":"","rc":"","desc":"当你在運用某個經歷進行的擲骰失敗時，你可以標記 1 壓力點進行重擲。\n人類最容易辨識的特征是靈巧的雙手、圓圓的耳朵以及超强的耐力"},{"id":"36","category":"種族","name":"無畏","group":"魔裔","sub":"","meta":"","rc":"","desc":"当你擲出恐惧結果時，你可以標記 2 壓力點将其改為擲出希望結果。\n魔裔是擁有尖锐犬齒、尖耳朵和犄角的人形生物"},{"id":"37","category":"種族","name":"恐怖面容","group":"魔裔","sub":"","meta":"","rc":"","desc":"你在恐嚇敵意生物的擲骰中具有優勢。\n魔裔是擁有尖锐犬齒、尖耳朵和犄角的人形生物"},{"id":"38","category":"種族","name":"貓科本能","group":"貓族","sub":"","meta":"","rc":"","desc":"当你進行敏捷擲骰時，你可以花費 2 希望點來重擲你的希望骰。\n貓族是貓科人形生物，擁有可伸縮的爪子、垂直的瞳孔和高耸的三角形耳朵"},{"id":"39","category":"種族","name":"伸縮貓爪","group":"貓族","sub":"","meta":"","rc":"","desc":"進行一次敏捷擲骰來抓挠近戰範圍內的一個目標。成功時，目標暫時处於脆弱狀态。\n貓族是貓科人形生物，擁有可伸縮的爪子、垂直的瞳孔和高耸的三角形耳朵"},{"id":"40","category":"種族","name":"强壮","group":"獸人","sub":"","meta":"","rc":"","desc":"当你剩餘 1 点生命點時，以你為目標的攻擊擲骰具有劣勢。\n人形生物之一的獸人最容易辨認的特征是他們方正的面部和從下颚突出的野豬般的獠牙"},{"id":"41","category":"種族","name":"獠牙","group":"獸人","sub":"","meta":"","rc":"","desc":"当你对近戰範圍內的一個目標攻擊成功時，你可以花費 1 希望點用獠牙刺擊目標，額外造成 1d6 点傷害。\n人形生物之一的獸人最容易辨認的特征是他們方正的面部和從下颚突出的野豬般的獠牙"},{"id":"42","category":"種族","name":"兩棲","group":"蛙裔","sub":"","meta":"","rc":"","desc":"你天生能够在水下呼吸和移動。\n蛙裔形似擬人化的青蛙，突出的眼睛和蹼狀的手脚是其特征"},{"id":"43","category":"種族","name":"長舌","group":"蛙裔","sub":"","meta":"","rc":"","desc":"你可以使用你的長舌抓住近距離範圍內的物體。標記 1 壓力點，将你的舌头用作一把使用你的熟練度造成 d12 物理傷害的靈巧近战武器。\n蛙裔形似擬人化的青蛙，突出的眼睛和蹼狀的手脚是其特征"},{"id":"44","category":"種族","name":"天生攀爬者","group":"猿族","sub":"","meta":"","rc":"","desc":"你在涉及平衡和攀爬的敏捷擲骰中具有優勢。\n猿族形似長著長肢和能抓握的脚的擬人化猴子和猿類"},{"id":"45","category":"種族","name":"靈活","group":"猿族","sub":"","meta":"","rc":"","desc":"在創建角色時，閃避值獲得永久 +1 加值。\n猿族形似長著長肢和能抓握的脚的擬人化猴子和猿類"},{"id":"46","category":"社群","name":"高城之民","group":"","sub":"高人一等","meta":"","rc":"","desc":"你在与貴族交際、議價或利用你的声譽來達到目的的擲骰中具有優勢。\n作為高城之民的一分子，意味著你在充滿優雅、奢華和極具声望的上流社會中生活"},{"id":"47","category":"社群","name":"博識之民","group":"","sub":"博覽群書","meta":"","rc":"","desc":"你在關於重要人物或地点的歷史、文化和政治的擲骰中具有優勢。\n作為博識之民的一分子，意味著你來自一個重視学術或政治才能的社會"},{"id":"48","category":"社群","name":"結社之民","group":"","sub":"恪守不渝","meta":"","rc":"","desc":"記录三個你的成長經歷灌輸給你的格言或價值觀。每次休息一次，当你描述你如何通過当前行動來體現這些原則之一時，你可以将一個d20作為你的希望骰，而不是d12。\n作為結社之民的一分子，意味著你來自一個注重紀律或信仰的集體，并且秉持著一套原則，這些原則通常在你的經歷中所體現"},{"id":"49","category":"社群","name":"山嶺之民","group":"","sub":"脚踏实地","meta":"","rc":"","desc":"你在穿越危險的悬崖峭壁、在恶劣環境中导航以及使用你的生存知識的擲骰上具有優勢。\n作為山嶺之民的一分子，意味著你把岩石峰峦和險峻悬崖当作家園"},{"id":"50","category":"社群","name":"濱海之民","group":"","sub":"潮起潮落","meta":"","rc":"","desc":"你深谙生命和生活的變化無常。当你擲出恐惧結果時，在這张卡牌上放置一個指示物。你可以持有最大等於你等級數量的指示物。在你進行動作擲骰之前，你可以花費任意數量指示物，每個指示物使你的擲骰獲得+1加值。在每場遊戏結束時，清除所有未使用的指示物。\n作為濱海之民的一分子，意味著你生活在大型水域上或水域附近"},{"id":"51","category":"社群","name":"法外之民","group":"","sub":"恶貫滿盈","meta":"","rc":"","desc":"你在与罪犯談判、偵測谎言或寻找安全藏身之处的擲骰中具有優勢。\n作為法外之民的一分子，意味著你來自由一群法外狂徒組成的社區，包括各種罪犯、騙子和江湖術士"},{"id":"52","category":"社群","name":"地下之民","group":"","sub":"微光生存","meta":"","rc":"","desc":"当你处於微光或嚴重遮蔽的區域時，在隱匿、調查或感知該區域內細節的擲骰中具有優勢。\n作為地下之民的一分子，意味著你來自一個地下世界"},{"id":"53","category":"社群","name":"漂泊之民","group":"","sub":"遊牧行囊","meta":"","rc":"","desc":"将一個遊牧行囊添加到你的攜带物品中。每局遊戏一次，你可以花費 1 希望點從背包中拿出一件对当前情况有用的普通物品。与遊戲主持人一起確定這件物品是什麼。\n作為漂泊之民的一分子，意味著你曾過著遊牧的生活，沒有固定的家，在不同的地方體验了各種各样的文化"},{"id":"54","category":"社群","name":"荒野之民","group":"","sub":"輕盈步伐","meta":"","rc":"","desc":"你的移動天然無声。在試圖不被察覺的移動擲骰中具有優勢。\n作為荒野之民的一分子，意味著你生活在森林深处"},{"id":"55","category":"子職業","name":"遊唱樂手基石","group":"吟遊詩人","sub":"基石","meta":"風度施法","rc":"","desc":"天賦藝者： 描述你如何為他人演奏樂曲。每首歌曲在兩次長休之間只能演奏一次：\n- 舒緩曲: 你和近距離範圍內的所有盟友恢复 1 生命點。\n- 史詩樂: 使近距離範圍內的一個目標暫時陷入 「脆弱」 狀态。\n- 悲涼調: 你和近距離範圍內的所有盟友獲得 1 希望點。"},{"id":"56","category":"子職業","name":"遊唱樂手專精","group":"吟遊詩人","sub":"專精","meta":"風度施法","rc":"","desc":"首席樂师： 你的激勵之歌能讓聆聽者勇氣倍增。当你給予盟友一個鼓舞骰時，其可以獲得 1 希望點或清除 1 壓力點。"},{"id":"57","category":"子職業","name":"遊唱樂手大師","group":"吟遊詩人","sub":"大師","meta":"風度施法","rc":"","desc":"樂壇泰鬥： 你已臻技藝巅峰，造詣深不可測。每次長休後，你可以演奏兩次“天賦藝者”特性中的每首曲目，而不是一次。"},{"id":"58","category":"子職業","name":"言文巧匠基石","group":"吟遊詩人","sub":"基石","meta":"風度施法","rc":"","desc":"激昂演说： 每長休一次，你可以發表一次發自肺腑、鼓舞人心的演说。為所有遠距離範圍內的盟友清除 2 壓力點。\n詩人之心： 在你試圖打動、说服或冒犯某人，進行動作擲骰之後。你可以花費 1 希望點，為該擲骰添加一個 d4加值。"},{"id":"59","category":"子職業","name":"言文巧匠專精","group":"吟遊詩人","sub":"專精","meta":"風度施法","rc":"","desc":"口若悬河： 你的言语打動人心，提升士氣。每場遊戏一次，当你鼓勵一名盟友時，可以執行下列一項操作：\n- 允許其找到一件所需的普通物品或工具。\n- 在不花費希望點的情况下帮助一名盟友。\n- 在其下一次休息期間，給予其額外的休整行動。"},{"id":"60","category":"子職業","name":"言文巧匠大師","group":"吟遊詩人","sub":"大師","meta":"風度施法","rc":"","desc":"史詩篇章： 你的鼓舞骰增加到 d10。此外，当你帮助一名盟友時，你可以像在回忆录中抒寫其英勇故事一样敘述那一刻。当你這样做時，擲一個 d10 作為你的優勢骰。"},{"id":"61","category":"子職業","name":"复興結社基石","group":"德魯伊","sub":"基石","meta":"本能施法","rc":"","desc":"自然澄澈： 每長休一次，你可以在近距離範圍內創造一個宁靜的自然空間。当你在此空間中休息數分鐘時，清除等同於你本能值的壓力點，此效果可以分配給你和你的盟友。\n再生： 触碰一個生物并花費 3 希望點。該生物恢复 1d4 生命點。"},{"id":"62","category":"子職業","name":"复興結社專精","group":"德魯伊","sub":"專精","meta":"本能施法","rc":"","desc":"再生延伸： 你的“再生”特性的作用範圍延伸至鄰近範圍。\n守衛防护： 每長休一次，花費 2 希望點，近距離範圍內的1d4 個盟友恢复 2 生命點。"},{"id":"63","category":"子職業","name":"复興結社大師","group":"德魯伊","sub":"大師","meta":"本能施法","rc":"","desc":"動物守护： 你的動物形态蕴含著治愈的守护之靈。当你在野獸形態下，且一個近距離範圍內的盟友標記 2 点或更多 生命點時，你可以標記 1 壓力點來減少1点盟友需要標記的生命點。"},{"id":"64","category":"子職業","name":"元素結社基石","group":"德魯伊","sub":"基石","meta":"本能施法","rc":"","desc":"元素化身： 標記 1 壓力點，将下列元素之一 「灌注」 己身，直到你受到嚴重傷害或直到你下一次休息：\n- 火元素： 当近戰範圍內的敵人对你造成傷害時，其受到 1d10 点魔法傷害。\n- 土元素： 你的傷害閾值獲得等同於你熟練度的加值。\n- 水元素： 当你对近戰範圍內的一個敵人造成傷害時，鄰近範圍內的所有其他敵人必須標記 1 壓力點。\n- 風元素： 你可以处於悬浮狀态，敏捷擲骰獲得優勢。"},{"id":"65","category":"子職業","name":"元素結社專精","group":"德魯伊","sub":"專精","meta":"本能施法","rc":"","desc":"元素靈氣： 每次休息一次，当你处於 「灌注」 狀态時，你可顯現与自身元素相符的靈氣。該靈氣會影響近距離範圍內的所有目標，直到你的 「灌注」 結束。\n- 火元素： 当敵人標記生命點時，其還必須標記 1 壓力點。\n- 土元素： 你盟友的力量值獲得 +1 加值。\n- 水元素： 当敵人对你造成傷害時，你可以標記 1 壓力點，将其移動到其当前位置鄰近範圍內的任意地点。\n- 風元素： 当你或盟友受到近戰範圍之外的攻擊傷害時，傷害減少 1d8 点。"},{"id":"66","category":"子職業","name":"元素結社大師","group":"德魯伊","sub":"大師","meta":"本能施法","rc":"","desc":"元素主宰： 你可以進一步具現元素。当你处於 「灌注」 狀态時，你獲得下列增益：\n- 火元素： 你在造成傷害的攻擊和法術的熟練度上獲得 +1 加值。\n- 土元素： 当你将標記生命點時，為每個標記的生命點擲一個 d6。每擲出 6 的結果，你標記的生命點數量減少 1 点。\n- 水元素： 当針对你的攻擊成功時，你可以標記 1 壓力點，使攻擊者暫時处於 「脆弱」 狀态。\n- 風元素： 你的閃避值獲得 +1 加值，并且你可以飛行。"},{"id":"67","category":"子職業","name":"堅毅鐵衛基石","group":"守護者","sub":"基石","meta":"不可施法","rc":"","desc":"堅定不移： 你的傷害閾值永久獲得 +1 加值。\n鋼鐵意志： 当你受到物理傷害時，你可以額外標記 1 護甲槽 來降低傷害等級。"},{"id":"68","category":"子職業","name":"堅毅鐵衛專精","group":"守護者","sub":"專精","meta":"不可施法","rc":"","desc":"威武不屈： 你的傷害閾值永久獲得 +2 加值。\n并肩作战： 当一個鄰近範圍內的盟友受到傷害時，你可以標記 1 護甲槽 将傷害等級降低一級。"},{"id":"69","category":"子職業","name":"堅毅鐵衛大師","group":"守護者","sub":"大師","meta":"不可施法","rc":"","desc":"臨危不惧： 你的傷害閾值永久獲得 +3 加值。\n忠誠护衛： 当一個近距離範圍內的盟友生命點剩餘 2 点或更少且将要受到傷害時，你可以標記 1 壓力點 冲刺到其身邊，由你承受傷害。"},{"id":"70","category":"子職業","name":"复仇战衛基石","group":"守護者","sub":"基石","meta":"不可施法","rc":"","desc":"從容应对： 獲得一個額外的壓力槽。\n复仇反擊： 当一個近戰範圍內的敵人对你攻擊成功時，你可以標記 2 壓力點 迫使攻擊者標記 1 生命點。"},{"id":"71","category":"子職業","name":"复仇战衛專精","group":"守護者","sub":"專精","meta":"不可施法","rc":"","desc":"報复一擊： 当一個敵人对你近戰範圍內的盟友造成傷害時，你对該敵人進行的下一次成功攻擊的熟練度獲得 +1 加值。"},{"id":"72","category":"子職業","name":"复仇战衛大師","group":"守護者","sub":"大師","meta":"不可施法","rc":"","desc":"誓絕仇敵： 花費 2 希望點來 「鎖定」 一個敵人，直到你下一次休息。当你对被 「鎖定」 的敵人進行攻擊時，你可以交換你的希望骰和恐懼骰的結果。同一時間只能 「鎖定」 一個敵人。"},{"id":"73","category":"子職業","name":"野獸羁绊基石","group":"遊俠","sub":"基石","meta":"敏捷施法","rc":"","desc":"動物夥伴： 你有一個自選動物夥伴（与遊戲主持人商討）。除非你另有指示，否則它始終待在你身邊。\n拿取遊俠夥伴表。当你提升角色等級時，也從這张表中為你的夥伴選擇一個升級選項。"},{"id":"74","category":"子職業","name":"野獸羁绊專精","group":"遊俠","sub":"專精","meta":"敏捷施法","rc":"","desc":"专家訓練： 為你的夥伴額外選擇一個升級選項。\n战鬥情誼： 当一個敵人在你夥伴的近戰範圍內攻擊你時，你对抗該攻擊的閃避值獲得+2加值。"},{"id":"75","category":"子職業","name":"野獸羁绊大師","group":"遊俠","sub":"大師","meta":"敏捷施法","rc":"","desc":"高級訓練： 為你的夥伴額外選擇兩個升級選項。\n忠誠挚友： 每長休一次，当一次攻擊造成的傷害會標記你夥伴的最後一個壓力點或你的最後一個生命點，并且你們彼此在近距離範圍內時，你或你的夥伴可以冲到对方身邊并代替承受該傷害。"},{"id":"76","category":"子職業","name":"寻路斥候基石","group":"遊俠","sub":"基石","meta":"敏捷施法","rc":"","desc":"無情獵殺者： 当你進行傷害擲骰時，你可以標記 1 壓力點使熟練度獲得+1加值。此外，当你对一個敵人目標造成嚴重傷害時，其必須標記 1 壓力點。\n前路明晰： 当你前往一個你之前去過的地方，或者你攜带有曾在此地出現過的物品時，你可以確定前往目的地的最短、最直接的路径。"},{"id":"77","category":"子職業","name":"寻路斥候專精","group":"遊俠","sub":"專精","meta":"敏捷施法","rc":"","desc":"狡猾獵殺者： 当你的 「专注」 目標对你進行攻擊時，你对抗該攻擊的閃避值獲得+2加值。"},{"id":"78","category":"子職業","name":"寻路斥候大師","group":"遊俠","sub":"大師","meta":"敏捷施法","rc":"","desc":"頂級獵殺者： 在你对 「专注」 目標進行攻擊擲骰之前，你可以花費 1 希望點。如果攻擊成功，你從遊戲主持人的恐惧池中清除 1 恐懼點。"},{"id":"79","category":"子職業","name":"黑夜行者基石","group":"遊蕩者","sub":"基石","meta":"靈巧施法","rc":"","desc":"陰影迷踪： 你可以在陰影之間移動。当你移動到黑暗區域或其他生物、物體投下的陰影中時，你可以標記 1 壓力點，從你当前的位置消失，并在遠距離範圍內的另一個陰影中重新出現。当你重新出現時，你处於 「隱匿」 狀态。"},{"id":"80","category":"子職業","name":"黑夜行者專精","group":"遊蕩者","sub":"專精","meta":"靈巧施法","rc":"","desc":"黑暗雲團： 進行一次施法擲骰 (15)。成功時，創造一個臨時黑暗雲團，覆蓋近距離範圍內的任意區域。雲中的任何人都無法看到外面，雲外的任何人都無法看到裡面。对於任何被雲阻挡視線的敵人，你都被視為处於 「隱匿」 狀态。\n腎上腺素： 当你处於 「脆弱」 狀态時，将你的等級作為你的傷害擲骰加值。"},{"id":"81","category":"子職業","name":"黑夜行者大師","group":"遊蕩者","sub":"大師","meta":"靈巧施法","rc":"","desc":"掠影疾行： 你的閃避值永久+1。你可以使用你的“陰影迷踪”特性在極遠距離範圍內移動。\n遁入陰影： 随時標記 1 壓力點來進入 「隱匿」 狀态。通過此特性進入 「隱匿」 狀态時，如果你处於 「束縛」 狀态，則自動移除該狀态。你将以這種方式保持 「隱匿」 狀态，直到你擲出恐惧結果或直到你下次休息。"},{"id":"82","category":"子職業","name":"帮派豪杰基石","group":"遊蕩者","sub":"基石","meta":"靈巧施法","rc":"","desc":"交際達人： 当抵達一個重要的城鎮或環境時，你認識某個視此地為家園的人。給其起個名字，記下你認為此人可能有何用处，并選擇下列事实之一：\n- 对方欠我一個人情，但很難找到身在何处。\n- 对方會提出交換條件。\n- 对方总是惹上大麻煩。\n- 我們過去在一起過，说來話長。\n- 我們分开時并不愉快。"},{"id":"83","category":"子職業","name":"帮派豪杰專精","group":"遊蕩者","sub":"專精","meta":"靈巧施法","rc":"","desc":"神通广大： 每場遊戏一次，你可以短暫地召喚一名可疑的聯系人。選擇下列好处之一，并描述是什麼讓其在此時此地前來帮助你：\n- 其可以提供一把金币、一件獨特的工具，或一個当下情况所需的普通物品。\n- 在你下一次的動作擲骰中，其提供的帮助會為你希望骰或恐懼骰的結果提供+3加值。\n- 你下一次造成傷害時，其會從陰影中狙擊，為你的傷害擲骰增加 2d8。"},{"id":"84","category":"子職業","name":"帮派豪杰大師","group":"遊蕩者","sub":"大師","meta":"靈巧施法","rc":"","desc":"堅实後盾： 你可以每場遊戏使用三次你的“神通广大”特性。当你使用該特性時，下列選項會添加到你可以選擇的好处列表中：\n- 当你標記生命點時，其可以冲出來為你挡下傷害，從而少標記 1 生命點。\n- 当你在对話中進行風度擲骰時，其會支持你。你可以将一個 d20 作為你的希望骰來擲骰。"},{"id":"85","category":"子職業","name":"神兵驭者基石","group":"神使","sub":"基石","meta":"力量施法","rc":"","desc":"靈魂武器： 当你裝备的武器攻擊範圍為近战或鄰近範圍時，它可以從你手中飛出，攻擊近距離範圍內的敵人，然後返回你手中。你可以標記 1 壓力點，以相同的攻擊擲骰額外攻擊範圍內的另一名敵人。\n怜悯之触： 每長休一次，你可以触碰一個生物，并為其恢复 2 生命點或清除 2 壓力點。"},{"id":"86","category":"子職業","name":"神兵驭者專精","group":"神使","sub":"專精","meta":"力量施法","rc":"","desc":"堅定信仰： 当你擲出你的虔信骰時，你可以額外擲一個骰子并舍弃最低的結果。此外，你的“怜悯之触”特性每次長休可以使用兩次，而非一次。"},{"id":"87","category":"子職業","name":"神兵驭者大師","group":"神使","sub":"大師","meta":"力量施法","rc":"","desc":"神聖共鳴： 当你為你的“靈魂武器”特性擲出傷害骰時，如果任意骰子數值相同，則每個相同的骰子數值翻倍。例如，如果你擲出兩個 5，它們算作兩個 10。"},{"id":"88","category":"子職業","name":"翔翼哨兵基石","group":"神使","sub":"基石","meta":"力量施法","rc":"","desc":"輝光羽翼： 你可以飛行。飛行時，你可以執行下列操作：\n- 標記 1 壓力點以攜带另一個體型与你相近或更小的自愿生物。\n- 花費 1 希望點以在成功攻擊時造成額外的 1d8 傷害。"},{"id":"89","category":"子職業","name":"翔翼哨兵專精","group":"神使","sub":"專精","meta":"力量施法","rc":"","desc":"空靈顯像： 你超凡脫俗的容貌令人敬畏和恐惧。飛行時，你在風度擲骰上具有優勢。当你在風度擲骰上獲得希望成功時，你可以從遊戲主持人的恐惧池中清除 1 恐懼點，而不是獲得希望點。"},{"id":"90","category":"子職業","name":"翔翼哨兵大師","group":"神使","sub":"大師","meta":"力量施法","rc":"","desc":"升華之身： 你的嚴重傷害閾值永久獲得 +4 加值。\n神恩之力： 飛行時，你的“輝光羽翼”特性會造成額外的 1d12 傷害，而不是 1d8。"},{"id":"91","category":"子職業","name":"元素起源基石","group":"術士","sub":"基石","meta":"本能施法","rc":"","desc":"元素門徒： 在創建角色時選擇下列元素之一：氣、土、火、電、水。\n你可以将這種元素引导入獨特但無害的效果中。此外，你可以花費 1 希望點并描述你如何利用对這種元素的控制來輔助你即将進行的動作擲骰，然後使動作擲骰結果獲得+2加值或傷害擲骰結果獲得+3加值。"},{"id":"92","category":"子職業","name":"元素起源專精","group":"術士","sub":"專精","meta":"本能施法","rc":"","desc":"自然閃避： 你可以喚出你的元素來保护你免受傷害。当一次針对你的攻擊擲骰成功時，你可以標記 1 壓力點并描述你如何利用你的元素來防御。当你這样做時，擲一個d6并将骰值加入你对抗該攻擊的閃避值上。"},{"id":"93","category":"子職業","name":"元素起源大師","group":"術士","sub":"大師","meta":"本能施法","rc":"","desc":"超凡化形： 每長休一次，你可以化身為你的元素的实體顯現。当你這样做時，描述你的變身形态，并選擇下列兩項增益之一，直到你的下一次休息：\n- 你的嚴重傷害閾值獲得 +4 加值\n- 你選擇的一個角色属性獲得 +1 加值\n- 你的熟練度獲得 +1 加值\n- 你的閃避值獲得 +2 加值"},{"id":"94","category":"子職業","name":"原初起源基石","group":"術士","sub":"基石","meta":"本能施法","rc":"","desc":"操縱魔法： 你的原初起源使你能够修改魔法本質本身。当你施放法術或使用造成魔法傷害的武器時，你可以標記 1 壓力點來執行下列一項操作：\n- 将法術或攻擊的作用範圍延長一個等級。\n- 使動作擲骰結果獲得+2加值。\n- 令你選擇的一個傷害骰數值翻倍。\n- 命中你攻擊範圍內的一個額外目標。"},{"id":"95","category":"子職業","name":"原初起源專精","group":"術士","sub":"專精","meta":"本能施法","rc":"","desc":"附魔援助： 你可以用你的元素為他人的魔法增效。当你協助盟友進行施法擲骰時，你可以擲一個 d8 作為你的優勢骰。每長休一次，在盟友在你的協助下完成施法擲骰後，你可以交換盟友的二元骰結果。"},{"id":"96","category":"子職業","name":"原初起源大師","group":"術士","sub":"大師","meta":"本能施法","rc":"","desc":"奧術充能： 你可以聚集魔法能量來增强你的能力。当你受到魔法傷害時，你會變成 「充能」 狀态。或者，你可以花費 2 希望點來變為 「充能」 狀态。当你处於 「充能」 狀态并成功進行一次造成魔法傷害的攻擊時，你可以清除你的 「充能」 狀态，使傷害擲骰獲得 +10 加值，或者使法術导致目標所需進行的反應擲骰難度獲得 +3 加值。你在進入長休時停止 「充能」 狀态。"},{"id":"97","category":"子職業","name":"勇氣呼喚基石","group":"戰士","sub":"基石","meta":"不可施法","rc":"","desc":"勇氣可嘉： 当你擲出恐惧失敗時，你獲得 1 希望點。\n战鬥儀式： 每長休一次，在你尝試進行極其危險的行動或面对明顯强於你的敵人之前，描述你執行的儀式或進行的準备。当你這样做時，清除 2 壓力點并獲得 2 希望點。"},{"id":"98","category":"子職業","name":"勇氣呼喚專精","group":"戰士","sub":"專精","meta":"不可施法","rc":"","desc":"迎難而上： 当危難迫近時，你仍能保持警覺。当你的剩餘生命點少於或等於2点時，你可以将 d20 作為你的希望骰。"},{"id":"99","category":"子職業","name":"勇氣呼喚大師","group":"戰士","sub":"大師","meta":"不可施法","rc":"","desc":"战友之情： 你堅定的勇氣成為同伴們集結的旗帜。每場遊戏你可以額外發起一次接力擲骰。此外，当盟友与你發起接力擲骰時，盟友只需花費 2 希望點。"},{"id":"100","category":"子職業","name":"屠戮呼喚基石","group":"戰士","sub":"基石","meta":"不可施法","rc":"","desc":"無情殺手： 你獲得一個名為殺手骰的骰池。当你擲出希望結果時，你可以放弃獲得希望點而是将一個 d6 放在這张卡上作為殺手骰。你可以儲存等同於你熟練度的殺手骰數量。当你進行攻擊擲骰或傷害擲骰時，你可以花費任意數量的殺手骰擲出，并将骰值加入到擲骰結果中。在每場遊戏結束時，移除這张卡上所有未使用的殺手骰，每移除一個獲得 1 希望點。"},{"id":"101","category":"子職業","name":"屠戮呼喚專精","group":"戰士","sub":"專精","meta":"不可施法","rc":"","desc":"武器专家： 你可以輕松自如地使用多種武器。当你攻擊成功時，你可以花費 1 希望點，将你的副手武器的一個傷害骰加入到傷害擲骰中。此外，每長休一次，当你擲出你的殺手骰時，可以将所有結果為1的骰重擲。"},{"id":"102","category":"子職業","name":"屠戮呼喚大師","group":"戰士","sub":"大師","meta":"不可施法","rc":"","desc":"战备訓練： 作為戰士，你鼓舞著所有同行者。你的隊伍可以使用战备訓練休整行動。在休息期間使用此行動時，描述你如何指导和訓練你的隊友。你和每個選擇此休整行動的盟友都會獲得一個 d6 殺手骰。擁有殺手骰的玩家可以花費它并擲出，并将骰值加入到自己選擇的攻擊擲骰或傷害擲骰中。"},{"id":"103","category":"子職業","name":"知識学派基石","group":"法師","sub":"基石","meta":"知識施法","rc":"","desc":"準备就绪： 從你可用的領域中獲取一张等於或低於你等級的額外領域卡。\n熟能生巧： 当你運用一項經歷時，你可以標記 1 壓力點來代替花費 1 希望點。当你這样做時，該擲骰的經歷調整值翻倍。"},{"id":"104","category":"子職業","name":"知識学派專精","group":"法師","sub":"專精","meta":"知識施法","rc":"","desc":"駕輕就熟： 從你可用的領域中獲取一张等於或低於你等級的額外領域卡。\n完美回想： 每次休息一次，当你回想寶庫中的一张領域卡時，你可以将其回想費用減少1。"},{"id":"105","category":"子職業","name":"知識学派大師","group":"法師","sub":"大師","meta":"知識施法","rc":"","desc":"炉火純青： 從你可用的領域中獲取一张等於或低於你等級的額外領域卡。\n水滴石穿： 当你運用一項經歷時，擲一個d6。結果為5或更高時，你可以使用該經歷而無需花費希望點。"},{"id":"106","category":"子職業","name":"战爭学派基石","group":"法師","sub":"基石","meta":"知識施法","rc":"","desc":"战鬥法師： 你专注於研究，以成為战場上不可战胜的力量。獲得一個額外生命槽。\n直面恐惧： 当你在攻擊擲骰中獲得恐惧成功時，額外造成1d10点魔法傷害。"},{"id":"107","category":"子職業","name":"战爭学派專精","group":"法師","sub":"專精","meta":"知識施法","rc":"","desc":"召喚护盾： 你可以維持一层魔法保护屏障。当你的希望點至少為2点時，将你的熟練度作為加值加在你的閃避值上。\n惧為己有： 你的“直面恐惧”特性所造成的額外魔法傷害增加至2d10。"},{"id":"108","category":"子職業","name":"战爭学派大師","group":"法師","sub":"大師","meta":"知識施法","rc":"","desc":"趁火打劫： 当你攻擊成功時，在擲出傷害後，你可以標記 1 壓力點，迫使目標額外標記 1 生命點。\n無所畏惧： 你的“直面恐惧”特性所造成的額外魔法傷害增加至3d10。"},{"id":"109","category":"領域卡","name":"符文护符","group":"奧術領域","sub":"Lv.1","meta":"法術","rc":"RC.0","desc":"你擁有一件意義深遠的個人小飾品，可以注入防护魔法，由你或一位盟友持有作為护身符。描述一下它是什麼以及它对你為何重要。持有护身符的人可以花費 1 希望點來減少即将到來的傷害，數值為1d8。\n如果擲出的結果是8，則該护身符在本回合減少傷害後其力量消失。你可以在下次休息時免費為其充能。"},{"id":"110","category":"領域卡","name":"釋放混沌","group":"奧術領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"在一場遊戏开始時，在此牌上放置數量等同於你施法属性值的指示物。\n对遠距離範圍內的一個目標進行一次施法擲骰，并花費任意數量的指示物，引导你內在的原始能量向其釋放。成功時，擲出等同於你花費指示物數量的d10，对目標造成等量的魔法傷害。標記 1 壓力點以補滿此牌上的指示物（最多至你的施法属性值）。在每場遊戏結束時，清除所有未使用的指示物。"},{"id":"111","category":"領域卡","name":"墙面行走","group":"奧術領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"花費 1 希望點，讓你能接触到的生物可以像在地面上行走一样輕松地攀爬墙壁和天花板。此效果持續到場景結束，或直到你再次施放墙面行走。"},{"id":"112","category":"領域卡","name":"餘烬之握","group":"奧術領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"对近戰範圍內的一個目標進行一次施法擲骰。成功時，目標會立即燃起火焰，受到1d20+3点魔法傷害，并暫時处於 「点燃」 狀态。\n当一個生物在 「点燃」 狀态下行動時，如果在其行動結束時仍处於 「点燃」 狀态，則必須額外受到2d6点魔法傷害。"},{"id":"113","category":"領域卡","name":"浮遊之眼","group":"奧術領域","sub":"Lv.2","meta":"法術","rc":"RC.0","desc":"花費 1 希望點，創造一個小型浮遊光球，你可以在極遠距離範圍內将其移動到任何地方。当此法術激活時，你可以通過光球觀察，如同你正從其位置向外看一样。你可以在使用自己的感官和通過光球視物之間自由切換。如果光球受到傷害或離开範圍，法術結束。"},{"id":"114","category":"領域卡","name":"法術反制","group":"奧術領域","sub":"Lv.3","meta":"法術","rc":"RC.2","desc":"你可以通過使用你的施法属性進行一次反應擲骰中斷正在發生的魔法效果。成功時，效果停止，并且避免任何後果，此卡被放入你的寶庫。"},{"id":"115","category":"領域卡","name":"飛行奇術","group":"奧術領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (15)。成功時，在此卡上放置等同於你敏捷属性數量的指示物（最少1個）。当你在飛行時進行一次動作擲骰時，從這张卡上花費一個指示物。在花費最後一個指示物的行動結算後，你将直接降落到你正下方的地面上。"},{"id":"116","category":"領域卡","name":"閃烁現身","group":"奧術領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (12)。成功時，花費 1 希望點傳送到你在遠距離範圍內能看到的另一個点。如果任何自愿的生物在鄰近範圍內，為每個生物額外花費 1 希望點以将它們带上。"},{"id":"117","category":"領域卡","name":"护身爆發","group":"奧術領域","sub":"Lv.4","meta":"法術","rc":"RC.2","desc":"对近戰範圍內的所有目標進行一次施法擲骰。你成功对抗的目標将被迫後退至遠距離範圍外，并使用你的施法属性使其受到 d8+3 点魔法傷害。"},{"id":"118","category":"領域卡","name":"連鎖閃電","group":"奧術領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"標記 2 壓力點以進行一次施法擲骰，对近距離範圍內的所有目標釋放閃電。你成功对抗的目標必須進行一次反應擲骰，難度等於你的施法擲骰結果。擲骰失敗的目標受到 2d8+4 点魔法傷害。未被連鎖閃電指定，且在受到傷害的前一個目標近距離範圍內的額外敵人，也必須進行反應擲骰。擲骰失敗的目標受到 2d8+4 点魔法傷害。此連鎖效应持續至範圍內沒有更多敵对生物為止。"},{"id":"119","category":"領域卡","name":"預見未來","group":"奧術領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"你可以引导奧術能量來預見未來。每長休一次，在遊戲主持人告知你進行的一次擲骰結果後，你可以立即撤销該行動及其結果，如同它們從未發生過一样，并進行另一次行動。"},{"id":"120","category":"領域卡","name":"裂隙行者","group":"奧術領域","sub":"Lv.6","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (15)。成功時，你在当前站立的地面上放置一個奧術標記。下次你成功施放裂隙行者時，空間中會打开一道裂隙，提供安全通道回到放置標記的精確位置。這道裂隙會保持开啟，直到你選擇關閉它或施放另一個法術。\n你可以在任何時候取消該法術，以便再次施放裂隙行者并将標記放置在新的位置。"},{"id":"121","category":"領域卡","name":"心靈遙控","group":"奧術領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時，你可以用意念将其移動到其原位置遠距離範圍內的任何地方。你可以通過对你想攻擊的第二個目標進行額外的施法擲骰，将被舉起的目標作為攻擊投擲出去。成功時，使用你的熟練对第二個目標造成 d12+4 点物理傷害。此法術随後結束。"},{"id":"122","category":"領域卡","name":"奧術恩澤","group":"奧術領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有4张或更多領域卡來自奧術領域時，獲得下列增益：\n- 施法擲骰獲得+1加值\n- 每次休息一次，你可以交換你的希望骰和恐懼骰的結果。"},{"id":"123","category":"領域卡","name":"匿踪詭術","group":"奧術領域","sub":"Lv.7","meta":"法術","rc":"RC.2","desc":"当你成功進行施法擲骰施放其他法術時，你可以花費 1 希望點來獲得 「隱匿」 狀态。处於 「隱匿」 狀态時，如果当敵人移動到通常能看到你的位置時你保持靜止，你将保持不被看見。当你移動進入或在敵人的視線範圍內移動，或進行攻擊時，你将不再处於 「隱匿」 狀态。"},{"id":"124","category":"領域卡","name":"奧術反射","group":"奧術領域","sub":"Lv.8","meta":"法術","rc":"RC.1","desc":"当你将要受到魔法傷害時，你可以花費任意數量的希望來擲出同等數量的 d6。如果任何一個骰子擲出6，該攻擊将被反射回施法者，轉而对其造成傷害。"},{"id":"125","category":"領域卡","name":"惑像靈光","group":"奧術領域","sub":"Lv.8","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (14)。每長休一次，成功後，你在身體周圍創造一层幻象，使人難以確定你的確切位置。標記任意數量的壓力以創造等量的額外层數。当敵人对你進行攻擊時，擲出等同於当前活跃层數數量的 d6。如果任何骰子擲出5或更高，摧毀一层靈光，且該攻擊失敗。如果所有結果都為4或更低，你承受傷害，并且該法術結束。"},{"id":"126","category":"領域卡","name":"地動山搖","group":"奧術領域","sub":"Lv.9","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (16)。每次休息一次，成功後，極遠距離範圍內所有不处於飛行中的目標必須進行一次反應擲骰 (18)。失敗的目標承受 3d10+8 点物理傷害并暫時处於 「脆弱」 狀态。成功的目標承受一半傷害。\n此外，当你成功進行施法擲骰時，極遠距離範圍內的所有地形變得難以通行，并且該範圍內的建筑可能會受到傷害或坍塌。"},{"id":"127","category":"領域卡","name":"感官投射","group":"奧術領域","sub":"Lv.9","meta":"法術","rc":"RC.0","desc":"每次休息一次，進行一次施法擲骰 (15)。成功後，進入一個幻象，讓你清晰地看見和聽見你曾去過的任何地方，仿佛你此刻正身臨其境。你可以在此幻象中自由移動，不受物理身體的物理或阻礙限制。此法術無法通過普通或魔法手段被偵測到。你在受到傷害或施放另一個法術時會脫離此幻象。"},{"id":"128","category":"領域卡","name":"調整現实","group":"奧術領域","sub":"Lv.10","meta":"法術","rc":"RC.1","desc":"在你或一個自愿的盟友進行任何擲骰後，你可以花費 5 希望點來将該擲骰的數值結果改變為你選擇的一個結果。該結果必須在骰子範圍內的合理值。"},{"id":"129","category":"領域卡","name":"星辰隕落","group":"奧術領域","sub":"Lv.10","meta":"法術","rc":"RC.1","desc":"对遠距離範圍內的所有敵人進行一次施法擲骰。標記 任意數量 壓力點，使奧術碎片從天而降。对你成功对抗的所有目標，你每標記 1 壓力點，使其承受 1d20+2 点魔法傷害。"},{"id":"130","category":"領域卡","name":"卷土重來","group":"利刃領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"当你承受嚴重傷害時，你可以標記 1 壓力點來将傷害等級降低一級。"},{"id":"131","category":"領域卡","name":"還不够好","group":"利刃領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"当你擲傷害骰時，你可以重擲所有1点或2点。"},{"id":"132","category":"領域卡","name":"旋風猛袭","group":"利刃領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"当你对鄰近範圍內的一個目標進行一次成功的攻擊時，你可以花費 1 希望點來对鄰近範圍內的所有其他目標使用這次攻擊。你用此能力成功攻擊的所有額外敵人承受一半傷害。"},{"id":"133","category":"領域卡","name":"老兵羁绊","group":"利刃領域","sub":"Lv.2","meta":"能力","rc":"RC.1","desc":"每長休一次，当你贊美某人或詢問他們擅長的事物時，你們雙方都可以獲得 3 希望點。"},{"id":"134","category":"領域卡","name":"魯莽攻擊","group":"利刃領域","sub":"Lv.2","meta":"能力","rc":"RC.1","desc":"標記 1 壓力點以在一次攻擊中獲得優勢。"},{"id":"135","category":"領域卡","name":"快步急閃","group":"利刃領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"每次休息一次，当近戰範圍內的生物即将对你造成傷害時，你可以避开攻擊并安全地移動到敵人近戰範圍之外。"},{"id":"136","category":"領域卡","name":"多面武者","group":"利刃領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"你可以為已裝备的武器使用不同的属性，而不是武器所要求的属性。\n当你造成傷害時，你可以標記 1 壓力點，将其中一個傷害骰取最大結果，而不是其擲骰結果。"},{"id":"137","category":"領域卡","name":"致命专注","group":"利刃領域","sub":"Lv.4","meta":"能力","rc":"RC.2","desc":"每次休息一次，你可以集中所有注意力於你選擇的一個目標。你獲得+1熟練加值，直至你攻擊另一個生物、擊敗該目標或战鬥結束時。"},{"id":"138","category":"領域卡","name":"强化护甲","group":"利刃領域","sub":"Lv.4","meta":"能力","rc":"RC.0","desc":"当你穿著护甲時，你的所有傷害閾值獲得+2加值。"},{"id":"139","category":"領域卡","name":"勇士锐鋒","group":"利刃領域","sub":"Lv.5","meta":"能力","rc":"RC.1","desc":"当你攻擊獲得關鍵成功時，你可以花費至多 3 希望點，并為每点花費的希望選擇下列效果之一：\n- 你恢复 1 生命點。\n- 你恢复 1 護甲槽。\n- 目標必須額外標記 1 生命點。\n你不能選擇同一項效果超過一次。"},{"id":"140","category":"領域卡","name":"蓬勃生命","group":"利刃領域","sub":"Lv.5","meta":"能力","rc":"RC.0","desc":"当你選擇此牌時，選擇永久獲得下列選項中的兩項：\n- 一個壓力槽\n- 一個生命槽\n- 你的所有傷害閾值獲得+2加值\n然後将此牌永久放入你的寶庫。"},{"id":"141","category":"領域卡","name":"久經沙場","group":"利刃領域","sub":"Lv.6","meta":"能力","rc":"RC.2","desc":"每長休一次，当你将進行死亡行動時，你可以花費 1 希望點來恢复 1 生命點，而非進行死亡行動。"},{"id":"142","category":"領域卡","name":"怒意重擊","group":"利刃領域","sub":"Lv.6","meta":"能力","rc":"RC.1","desc":"在你進行攻擊之前，你可以標記 1 壓力點，使你的傷害擲骰獲得等同於你力量值兩倍的加值。\n每次攻擊你可以怒意重擊兩次。"},{"id":"143","category":"領域卡","name":"利刃恩澤","group":"利刃領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"当你的配置中有4张或更多領域卡來自利刃領域時，獲得下列增益：\n- 你的攻擊擲骰獲得+2加值\n- 你的嚴重傷害閾值獲得+4加值"},{"id":"144","category":"領域卡","name":"斜掠攻勢","group":"利刃領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"当你攻擊失敗時，你可以標記 1 壓力點，使用你熟練度的一半來造成武器傷害。"},{"id":"145","category":"領域卡","name":"战鬥咆哮","group":"利刃領域","sub":"Lv.8","meta":"能力","rc":"RC.2","desc":"每長休一次，当你在向危險發起冲鋒時，你可以發出振奋人心的呼喚，激勵你的盟友。所有能聽到你的盟友各清除 1 壓力點，并獲得 1 希望點。此外，你的盟友在攻擊擲骰上獲得優勢，直到你或一名盟友擲出恐惧失敗。"},{"id":"146","category":"領域卡","name":"狂怒出擊","group":"利刃領域","sub":"Lv.8","meta":"能力","rc":"RC.3","desc":"每長休一次，你可以進入 「狂怒」 狀态，直到視野範圍內沒有更多敵人為止。\n处於 「狂怒」 狀态時，你不能標記護甲槽，你的傷害擲骰獲得+10加值，你的嚴重傷害閾值獲得+8加值。"},{"id":"147","category":"領域卡","name":"血与榮耀","group":"利刃領域","sub":"Lv.9","meta":"能力","rc":"RC.2","desc":"当你使用武器攻擊獲得關鍵成功時，額外獲得 1 希望點或清除 1 壓力點。\n此外，当你造成足够的傷害擊敗敵人時，獲得 1 希望點或清除 1 壓力點。"},{"id":"148","category":"領域卡","name":"死亡收割","group":"利刃領域","sub":"Lv.9","meta":"能力","rc":"RC.3","desc":"每長休一次，花費 1 希望點進行一次攻擊擲骰。遊戲主持人會告訴你範圍內哪些目標會受到攻擊。選擇其中一個目標，并迫使其標記 5 生命點。"},{"id":"149","category":"領域卡","name":"战場猛獸","group":"利刃領域","sub":"Lv.10","meta":"能力","rc":"RC.0","desc":"当你对敵人進行成功攻擊時，你可以標記 4 壓力點，迫使目標標記等同於你当前已標記生命點數的生命點，而不是擲骰決定傷害。"},{"id":"150","category":"領域卡","name":"猛攻强袭","group":"利刃領域","sub":"Lv.10","meta":"能力","rc":"RC.3","desc":"当你成功使用武器進行攻擊時，你造成的傷害不會低於目標的重度傷害閾值（目標总是至少標記 2 生命點）。\n此外，当一個位於你武器射程內的生物对你的盟友造成傷害，且該攻擊不包含你時，你可以標記 1 壓力點，迫使其進行一次反應擲骰（15）。如果失敗，目標必須標記 1 生命點。"},{"id":"151","category":"領域卡","name":"靈巧機動","group":"骸骨領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"每次休息一次，標記 1 壓力點，可以在遠距離範圍內冲刺到任意地点，無需進行敏捷擲骰。\n如果你在此移動結束時处於某個敵人的近戰範圍內，并立即对其發起攻擊，你的攻擊擲骰獲得+1加值。"},{"id":"152","category":"領域卡","name":"先見之明","group":"骸骨領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"当你成為來自近戰範圍之外的攻擊目標時，你可以標記 1 壓力點，擲一個d4，并獲得等同於結果的閃避值加值來对抗該攻擊。"},{"id":"153","category":"領域卡","name":"不可侵犯","group":"骸骨領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"你的閃避值獲得等同於你敏捷值一半的加值。"},{"id":"154","category":"領域卡","name":"凶猛殘暴","group":"骸骨領域","sub":"Lv.2","meta":"能力","rc":"RC.2","desc":"当你使一個敵人標記 1 或更多生命點時，你可以花費 2 希望點，你的閃避值提高等同於其標記的生命點數。此加值持續到对你進行的下一次攻擊之後。"},{"id":"155","category":"領域卡","name":"战術方針","group":"骸骨領域","sub":"Lv.2","meta":"能力","rc":"RC.1","desc":"在一次長休後，在此卡上放置等同於你知識属性值的指示物（最少1個）。当你第一次移動到与一個敵人处於近距離範圍以內并对其進行攻擊時，你可以花費一個指示物來選擇下列選項之一：\n- 你進行此次攻擊時具有優勢。\n- 你使一個处於該敵人近戰範圍內的盟友清除 1 壓力點。\n- 你在你的傷害擲骰中增加一個d8。\n当你進行長休時，清除所有未使用的指示物。"},{"id":"156","category":"領域卡","name":"警戒防备","group":"骸骨領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"当你標記 1 護甲槽來減少受到的傷害時，你可以標記 1 壓力點來額外標記 1 護甲槽。"},{"id":"157","category":"領域卡","name":"战術行家","group":"骸骨領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"当你協助一個盟友時，其可以花費 1 希望點，将你的一項經歷作為加值加入其擲骰結果中，并与你的優勢骰一同擲出。\n進行接力擲骰時，你可以擲一個d20作為你的希望骰。"},{"id":"158","category":"領域卡","name":"高高跃起","group":"骸骨領域","sub":"Lv.4","meta":"能力","rc":"RC.1","desc":"標記 1 壓力點，從近距離範圍內的自愿盟友处借力，冲向空中，对遠距離範圍內的一個目標進行一次空中攻擊。這次攻擊你獲得優勢，在傷害擲骰中額外加上一個d10，并在目標近戰範圍內結束你的行動。"},{"id":"159","category":"領域卡","name":"借力打力","group":"骸骨領域","sub":"Lv.4","meta":"能力","rc":"RC.1","desc":"当一次來自近戰範圍之外、針对你的攻擊失敗時，擲出等同於你熟練度的d6。如果任意一個骰子擲出6，你可以標記 1 壓力點，将這次攻擊改為对鄰近範圍內的敵人造成傷害。"},{"id":"160","category":"領域卡","name":"知己知彼","group":"骸骨領域","sub":"Lv.5","meta":"能力","rc":"RC.1","desc":"觀察一個生物時，你可以对其進行一次本能擲骰。成功時，花費 1 希望點并向遊戲主持人詢問目標下列選項中的一組信息：\n- 其未標記的生命點和壓力。\n- 其難度和傷害閾值。\n- 其战術和標準攻擊傷害骰。\n- 其特性和經歷。\n此外，成功時，你可以標記 1 壓力點從遊戲主持人恐惧池中清除 1 恐懼點。"},{"id":"161","category":"領域卡","name":"招牌動作","group":"骸骨領域","sub":"Lv.5","meta":"能力","rc":"RC.1","desc":"命名并描述你的招牌战鬥動作。每次休息後，当你執行此招牌動作作為你所採取行動的一部分時，你可以将一個d20作為你的希望骰進行擲骰。成功時，清除 1 壓力點。"},{"id":"162","category":"領域卡","name":"迅速報复","group":"骸骨領域","sub":"Lv.6","meta":"能力","rc":"RC.0","desc":"当一次來自近戰範圍內、針对你的攻擊失敗時，你可以標記 1 壓力點并抓住機會，对攻擊者造成你一件已裝备武器的武器傷害。"},{"id":"163","category":"領域卡","name":"恢复如新","group":"骸骨領域","sub":"Lv.6","meta":"能力","rc":"RC.1","desc":"在一次短休期間，你可以選擇進行一次長休的休整行動。你可以花費 1 希望點讓一個盟友也同样進行選擇。"},{"id":"164","category":"領域卡","name":"骸骨恩澤","group":"骸骨領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有4张或更多領域卡來自骸骨領域時，獲得下列增益：\n- 敏捷+1\n- 每次休息一次，你可以花費 3 希望點，使一次針对你的成功攻擊轉為失敗。"},{"id":"165","category":"領域卡","name":"殘酷精準","group":"骸骨領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"当你使用武器成功攻擊時，你的傷害擲骰獲得等同於你的靈巧或敏捷的加值。"},{"id":"166","category":"領域卡","name":"碎骨打擊","group":"骸骨領域","sub":"Lv.8","meta":"能力","rc":"RC.3","desc":"当你進行一次成功的攻擊時，你可以標記 1 壓力點，使下一次成功針对同一目標的攻擊額外造成2d12点傷害。"},{"id":"167","category":"領域卡","name":"纏鬥亂战","group":"骸骨領域","sub":"Lv.8","meta":"能力","rc":"RC.1","desc":"对近距離範圍內的所有目標進行一次敏捷擲骰。花費 1 希望點，将你成功对抗的目標，以及近距離範圍內的任意自愿盟友，移動到近距離範圍內的另一個位置。"},{"id":"168","category":"領域卡","name":"生死邊緣","group":"骸骨領域","sub":"Lv.9","meta":"能力","rc":"RC.1","desc":"当你未標記的生命點為2点或更少時，你不會受到輕度傷害。"},{"id":"169","category":"領域卡","name":"分裂打擊","group":"骸骨領域","sub":"Lv.9","meta":"能力","rc":"RC.3","desc":"花費 1 希望點，对你武器射程內的所有敵人進行一次攻擊。每長休一次，成功擊中任何目標後，你可以随意将傷害分配給你成功擊中的所有目標。每当你对一個目標造成傷害時，額外擲一個傷害骰，将其結果加入你对該目標造成的傷害中。"},{"id":"170","category":"領域卡","name":"死亡奔袭","group":"骸骨領域","sub":"Lv.10","meta":"能力","rc":"RC.1","desc":"花費 3 希望點，在战場上沿直線奔跑，直至到達遠距離範圍內的某個点，并对該路径上你武器射程內的所有敵人進行一次攻擊。選擇你成功对抗的目標造成傷害的順序。对第一個目標擲出你的武器傷害骰時，你的熟練度獲得+1加值。然後從你的傷害擲骰中移除一個骰子，并将剩餘的傷害分配給下一個目標。每個後續目標均移除一個骰子，直到你沒有更多的傷害骰或敵人為止。\n每次攻擊不能以同一個敵人為目標超過一次。"},{"id":"171","category":"領域卡","name":"閃轉騰挪","group":"骸骨領域","sub":"Lv.10","meta":"能力","rc":"RC.2","desc":"当一次針对你的攻擊失敗時，清除 1 壓力點。你無壓力可供清除時，則獲得 1 希望點。"},{"id":"172","category":"領域卡","name":"艾娃之書","group":"典籍領域","sub":"Lv.1","meta":"術典","rc":"RC.2","desc":"强力推撞： 对近戰範圍內的一個目標進行一次施法擲骰。成功時，目標被擊退至遠距離範圍，并受到使用你熟練度的d10+2点魔法傷害。\n塔瓦的护甲： 花費 1 希望點，使你触碰到的一個目標护甲值獲得+1加值，直到其下次休息或你再次施放塔瓦的护甲。\n冰刺： 進行一次施法擲骰 (12)，在遠距離範圍內召喚一根巨大的冰刺。如果你将其用作武器，則改為对目標的難度進行施法擲骰。成功時，造成使用你熟練度的d6点物理傷害。"},{"id":"173","category":"領域卡","name":"伊利亞特之書","group":"典籍領域","sub":"Lv.1","meta":"術典","rc":"RC.2","desc":"睡眠術： 对鄰近範圍內的一個目標進行一次施法擲骰。成功時，目標处於 「睡眠」 狀态，直到受到傷害或遊戲主持人在其輪次花費 1 恐懼點以清除此狀态。\n奧術弹幕： 每次休息一次，花費任意數量的希望點，射出魔法投射物，攻擊近距離範圍內你選擇的一個目標。擲出等同於花費希望點數量的d6，对目標造成等量魔法傷害。\n心靈感应： 花費 1 希望點，与一個你能看見的目標建立精神連接。此連接持續到你下次休息或你再次施放心靈感应。"},{"id":"174","category":"領域卡","name":"提法之書","group":"典籍領域","sub":"Lv.1","meta":"術典","rc":"RC.2","desc":"狂野明焰： 对近戰範圍內最多三個敵人進行一次施法擲骰。一團火焰在你的手中爆發，你成功对抗的每個目標受到2d6点魔法傷害且必須標記 1 壓力點。\n魔法之手： 在遠距離範圍內召喚一只大小和力量与你自身相同的魔法之手。\n神秘迷霧： 進行一次施法擲骰 (13)，施放一片臨時的濃霧，聚集在自身鄰近範圍內的固定區域。迷霧嚴重遮蔽該區域及其中的一切。"},{"id":"175","category":"領域卡","name":"斯泰尔之書","group":"典籍領域","sub":"Lv.2","meta":"術典","rc":"RC.2","desc":"改變容貌： 通過魔法改變你的外貌和衣著，從而避免被認出。\n平行复制： 花費 2 希望點，对你或近距離範圍內的一個盟友施放此法術。目標下次進行攻擊時，可以額外攻擊範圍內另一個其攻擊擲骰成功的目標。你一次只能对一個生物維持此法術。\n幻象： 進行一次施法擲骰 (14)。成功時，在近距離範圍內創造一個不超過你大小的臨時視覺幻象，只要你看著它，幻象就會持續存在。幻象能够承受仔細觀察，直到觀察者進入其近戰範圍。"},{"id":"176","category":"領域卡","name":"瓦格拉斯之書","group":"典籍領域","sub":"Lv.2","meta":"術典","rc":"RC.2","desc":"符文鎖： 对你正在触碰的可以關閉的物體（如鎖、箱子或盒子）進行一次施法擲骰 (15)。每次休息一次，成功時，你可以鎖定該物體，使其只能由你選擇的生物打开。擁有施法能力并且花費一小時研究該法術的人可以将其打破。\n奧術之門： 当你近戰範圍內沒有敵人時，進行一次施法擲骰 (13)。成功時，花費 1 希望點，從你所在的位置到你能看見的遠距離範圍內的一個点創造一個傳送門。有生物穿過它後，它就會關閉。\n揭示： 進行一次施法擲骰。如果近距離範圍內有任何被魔法隱藏的东西，它就會被揭示出來。"},{"id":"177","category":"領域卡","name":"库瓦斯之書","group":"典籍領域","sub":"Lv.3","meta":"術典","rc":"RC.2","desc":"浮空術： 進行一次施法擲骰，暫時将一個你能看見的目標抬升到空中，并在其原位置的近距離範圍內移動目標。\n記忆倒回： 花費 1 希望點，迫使近戰範圍內的一個目標進行一次反應擲骰 (15)。失敗時，对方會忘記你們談話的最後一分鐘。\n符文圓環： 標記 1 壓力點，在你站立的地方創造一個臨時的魔法圓環。所有近戰範圍內的敵人，或者進入近戰範圍的敵人，受到2d12+4点魔法傷害，并被擊退到鄰近範圍。"},{"id":"178","category":"領域卡","name":"諾萊伊之書","group":"典籍領域","sub":"Lv.3","meta":"術典","rc":"RC.2","desc":"神秘鎖链： 对遠距離範圍內的一個目標進行一次施法擲骰。成功時，其暫時处於 「束縛」 狀态且必須標記 1 壓力點。如果你以一個飛行生物為目標，此法術會将其擊落并使其暫時处於 「束縛」 狀态。\n火球術： 对極遠距離範圍內的一個目標進行一次施法擲骰。成功時，向其投擲一個火球，火球在撞擊時爆炸。目標和其鄰近範圍內的所有生物必須進行一次反應擲骰 (13)。失敗的目標受到使用你的熟練度的d20+5点魔法傷害。成功的目標受到一半傷害。"},{"id":"179","category":"領域卡","name":"埃索塔之書","group":"典籍領域","sub":"Lv.4","meta":"術典","rc":"RC.3","desc":"否決術： 你可以中斷正在發生的魔法效果。使用你的施法属性進行一次反應擲骰。每次休息一次，成功時，效果停止，并避免任何後果。\n創造構裝體： 花費 1 希望點，選擇你周圍的一組物體，并從中創造一個活化構裝體，其服從基本命令。\n進行一次施法擲骰來命令其採取行動。必要時，其共享你的閃避值和属性，并且其攻擊可造成2d10+3点物理傷害。你一次只能維持一個構裝體，当它們受到任何傷害時就會散架。"},{"id":"180","category":"領域卡","name":"格林之書","group":"典籍領域","sub":"Lv.4","meta":"術典","rc":"RC.2","desc":"奧術偏轉： 每長休一次，花費 1 希望點來抵消針对你或鄰近範圍內盟友的攻擊傷害。\n時滞之鎖： 指定遠距離範圍內的一個物體。該物體在時間和空間中停滞，直到你下次休息。如果一個生物試圖移動它，对其進行一次施法擲骰來維持此法術。\n火焰墙： 進行一次施法擲骰 (15)。成功時，在遠距離範圍內的兩点之間創造一道魔法火焰墙。所有在其路径上的生物必須選擇站在哪一側，随後穿過火焰墙的任何物體都會受到4d10+3点魔法傷害。"},{"id":"181","category":"領域卡","name":"具現之墙","group":"典籍領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (15)。每次休息一次，成功時，花費 1 希望點在遠距離範圍內的兩点之間創造一道臨時的魔法墙。它最高可達50英尺，并可以呈任何角度。在其路径上的生物或物體會被推到你選擇的一側。這道墙會一直存在，直到你下次休息或再次施放具現之墙。"},{"id":"182","category":"領域卡","name":"傳送術","group":"典籍領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"每長休一次，你可以立即将自己以及近距離範圍內任意數量的自愿目標傳送到你曾經去過的地方。選擇下列選項之一，然後進行一次施法擲骰 (16)：\n- 如果你对這個地方非常熟悉，獲得+3加值。\n- 如果你經常去這個地方，獲得+1加值。\n- 如果你很少去這個地方，不獲得調整值。\n- 如果你只去過那裡一次，獲得−2減值。\n成功時，你出現在你打算去的地方。失敗時，你出現在偏離預定地点的地方，偏離的距離取決於失敗的程度。"},{"id":"183","category":"領域卡","name":"放逐術","group":"典籍領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"对近距離範圍內的一個目標進行一次施法擲骰。成功時，擲出等同於你施法属性的d20。目標必須進行一次反應擲骰，難度等同於你最高擲骰結果。成功時，目標必須標記 1 壓力點，但不會被放逐。每休息一次，失敗時，其被放逐出這個界域。\n当任意一名玩家角色擲出恐惧結果時，難度獲得−1減值，且目標再進行一次反應擲骰。成功時，目標從放逐中返回。"},{"id":"184","category":"領域卡","name":"惩戒符印","group":"典籍領域","sub":"Lv.6","meta":"法術","rc":"RC.2","desc":"在近距離範圍內的一個敵人身上標記一個惩戒符印。遊戲主持人獲得 1 恐懼點。当被標記的敵人对你或你的盟友造成傷害時，在此卡牌上放置一個d8。你最多可以持有等同於你等級數量的d8。当你成功攻擊被標記的敵人時，擲出此卡牌上的骰子并将总和加入你的傷害擲骰中，然後移除对应骰子。当被標記的敵人被擊敗或你再次施放惩戒符印時，此效果結束。"},{"id":"185","category":"領域卡","name":"霍梅特之書","group":"典籍領域","sub":"Lv.7","meta":"術典","rc":"RC.0","desc":"暢行無阻： 進行一次施法擲骰 (13)。每次休息一次，成功時，你和所有接触你的生物可以穿過近距離範圍內的一堵墙或一扇門。当所有人都到達另一側時，效果結束。\n异界之門： 進行一次施法擲骰 (14)。每長休一次，成功時，打开一個通往你曾去過的另一個維度或存在位面的傳送門。此傳送門持續到你的下一次休息。"},{"id":"186","category":"領域卡","name":"典籍恩澤","group":"典籍領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你配置中的領域卡有4张或更多属於典籍領域時，獲得下列增益：\n- 你可以標記 1 壓力點，在一次施法擲骰中加上你的熟練度。\n- 每次休息一次，你可以用你寶庫中的任意一张卡牌替換此卡牌，無需支付其回想費用。"},{"id":"187","category":"領域卡","name":"維奥拉之書","group":"典籍領域","sub":"Lv.8","meta":"術典","rc":"RC.2","desc":"深掘記忆： 对遠距離範圍內的一個目標進行一次施法擲骰。成功時，窺探目標的思想并向遊戲主持人提出一個問題。遊戲主持人描述目標与答案相關的任何記忆。\n共享明晰： 每長休一次，花費 1 希望點選擇兩個自愿生物。当其中一個生物将要標記壓力時，他們可以選擇由他們中的哪一個來標記。此法術持續到他們下一次休息。"},{"id":"188","category":"領域卡","name":"避風港灣","group":"典籍領域","sub":"Lv.8","meta":"法術","rc":"RC.3","desc":"当你擁有幾分鐘的平靜來集中精神時，你可以花費 2 希望點召喚你的庇护所，這是一個大型維度的居所，你和你的盟友可以在其中避難。当你這样做時，一扇魔法門會出現在近距離範圍內的某個地方。只有你選擇的生物才能進入。進入後，你可以使入口隱形。你和裡面的任何其他人总是可以離开。一旦你離开，必須再次召喚入口。\n当你在你自己的庇护所內休息時，你可以選擇一個額外的休整行動。"},{"id":"189","category":"領域卡","name":"羅宁之書","group":"典籍領域","sub":"Lv.9","meta":"術典","rc":"RC.4","desc":"變形： 進行一次施法擲骰 (15)。成功時，變形為一個不超過你正常體型兩倍的無生命物體。你可以保持這個形态直到受到傷害。\n永恒衰弱： 每長休一次，对近距離範圍內的一個目標進行一次施法擲骰。成功時，使其永久變為 「脆弱」 狀态。其無法通過任何方式解除此狀态。"},{"id":"190","category":"領域卡","name":"解離波","group":"典籍領域","sub":"Lv.9","meta":"法術","rc":"RC.4","desc":"進行一次施法擲骰 (18)。每長休一次，成功時，遊戲主持人會告訴你遠距離範圍內哪些敵人的難度為18或更低。对於每一個你想用此法術命中的目標，標記 1 壓力點。目標會被殺死，并且無法通過任何方式复活。"},{"id":"191","category":"領域卡","name":"亞羅之書","group":"典籍領域","sub":"Lv.10","meta":"術典","rc":"RC.2","desc":"時間停滞： 進行一次施法擲骰 (18)。成功時，遠距離範圍內除了你之外的所有生物時間暫時停止。当你進行一次以其他生物為目標的動作擲骰時，時間恢复流動。\n魔法免疫： 花費 5 希望點，直到你下次休息前对魔法傷害免疫。"},{"id":"192","category":"領域卡","name":"超凡聯結","group":"典籍領域","sub":"Lv.10","meta":"法術","rc":"RC.1","desc":"每長休一次，花費 5 希望點将此法術施加在兩個或更多自愿的生物身上。在你下次休息前，当处於聯結狀态的生物需要標記壓力點或生命點時，被聯結的生物可以選擇由誰來標記。"},{"id":"193","category":"領域卡","name":"欺瞞熟手","group":"優雅領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"花費 1 希望點，在欺瞞或哄騙某人相信你谎言的擲骰中獲得優勢。"},{"id":"194","category":"領域卡","name":"心醉神迷","group":"優雅領域","sub":"Lv.1","meta":"法術","rc":"RC.0","desc":"对近距離範圍內的一個目標進行一次施法擲骰。成功時，目標暫時變得 「迷醉」 。在 「迷醉」 期間，目標的注意力會固定在你身上，視野變窄，且聽不到除你声音外的任何声音。每休息一次，在成功時，你可以標記 1 壓力點迫使 「迷醉」 目標也標記 1 壓力點。"},{"id":"195","category":"領域卡","name":"豪言壮语","group":"優雅領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"你的言语中蕴含著力量。在一次長休後，在此卡牌上放置等同於你風度值的指示物。当你与一位盟友交談時，你可以花費此卡牌上的一個指示物，給予該盟友下列選項中的一項增益：\n- 該盟友清除 1 壓力點。\n- 該盟友恢复 1 生命點。\n- 該盟友獲得 1 希望點。\n当你進行長休時，移除所有未花費的指示物。"},{"id":"196","category":"領域卡","name":"無可讳言","group":"優雅領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"对鄰近距離範圍內的一個目標進行一次施法擲骰。成功時，只要其在近距離範圍內，就不能对你说谎，但可以保持沉默。如果你問其一個問題而对方拒絕回答，則对方必須標記 1 壓力點，且此效果結束。目標通常不會意識到此法術已施加在自己身上，直到此法術导致其说出真相。"},{"id":"197","category":"領域卡","name":"惹是生非","group":"優雅領域","sub":"Lv.2","meta":"能力","rc":"RC.2","desc":"当你在遠距離範圍內嘲弄或挑衅一個目標時，对其進行一次風度擲骰。每次休息一次，成功時，擲出數量等同於你熟練度的d4。目標必須標記等同於擲出最高結果的壓力點。"},{"id":"198","category":"領域卡","name":"催眠閃光","group":"優雅領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"对近距離範圍內你面前的所有敵人，進行一次施法擲骰。每休息一次，成功時，創造一個色彩變換的閃光幻象，暫時使你成功对抗的目標 「眩暈」 ，并迫使其標記 1 壓力點。在 「眩暈」 期間，其無法使用反应，且在解除此狀态之前無法進行任何其他動作。"},{"id":"199","category":"領域卡","name":"無影無踪","group":"優雅領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (10)。成功時，標記 1 壓力點，并選擇自己或近战距離內的一名盟友進入 「隱形」 狀态。处於 「隱形」 狀态的生物除了通過魔法手段外無法被看見，并且对其進行的攻擊擲骰带有劣勢。在此卡牌上放置數量等同於你施法属性的指示物。当处於 「隱形」 狀态的生物採取行動時，花費此卡牌上的一個指示物。在花費最後一個指示物的行動結算後，此效果結束。\n你一次只能使一個生物維持隱形狀态。"},{"id":"200","category":"領域卡","name":"宽慰言语","group":"優雅領域","sub":"Lv.4","meta":"能力","rc":"RC.1","desc":"在一次短休期間，当你对另一個角色使用“处理傷口”休整行動并用心安慰時，為該角色額外恢复 1 生命點。当你這样做時，你也會恢复 2 生命點。"},{"id":"201","category":"領域卡","name":"感官共享","group":"優雅領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"選擇一個極遠距離內的目標。你可以通過其眼睛進行觀察，通過其耳朵進行聆聽。你可以在自己的感官或目標的感官之間自由切換，直到你施放另一個法術或下次休息。"},{"id":"202","category":"領域卡","name":"挖掘思想","group":"優雅領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"你可以窺探他人的思想。花費 1 希望點，讀取遠距離範圍內一個目標的淺层、大概的思绪。進行一次施法擲骰对抗目標，以探寻更深层、更隱藏的思绪。\n擲出恐惧結果時，目標可能會在遊戲主持人的裁量下，意識到你正在讀取其思绪。"},{"id":"203","category":"領域卡","name":"挑撥離間","group":"優雅領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"对近戰範圍內的敵人说出不諧耳语，進行一次施法擲骰 (13)。成功時，目標必須標記 1 壓力點，并攻擊另一個敵人，而不是攻擊你或你的盟友。\n這次攻擊結束後，目標會意識到發生了什麼。下次你对其施放挑撥離間時，施法擲骰獲得−5的減值。"},{"id":"204","category":"領域卡","name":"絕不怯場","group":"優雅領域","sub":"Lv.6","meta":"能力","rc":"RC.2","desc":"当你因一次攻擊而標記 1或更多生命點時，你可以標記 1 壓力點，在此卡上放置等同於你標記的生命點數的指示物。在你下次成功的攻擊中，此卡上的每個指示物使你的傷害擲骰獲得+5加值，然後移除所有指示物。"},{"id":"205","category":"領域卡","name":"排忧解難","group":"優雅領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"每次休息一次，承擔近戰範圍內一個自愿生物的壓力。目標描述此刻向你傾訴了什麼样的秘密。将其任意數量的已標記壓力點轉移給你，你每轉移 1 壓力點，獲得 1 希望點。"},{"id":"206","category":"領域卡","name":"無窮魅力","group":"優雅領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"在你進行一次说服、撒谎或爭取好感的動作擲骰後，你可以花費 1 希望點來重骰希望骰或恐懼骰。"},{"id":"207","category":"領域卡","name":"優雅恩澤","group":"優雅領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有4张或更多領域牌來自優雅領域時，獲得下列增益：\n- 你可以標記 1 護甲槽，而不是標記 1 壓力點。\n- 当你會迫使目標標記一定數量的生命點時，你可以選擇改為迫使其標記等量的壓力點。"},{"id":"208","category":"領域卡","name":"星界投影","group":"優雅領域","sub":"Lv.8","meta":"法術","rc":"RC.0","desc":"每長休一次，標記 1 壓力點來創造一個你的投射分身，它可以出現在你曾經到過的任何地方。\n你可以通過投射分身，如同你本人般觀察、聆聽，甚至影響世界。調查投射分身的生物可以分辨出其源於魔法。此效果持續到你下次休息或你的投射分身受到任何傷害。"},{"id":"209","category":"領域卡","name":"群體心醉神迷","group":"優雅領域","sub":"Lv.8","meta":"法術","rc":"RC.3","desc":"对遠距離範圍內所有目標進行一次施法擲骰。你成功对抗的目標會暫時變得 「迷醉」 。处於 「迷醉」 狀态時，目標的注意力會完全集中在你身上，視野變得狭窄，除了你的声音外聽不到任何其他声音。標記 1 壓力點可以迫使所有处於 「迷醉」 狀态的目標標記 1 壓力點，從而結束此法術。"},{"id":"210","category":"領域卡","name":"如法炮制","group":"優雅領域","sub":"Lv.9","meta":"法術","rc":"RC.3","desc":"每長休一次，此卡牌可以模仿另一個玩家配置中等級為8或更低的其他領域卡牌的特性。花費等同該卡牌等級一半的希望點來獲得該特性。模仿效果持續到你下次休息或該玩家将被模仿的卡牌放入寶庫。"},{"id":"211","category":"領域卡","name":"技藝大師","group":"優雅領域","sub":"Lv.9","meta":"能力","rc":"RC.0","desc":"使你的兩項經歷永久獲得+2加值，或使你的一項經歷永久獲得+3加值。然後将此卡牌永久放入你的寶庫。"},{"id":"212","category":"領域卡","name":"再次上演","group":"優雅領域","sub":"Lv.10","meta":"法術","rc":"RC.1","desc":"当近距離範圍內的一名盟友对一個敵人造成傷害時，你可以对同一目標進行一次施法擲骰。成功時，你对該目標造成与你的盟友相同的傷害。如果你的施法擲骰恐惧成功，則将此卡牌放入你的寶庫。"},{"id":"213","category":"領域卡","name":"恶名昭彰","group":"優雅領域","sub":"Lv.10","meta":"能力","rc":"RC.0","desc":"人們知道你是誰，以及你做過什麼，因此他們对待你的方式与眾不同。当你利用你的恶名來達成目的時，你可以在擲骰前標記 1 壓力點，從而使結果獲得+10加值。無論你走到哪裡，你的食物和飲料总是免費，你購買的其他任何物品價格都會減少一袋金币（最低為一把金币）。\n此卡牌不計入你的配置領域牌上限5张，且不能放入你的寶庫。"},{"id":"214","category":"領域卡","name":"妙手空空","group":"午夜領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"你在撬开非魔法鎖、解除非魔法陷阱或從一個目標处盜竊物品（無論是偷是抢）的動作擲骰上具有優勢。"},{"id":"215","category":"領域卡","name":"滂沱劍雨","group":"午夜領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"花費 1 希望點 進行一次施法擲骰，召喚出數把投擲利劍，攻擊鄰近範圍內的所有目標。你成功对抗的目標将受到使用你的熟練度的d8+2点魔法傷害。\n如果你命中的目標处於 「脆弱」 狀态，其會額外受到1d8点傷害。"},{"id":"216","category":"領域卡","name":"奇异偽裝","group":"午夜領域","sub":"Lv.1","meta":"法術","rc":"RC.0","desc":"当你有數分鐘用以準备時，你可以標記 1 壓力點來偽裝成你腦海中能清晰描繪的任何人形生物。偽裝期間，你在逃避檢查的風度擲骰上具有優勢。\n将与你的施法属性值等量的指示物放在此卡牌上。当你在偽裝下執行動作時，花費此卡牌上的1個指示物。花費最後一個指示物的動作結算後，偽裝解除。"},{"id":"217","category":"領域卡","name":"午夜精魂","group":"午夜領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"花費 1 希望點 召喚一個人形大小的精魂，它可以為你移動或攜带物品，直到你下次休息。\n你也可以派遣它攻擊一個敵人。当你這样做時，对極遠範圍內的一個目標進行一次施法擲骰。成功時，精魂移動到該目標的近戰範圍內。擲出等同於你施法属性值的d6，并对目標造成等量魔法傷害。之後精魂消散。你一次只能擁有一個精魂。"},{"id":"218","category":"領域卡","name":"暗影束縛","group":"午夜領域","sub":"Lv.2","meta":"法術","rc":"RC.0","desc":"对鄰近範圍內的所有敵人，進行一次施法擲骰。你成功对抗的目標會被暫時处於 「束縛」 狀态，其影子會将其固定在原地。"},{"id":"219","category":"領域卡","name":"鎖喉勒頸","group":"午夜領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"当你位於与你體型相仿的生物身後時，你可以標記 1 壓力點将其鎖喉，使其暫時处於 「脆弱」 狀态。\n当一個生物攻擊以這種方式处於 「脆弱」 狀态的目標時，額外造成2d6傷害。"},{"id":"220","category":"領域卡","name":"暗夜帷幕","group":"午夜領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (13)。成功時，你可以在遠距離範圍內的兩点之間創造一道臨時的黑暗帷幕。只有你能看穿這片黑暗。对帷幔另一側的敵人而言，你处於 「隱藏」 狀态，并且你穿過帷幕進行的攻擊具有優勢。帷幕會一直存在，直到你施放另一個法術。"},{"id":"221","category":"領域卡","name":"潛行专家","group":"午夜領域","sub":"Lv.4","meta":"能力","rc":"RC.0","desc":"当你試圖在危險區域中不被察覺地移動時，如果你擲出恐惧結果，你可以標記 1 壓力點改為擲出希望結果。\n如果鄰近範圍內的盟友也在試圖不被察覺地移動且擲出恐惧結果，你可以標記 1 壓力點将其結果改為擲出希望結果。"},{"id":"222","category":"領域卡","name":"夜幕符文","group":"午夜領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"对鄰近範圍內的一個目標進行一次施法擲骰。成功時，花費 1 希望點在其身上召喚一個黑暗符文，暴露其弱点，暫時降低目標等同於你的知識的難度，降低等同於你的知識（至少為1）。"},{"id":"223","category":"領域卡","name":"沉默不言","group":"午夜領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"对鄰近範圍內的一個目標進行一次施法擲骰。成功時，花費 1 希望點在目標周圍召喚壓制魔法，笼罩其鄰近範圍內的所有事物，并随目標移動而移動。\n目標和區域內的任何事物都处於 「寂靜」 狀态，直到遊戲主持人在其輪次花費 1 恐懼點來解除此狀态，或者你再次施放沉默不言，或者你受到重度傷害。处於 「寂靜」 狀态時，其無法發出声音，也無法施放法術。"},{"id":"224","category":"領域卡","name":"移形換影","group":"午夜領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"花費 1 希望點，在你当前所在位置激活移形換影。在下次休息之前的任何時候再花費 1 希望點，從你当前所在位置消失，并重新出現在你激活移形換影時所在位置。你重新出現後，此法術結束。"},{"id":"225","category":"領域卡","name":"黑暗低语","group":"午夜領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"你可以与任何你發生過肢體接触的人進行精神交流。一旦你与其建立了聯系，其也可以对你進行精神回应。此外，你可以標記 1 壓力點对其進行一次施法擲骰。成功時，你可以向遊戲主持人詢問下列問題之一并獲得答案：\n- 对方在哪裡？\n- 对方在做什麼？\n- 对方害怕什麼？\n- 对方最珍視什麼？"},{"id":"226","category":"領域卡","name":"群體偽裝","group":"午夜領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"当你擁有片刻宁靜专注施法時，你可以標記 1 壓力點來改變鄰近範圍內所有自愿生物的外觀。他們的新形态必須具有相似的身體結構和大小，偽裝後的形态可以是你看過，也可以是完全虛構的人或物品。处於偽裝的生物在進行逃避檢查的風度擲骰中獲得優勢。\n激活一個倒計時（8）。它會根據遊戲主持人選擇的後果而減少。当倒計時結束時，偽裝失效。"},{"id":"227","category":"領域卡","name":"午夜恩澤","group":"午夜領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有4张或更多領域卡來自午夜領域時，獲得下列增益：\n- 每次休息一次，当你擁有 0 希望點且遊戲主持人将獲得 1 恐懼點時，你可以改為獲得 1 希望點。\n- 当你進行一次成功的攻擊時，你可以標記 1 壓力點，将你的恐懼骰結果加到你的傷害擲骰中。"},{"id":"228","category":"領域卡","name":"無踪影遁","group":"午夜領域","sub":"Lv.7","meta":"法術","rc":"RC.1","desc":"当一次針对你且會造成物理傷害的攻擊失敗時，你可以花費 1 希望點，将自己包裹在陰影中，進入 「隱藏」 狀态，并傳送到攻擊者鄰近範圍內的任意一点。你将保持 「隱藏」 狀态，直到你下一次進行動作擲骰。"},{"id":"229","category":"領域卡","name":"暗影獵手","group":"午夜領域","sub":"Lv.8","meta":"能力","rc":"RC.2","desc":"在陰影的掩护下，你的技藝得到增强。当你在微光環境下或黑暗中被遮蔽時，你的閃避值獲得+1加值，并且進行攻擊擲骰時獲得優勢。"},{"id":"230","category":"領域卡","name":"法術充能","group":"午夜領域","sub":"Lv.8","meta":"法術","rc":"RC.1","desc":"当你受到魔法傷害時，在此卡牌上放置等同於你因此次魔法傷害標記的生命點的指示物。你可以儲存數量等同於你施法属性的指示物。\n当你对一個目標進行一次成功的攻擊時，你可以花費任意數量的指示物，每花費一個指示物就為你的傷害擲骰增加一個d6。"},{"id":"231","category":"領域卡","name":"夜魇降臨","group":"午夜領域","sub":"Lv.9","meta":"法術","rc":"RC.2","desc":"每長休一次，選擇鄰近範圍內的任意目標，使其感知你為一種噩夢般的恐怖存在。目標必須進行一次成功的反應擲骰（難度16），否則暫時陷入 「惊惧」 狀态。处於 「惊惧」 狀态時，他們獲得 「脆弱」 狀态。從遊戲主持人处竊取等同於 「惊惧」 目標數量的恐懼點（最多不超過遊戲主持人恐懼點池中的數量）。擲出等同於竊取的恐懼點數量的d6，并将总傷害值分配給每個处於 「惊惧」 狀态的目標。丢弃竊取的恐懼點。"},{"id":"232","category":"領域卡","name":"暮光喪鐘","group":"午夜領域","sub":"Lv.9","meta":"能力","rc":"RC.1","desc":"選擇遠距離範圍內的一個目標。当你对其進行一次成功的動作擲骰，且該擲骰未导致進行傷害擲骰時，在此卡上放置一個指示物。当你对該目標造成傷害時，花費任意數量的指示物，每花費一個指示物就為你的傷害擲骰增加一個d12。你一次只能对一個生物施加暮光喪鐘。\n当你選擇一個新的目標或進行一次休息時，清除所有未花費的指示物。"},{"id":"233","category":"領域卡","name":"日蝕無光","group":"午夜領域","sub":"Lv.10","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰（難度16）。每長休一次，成功後，将遠距離範圍內的整個區域笼罩在完全黑暗中，只有你和你的盟友才能看穿這片黑暗。当攻擊擲骰的目標是处於黑暗中的你或盟友時，攻擊擲骰具有劣勢。\n此外，当处於黑暗中的你或盟友对敵人擲出希望成功時，目標必須標記 1 壓力點。\n此法術持續到遊戲主持人在其輪次花費 1 恐懼點以清除此效果，或你受到嚴重傷害為止。"},{"id":"234","category":"領域卡","name":"黑暗幽影","group":"午夜領域","sub":"Lv.10","meta":"法術","rc":"RC.1","desc":"標記 1 壓力點，你将變為 「幽影」 狀态，直到你進行一次以另一個生物為目標的動作擲骰時，狀态結束。处於 「幽影」 狀态時，你免疫物理傷害，可以漂浮并穿過固體物體。处於此狀态時，其他生物仍能看見你。"},{"id":"235","category":"領域卡","name":"追獵才能","group":"賢者領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"当你根據特定生物或生物群體的踪迹進行追踪時，你可以花費任意數量的希望點，向遊戲主持人提出等量下列問題。\n- 生物朝哪個方向去了？\n- 生物是多久之前經過這裡的？\n- 生物在這個地方做了什麼？\n- 生物數量幾何？\n当你遭遇到以這種方式追踪到的生物時，与生物对抗時你的閃避值獲得+1加值。"},{"id":"236","category":"領域卡","name":"自然之语","group":"賢者領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"你會说自然界的语言。当你想要与周圍的植物和動物交談時，進行一次本能擲骰 (12)。成功時，它們會告訴你它們所知道的信息。擲出恐惧結果時，它們了解的內容可能有限或需要付出一定代價。\n此外，在自然環境中進行施法擲骰之前，你可以花費 1 希望點，使該擲骰結果獲得+2加值。"},{"id":"237","category":"領域卡","name":"怨毒纏繞","group":"賢者領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時，根須和藤蔓從地面伸出，造成1d8+1点物理傷害，并暫時使目標处於 「束縛」 狀态。\n此外，成功時，你可以花費 1 希望點來暫時使你目標鄰近範圍內的另一個敵人也处於 「束縛」 狀态。"},{"id":"238","category":"領域卡","name":"召喚蟲群","group":"賢者領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"「泰凱拉裝甲甲蟲：」 標記 1 壓力點，召喚裝甲甲蟲環繞你。当你下次受到傷害時，傷害等級降低一個阈值。你可以花費 1 希望點在受到傷害後仍使甲蟲保持被召喚狀态。\n「萤火蟲：」 对近距離範圍內的所有敵人，進行一次施法擲骰。花費 1 希望點，对你成功对抗的目標造成2d8+3点魔法傷害。"},{"id":"239","category":"領域卡","name":"自然魔宠","group":"賢者領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"花費 1 希望點，召喚一個小型的自然精魂或森林動物來到你身邊，直到你下一次休息、再次施放自然魔宠，或魔宠被攻擊鎖定時失效。如果你額外花費 1 希望點，你可以召喚一只會飛行的魔宠。你可以与其交流，進行一次施法擲骰來指揮它們執行簡單的任務，并標記 1 壓力點來透過魔宠的眼睛觀察。\n当你对魔宠近戰範圍內的敵人造成傷害時，你的傷害擲骰額外增加一個d6。"},{"id":"240","category":"領域卡","name":"腐蝕射弹","group":"賢者領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時，使用你的熟練度造成d6+4点魔法傷害。此外，標記2或更多壓力點使其永久处於 「腐蝕」 狀态。目標处於 「腐蝕」 狀态時，每花費 2 壓力點，以其為目標的擲骰難度就會受到-1減值。此狀态可以叠加。"},{"id":"241","category":"領域卡","name":"高莖成塔","group":"賢者領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"每次休息一次，你可以在近距離範圍內召喚一根粗壮、扭曲的莖干，可供輕松攀爬。它可以長到遠距離範圍的高度。\n標記 1 壓力點來将此法術作為攻擊法術使用。对近距離範圍內的敵人或敵群進行一次施法擲骰。凌空爆漲的莖干會将你成功对抗的目標抬到空中并将其摔落，使用你的熟練度造成d8点物理傷害。"},{"id":"242","category":"領域卡","name":"死亡卷握","group":"賢者領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"对近距離範圍內一個的目標進行一次施法擲骰，并選擇下列選項之一：\n- 你将目標拉入近戰範圍，或将自己拉入目標的近戰範圍。\n- 你纏繞目標，迫使其標記 2 壓力點。\n- 你与目標之間的所有敵人必須成功進行一次反應擲骰（13），否則會被藤蔓擊中，受到3d6+2点物理傷害。\n成功時，藤蔓會從你的手中伸出，造成所選效果并暫時使目標处於 「束縛」 狀态。"},{"id":"243","category":"領域卡","name":"治療之域","group":"賢者領域","sub":"Lv.4","meta":"法術","rc":"RC.2","desc":"每長休一次，你可以在自己周圍召喚一片遍布治療植物的領域。你近距離範圍內到处都充滿了生機勃勃的自然氣息，使你和該區域內的所有盟友都能恢复 1 生命點。\n花費 2 希望點，使你和所有盟友改為恢复 2 生命點。"},{"id":"244","category":"領域卡","name":"荆棘皮肤","group":"賢者領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"每次休息一次，花費 1 希望點，使你的全身長出荆棘。当你這样做時，在此卡上放置等同於你的施法属性數量的標記。当你受到傷害時，你可以花費任意數量的標記，擲出相应數量的d6。将結果相加，并減少等量所受傷害。如果你在攻擊者的近戰範圍內，則将等量的傷害反弹給对方。\n当你休息時，清除所有未使用的標記。"},{"id":"245","category":"領域卡","name":"荒野壁垒","group":"賢者領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (13)。成功時，花費 2 希望點，生長出一個天然的圓頂形屏障，你和一名盟友可以在其中躲藏。身处圓頂內的生物不能成為攻擊目標，也不能進行攻擊。針对圓頂的攻擊自動成功。圓頂具有以下傷害閾值，持續到標記 3 生命點為止。在此卡上放置標記來表示標記生命點。\n阈值：15/30"},{"id":"246","category":"領域卡","name":"召喚坐騎","group":"賢者領域","sub":"Lv.6","meta":"法術","rc":"RC.0","desc":"花費任意數量的希望點，召喚等量的魔法坐騎（例如馬、骆驼或大象），可以供你和你的盟友騎乘，直到你的下一次長休或坐騎受到任何傷害。坐騎可以使你旅行時的陸上行進速度翻倍，面臨危險時，允許你在遠距離範圍內移動而無需擲骰。騎乘战馬的生物攻擊擲骰會收到-2的減值，傷害擲骰獲得+2的加值。"},{"id":"247","category":"領域卡","name":"豐收採集","group":"賢者領域","sub":"Lv.6","meta":"能力","rc":"RC.1","desc":"作為你的一個額外休整行動可選項，擲一個d6，看看你採集到什麼。与遊戲主持人一起描述它，并将其作為消耗品添加到你的物品欄中。你的隊伍一次最多可以攜带五件採集到的消耗品。\n- 1: 一份獨特的食物 (清除 2 壓力點)\n- 2: 一件美麗的聖物 (獲得 2 希望點)\n- 3: 一枚奧術符文 (在一次施法擲骰中獲得+2加值)\n- 4: 一瓶治療藥劑 (恢复 2 生命點)\n- 5: 一個幸運护身符 (重擲任意一個骰子)\n- 6: 從以上選項中自選一個。"},{"id":"248","category":"領域卡","name":"賢者恩澤","group":"賢者領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有4张或更多的領域卡來自賢者領域時，獲得下列增益：\n- 当你在自然環境中時，你的施法擲骰獲得+2加值。\n- 每休息一次，你在進行使用敏捷或本能属性的擲骰時，可以使你的敏捷或本能属性翻倍。你必須在擲骰前進行選擇。"},{"id":"249","category":"領域卡","name":"狂野浪湧","group":"賢者領域","sub":"Lv.7","meta":"法術","rc":"RC.2","desc":"每長休一次，標記 1 壓力點，引导你周圍的自然世界并增强自身。描述你的外表如何變化，然後将一個d6骰子放在這张卡上，1朝上。\n当狂野浪湧骰激活時，你将其作為加值加到你進行的每一次動作擲骰中。每当你将其值加到一次擲骰後，将狂野浪湧骰的骰值增加1。当骰值将超過6或你休息時，該形态消失，然後你必須額外標記 1 壓力點。"},{"id":"250","category":"領域卡","name":"森林精魂","group":"賢者領域","sub":"Lv.8","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (13)。成功時，花費任意數量的希望點，創造等量的小型森林精魂，精魂出現在你選擇的遠距離範圍內任意地点处，提供下列增益：\n- 你的盟友在攻擊精魂近戰範圍內的敵人時，攻擊擲骰獲得+3加值。\n- 处於精魂近戰範圍內的盟友在標記護甲槽時，可以額外標記 1 護甲槽。\n精魂在提供一次好处或受到任何傷害後消失。"},{"id":"251","category":"領域卡","name":"回春屏障","group":"賢者領域","sub":"Lv.8","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (15)。每次休息一次，成功時，在你鄰近範圍內創造一個臨時的保护能量屏障。施放此法術時，你和屏障內的所有盟友恢复 1d4 生命點。屏障存續期間，你和屏障內的所有盟友擁有物理傷害抗性。\n当你移動時，屏障會跟随你。"},{"id":"252","category":"領域卡","name":"野地神殿","group":"賢者領域","sub":"Lv.9","meta":"能力","rc":"RC.2","desc":"長休後，将等同於你配置和寶庫中賢者領域卡數量的標記放在此卡上。\n当你進行施法擲骰時，你可以在擲骰後花費任意數量標記，每花費一個標記獲得+1加值。\n当你对賢者領域法術的施法擲骰獲得關鍵成功時，獲得一個標記。\n当你進行長休時，清除所有未花費的標記。"},{"id":"253","category":"領域卡","name":"植物統御","group":"賢者領域","sub":"Lv.9","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (18)。每次長休一次，成功時，你可以重塑自然世界，改變你極遠範圍內任何地方的植物。例如，你可以讓樹木瞬間生長，清除一路的茂密藤蔓，或者創造一堵根須墙。"},{"id":"254","category":"領域卡","name":"自然之力","group":"賢者領域","sub":"Lv.10","meta":"法術","rc":"RC.2","desc":"標記 1 壓力點，變身為巨大的自然精魂，獲得下列增益：\n- 当你攻擊或施法擲骰成功時，傷害擲骰獲得+10加值。\n- 当你对近距離範圍內的生物造成足够傷害從而擊敗該生物時，你将其吸收并清除 1 護甲槽。\n- 你無法被 「束縛」 。在你進行動作擲骰之前，你必須花費 1 希望點。如果你無法花費 1 希望點，則恢复正常形态。"},{"id":"255","category":"領域卡","name":"狂風怒號","group":"賢者領域","sub":"Lv.10","meta":"法術","rc":"RC.2","desc":"選擇下列一種風暴，对極遠範圍內的所有目標進行一次施法擲骰。你成功对抗的目標将承受其效果，直到遊戲主持人在其輪次花費 1 恐懼點來結束此法術。\n- 「暴風雪」：造成 2d20+8 点魔法傷害，目標暫時处於 「脆弱」 狀态。\n- 「狂飓風」：造成 3d10+10 点魔法傷害，并選擇風向。目標無法逆風移動。\n- 「沙尘暴」：造成 5d6+9 点魔法傷害。從近戰範圍外進行的攻擊处於劣勢。"},{"id":"256","category":"領域卡","name":"曳光信標","group":"輝耀領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時，花費 1 希望點向目標射出一道閃烁的光束，使用你的熟練造成 d8+2 点魔法傷害。目標暫時处於 「脆弱」 狀态并發出明亮的光芒，直到此狀态解除。"},{"id":"257","category":"領域卡","name":"修复之触","group":"輝耀領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"你将雙手放在一個生物身上，引导治療魔法來愈合对方的傷口。当你能够花費幾分鐘专注於你正在帮助的目標時，你可以花費 2 希望點來恢复 1 生命點或清除 1 壓力點。\n每長休一次，当你在治療時学到了新东西，或者向你的隊友揭示了關於你的事情，你可以花費 2 希望點來恢复 2 生命點或清除 2 壓力點。"},{"id":"258","category":"領域卡","name":"解忧消難","group":"輝耀領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"每次休息一次，当一名盟友進行一次動作擲骰後，在結果生效前，你可以提供帮助或者鼓勵，讓其再進行一次擲骰。其必須接受擲骰的新結果。"},{"id":"259","category":"領域卡","name":"臨終遺言","group":"輝耀領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"你可以為一具尸體注入片刻生機，以便与之交談，進行一次施法擲骰 (13)。希望成功時，尸體最多回答三個問題。恐惧成功時，尸體回答一個問題。尸體會如实回答，但它無法提供生前不知道的信息。施法失敗時，或者当尸體回答完你的問題後，它将化為尘土。"},{"id":"260","category":"領域卡","name":"治愈之手","group":"輝耀領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"進行一次施法擲骰 (13)，并選擇一個除你以外的近戰範圍內的生物作為目標。成功時，標記 1 壓力點以使目標恢复 2 生命點或清除 2 壓力點。失敗時，標記 1 壓力點以使目標恢复 1 生命點或清除 1 壓力點。在下一次長休之前，你不能再次治療同一個目標。"},{"id":"261","category":"領域卡","name":"复蘇之風","group":"輝耀領域","sub":"Lv.3","meta":"能力","rc":"RC.2","desc":"每次休息一次，当你成功攻擊一個敵人時，你可以清除 3 壓力點或恢复 1 生命點。希望成功時，你還可以使近距離範圍內一個盟友清除 3 壓力點或恢复 1 生命點。"},{"id":"262","category":"領域卡","name":"理性之声","group":"輝耀領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"你带著無与倫比的威壓進行交涉。你在尝試緩和暴力局勢或说服某人聽從你的指令的動作擲骰中獲得優勢。\n你的信念亦賦予你面对威胁的勇氣。当你的所有壓力槽都被標記時，在傷害擲骰中你的熟練度+1。"},{"id":"263","category":"領域卡","name":"預言卜筮","group":"輝耀領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"每長休一次，花費 3 希望點來聯系某個遙遠存在，詢問一個關於近期未來事件、人物、地点或情况的“是或否”問題。当下現实将短暫消隱，答案會如幻象般呈現在你眼前。"},{"id":"264","category":"領域卡","name":"生命护符","group":"輝耀領域","sub":"Lv.4","meta":"法術","rc":"RC.1","desc":"花費 3 希望點并選擇一個近距離範圍內的盟友，其被一個發光的护符標記。当該盟友因任意理由被要求執行一次死亡行動時，改為恢复 1 生命點。\n該法術将會在避免一次死亡行動後、再次施放於其他目標時以及執行長休時結束。"},{"id":"265","category":"領域卡","name":"物質塑形","group":"輝耀領域","sub":"Lv.5","meta":"法術","rc":"RC.1","desc":"花費 1 希望點來塑形你所接触到的自然物質（如石头、冰或木头）的一部分，使其符合你的目的。該物體的尺寸需小於你。例如你可以用來制作基本工具、武器，或者在物體上創造出門、通道，等等。\n你只能影響在近距離範圍內你所能够触碰的物體。"},{"id":"266","category":"領域卡","name":"惩戒重擊","group":"輝耀領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"每次休息一次，花費 3 希望點以準备一次强有力的打擊。当你下次成功使用武器攻擊時，你的傷害擲骰結果翻倍。無論武器的傷害類型如何，此次攻擊都造成魔法傷害。"},{"id":"267","category":"領域卡","name":"复原術法","group":"輝耀領域","sub":"Lv.6","meta":"法術","rc":"RC.2","desc":"進行一次長休後，在此牌上放置等同於你施法属性加值數量的指示物。触摸一個生物并花費任意數量的指示物，每個指示物可以恢复 2 生命點或清除 2 壓力點。\n你也可以在触摸一個生物時從此牌上花費一個指示物，以清除 「脆弱」 狀态或治愈物理或魔法疾病（遊戲主持人可能會根據疾病的嚴重程度要求額外的指示物）。\n当你進行一次長休時，清除所有未花費的指示物。"},{"id":"268","category":"領域卡","name":"保护之域","group":"輝耀領域","sub":"Lv.6","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (16)，成功後。每長休一次，選擇遠距離範圍內的任意一点，并在該点創建一個可見的防护區域，覆蓋該点鄰近範圍內的所有盟友。当你這样做時，在此牌上放置一個面朝上的數值為1的d6骰子（或初始放一個指示物代替骰子）。当处於該區域的盟友受到傷害時，減少等同於骰子數值的傷害。然後，你将骰子的數值增加1。当骰子的數值超過6時，此效果結束。"},{"id":"269","category":"領域卡","name":"治愈打擊","group":"輝耀領域","sub":"Lv.7","meta":"法術","rc":"RC.1","desc":"当你对一個敵人造成傷害時，你可以花費 2 希望點來為鄰近範圍內的一個盟友恢复 1 生命點。"},{"id":"270","category":"領域卡","name":"輝耀恩澤","group":"輝耀領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你配置中有至少 4 张輝耀領域卡時，獲得下列增益：\n- 你的嚴重傷害閾值獲得+3加值\n- 每長休一次，当受到的傷害需要你標記一定數量的生命點時，你可以選擇標記等量的壓力點或花費等量的希望點來代替。"},{"id":"271","category":"領域卡","name":"护盾靈光","group":"輝耀領域","sub":"Lv.8","meta":"法術","rc":"RC.2","desc":"標記 1 壓力點，对鄰近範圍內的一個目標施加一個护盾靈光。当目標標記 1 護甲槽時，其将攻擊的嚴重程度額外降低一級。如果此法術使一個原本會受到傷害的生物改為不標記生命點，則此效果結束。\n你一次只能对一個生物維持护盾靈光。"},{"id":"272","category":"領域卡","name":"震撼烈陽","group":"輝耀領域","sub":"Lv.8","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰，釋放强大的灼熱陽光射線，对抗任意數量你面前遠距離範圍內的敵人。為每名你对抗成功且希望其被影響的目標花費 1 希望點，目標則必須進行一次反應擲骰（14）。\n如果成功，目標受到3d20+3魔法傷害。\n如果失敗，目標受到4d20+5魔法傷害并進入暈眩狀态，其将不能進行行動，直到狀态被清除。"},{"id":"273","category":"領域卡","name":"威壓靈光","group":"輝耀領域","sub":"Lv.9","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (15)，以魔法增强你的風採。成功時，花費 2 希望點，直到你下次長休，你的風度属性值等於你的施法属性值。\n当此法術激活時，敵人在以你為目標進行攻擊時必須標記 1 壓力點。"},{"id":"274","category":"領域卡","name":"救赎光束","group":"輝耀領域","sub":"Lv.9","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (16)。成功時，標記任意數量的壓力點，為站在一條長度為遠距離的光束下的所有盟友恢复总量為標記壓力數量的生命點，按照你的意愿任意分配。"},{"id":"275","category":"領域卡","name":"壮舉再現","group":"輝耀領域","sub":"Lv.10","meta":"法術","rc":"RC.3","desc":"当你或近距離範圍內的盟友使用了具有疲勞限制（例如，每次休息一次或每場遊戏一次）的特性時，你可以花費任意數量的希望點并擲出相同數量的 d6。如果任意一個骰子擲出 6，該特性可以再次使用。"},{"id":"276","category":"領域卡","name":"亡者蘇生","group":"輝耀領域","sub":"Lv.10","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰 (20)。成功時，使一個死亡時間不超過 100 年的生物恢复到完全狀态。然後擲一個 d6。結果為 5 或更低時，将此卡牌永久放入你的寶庫中。\n失敗時，你在一周內不能再次施放复活咒術。"},{"id":"277","category":"領域卡","name":"鐵骨铮铮","group":"勇氣領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"当你選擇不裝备护甲時，你的基础护甲值為 3 + 力量属性值，并使用下列數值作為你的基础傷害閾值：\n- 「位階 1」: 9/19\n- 「位階 2」: 11/24\n- 「位階 3」: 13/31\n- 「位階 4」: 15/38"},{"id":"278","category":"領域卡","name":"有力推擊","group":"勇氣領域","sub":"Lv.1","meta":"能力","rc":"RC.0","desc":"用你的主武器攻擊近戰範圍內的一個目標。成功時，你造成傷害并将其擊退至近距離範圍。希望成功時，你的傷害擲骰額外增加一個 d6。\n此外，你可以花費 1 希望點使其暫時处於 「脆弱」 狀态。"},{"id":"279","category":"領域卡","name":"吾身為盾","group":"勇氣領域","sub":"Lv.1","meta":"能力","rc":"RC.1","desc":"当鄰近範圍內的盟友即将受到傷害時，你可以標記 1 壓力點進行阻挡，使自己成為該次攻擊的目標。当你因此次攻擊受到傷害時，你可以標記任意數量的護甲槽。"},{"id":"280","category":"領域卡","name":"蠻力冲撞","group":"勇氣領域","sub":"Lv.2","meta":"能力","rc":"RC.1","desc":"你在战鬥中用尽全力。在使用近战武器進行攻擊且成功時，你的傷害擲骰獲得等同於你力量的加值。"},{"id":"281","category":"領域卡","name":"剛健風採","group":"勇氣領域","sub":"Lv.2","meta":"能力","rc":"RC.0","desc":"当你進行風度擲骰時，你可以花費 1 希望點将你的力量值加到擲骰結果中。\n此外，每次休息一次，当你即将獲得一個狀态時，你可以描述你的剛健風採如何在此情境下帮助你，并避免獲得該狀态。"},{"id":"282","category":"領域卡","name":"關鍵鼓舞","group":"勇氣領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"每次休息一次，当你攻擊獲得關鍵成功時，鄰近範圍內的所有盟友可以清除 1 壓力點或獲得 1 希望點。"},{"id":"283","category":"領域卡","name":"中流砥柱","group":"勇氣領域","sub":"Lv.3","meta":"能力","rc":"RC.1","desc":"每長休一次，当你安慰或激勵一個行動擲骰失敗的盟友時，你們兩人都可以清除 2 壓力點。"},{"id":"284","category":"領域卡","name":"激将大法","group":"勇氣領域","sub":"Lv.4","meta":"能力","rc":"RC.1","desc":"描述你如何嘲讽一個近距離範圍內的一個目標，然後对其進行一次 風度擲骰。成功時，目標必須標記 1 壓力點，且下一次遊戲主持人聚焦目標時，目標必須以你為目標進行攻擊，且該攻擊带有劣勢。"},{"id":"285","category":"領域卡","name":"堅盾後援","group":"勇氣領域","sub":"Lv.4","meta":"能力","rc":"RC.2","desc":"当一個近距離範圍內的盟友擲骰失敗時，你可以花費 2 希望點，允許其重擲希望骰或恐懼骰。"},{"id":"286","category":"領域卡","name":"护甲大師","group":"勇氣領域","sub":"Lv.5","meta":"能力","rc":"RC.1","desc":"当你穿著护甲時，你的护甲值獲得 +1 加值。\n休息期間，当你選擇修理护甲作為休整行動時，你的盟友也可以清除 1 護甲槽。"},{"id":"287","category":"領域卡","name":"振奋打擊","group":"勇氣領域","sub":"Lv.5","meta":"能力","rc":"RC.1","desc":"每次休息一次，当你攻擊獲得關鍵成功時，你和所有能看見或聽見你的盟友可以恢复 1 生命點或清除 1d4 壓力點。"},{"id":"288","category":"領域卡","name":"命中注定","group":"勇氣領域","sub":"Lv.6","meta":"能力","rc":"RC.1","desc":"当你的動作擲骰失敗時，你下一次動作擲骰獲得優勢。"},{"id":"289","category":"領域卡","name":"奋起直追","group":"勇氣領域","sub":"Lv.6","meta":"能力","rc":"RC.2","desc":"你的嚴重傷害閾值獲得等同於你的熟練度的加值。\n当你因一次攻擊標記 1 或更多生命點時，清除 1 壓力點。"},{"id":"290","category":"領域卡","name":"泰然自若","group":"勇氣領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"当你将要承受傷害時，你可以標記 1 壓力點将傷害降低一個等級。当你這样做時，擲一個 d6。結果為 3 或更低時，将此卡牌放入你的寶庫。"},{"id":"291","category":"領域卡","name":"勇氣恩澤","group":"勇氣領域","sub":"Lv.7","meta":"能力","rc":"RC.1","desc":"当你配置中的領域卡有 4 张或更多來自勇氣領域時，獲得下列增益：\n- 你的护甲值獲得 +1 加值。\n- 当你標記 1 点或更多生命點而未標記護甲槽時，恢复 1 護甲槽。"},{"id":"292","category":"領域卡","name":"火力全开","group":"勇氣領域","sub":"Lv.8","meta":"能力","rc":"RC.1","desc":"每長休一次，標記 3 壓力點來将你的機能發揮至極限。你的所有角色属性獲得 +2 加值，直到你下次休息。"},{"id":"293","category":"領域卡","name":"撼地猛擊","group":"勇氣領域","sub":"Lv.8","meta":"能力","rc":"RC.2","desc":"花費 2 希望點來猛砸你所在位置的地面，并对鄰近範圍內的所有目標，進行一次力量擲骰。你成功对抗的目標會被擊退至遠距離範圍，并且必須進行一次反應擲骰 (17)。失敗的目標承受 4d10+8 点傷害。成功的目標承受一半傷害。"},{"id":"294","category":"領域卡","name":"堅守陣線","group":"勇氣領域","sub":"Lv.9","meta":"能力","rc":"RC.1","desc":"描述你採取的防御姿态并花費 1 希望點。如果一個敵人移動至鄰近範圍內，其會被拉入近戰範圍并处於 「束縛」 狀态。\n該狀态持續到你移動或擲出恐惧失敗，或者遊戲主持人在其輪次花費 2 恐懼點來清除該狀态。"},{"id":"295","category":"領域卡","name":"以身作則","group":"勇氣領域","sub":"Lv.9","meta":"能力","rc":"RC.3","desc":"当你对一個敵人造成傷害時，你可以標記 1 壓力點并描述你如何鼓勵你的盟友。下一個对該敵人進行攻擊的玩家角色可以清除 1 壓力點或獲得 1 希望點。"},{"id":"296","category":"領域卡","name":"堅不可摧","group":"勇氣領域","sub":"Lv.10","meta":"能力","rc":"RC.4","desc":"当你標記最後一個生命點時，你可以改為擲一個 d6 并恢复等量的生命點，而不是進行一次死亡行動。然後将此卡牌放入你的寶庫。"},{"id":"297","category":"領域卡","name":"不滅甲胄","group":"勇氣領域","sub":"Lv.10","meta":"能力","rc":"RC.1","desc":"当你本应標記 1 護甲槽時，擲等同於你熟練度的 d6。如果擲出 6，則将傷害的嚴重程度降低一個阈值，而無需標記護甲槽。"},{"id":"298","category":"野獸形態","name":"迅捷斥候","group":"","sub":"T1","meta":"敏捷","rc":"","desc":"（狐狸、老鼠、黃鼠狼等）\n角色属性： 敏捷+1 閃避值+2\n攻擊擲骰： 近战 敏捷 d4 物理\n獲得優勢： 欺騙，定位，潛行\n敏捷： 你的移動悄無声息，你可以花費 1 希望點在遠距離範圍內移動而無需擲骰。\n脆弱： 当你受到重度傷害或更高的傷害時，解除野獸形態。"},{"id":"299","category":"野獸形態","name":"居家伴侣","group":"","sub":"T1","meta":"本能","rc":"","desc":"（貓、狗、兔子等）\n角色属性： 本能+1 閃避值+2\n攻擊擲骰： 近战 本能 d6 物理\n獲得優勢： 攀爬，定位，保护\n同伴： 当你帮助盟友時，你可以擲一個 d8 作為你的優勢骰。\n脆弱： 当你受到重度傷害或更高的傷害時，解除野獸形態。"},{"id":"300","category":"野獸形態","name":"靈巧食草者","group":"","sub":"T1","meta":"敏捷","rc":"","desc":"（鹿、瞪羚、山羊等）\n角色属性： 敏捷+1 閃避值+3\n攻擊擲骰： 近战 敏捷 d6 物理\n獲得優勢： 跳跃，潛行，疾跑\n難纏獵物： 当一次針对你的攻擊擲骰本应成功時，你可以標記 1 壓力點并擲一個 d4，将骰值加入你对抗這次攻擊的閃避值上。\n脆弱： 当你受到重度傷害或更高的傷害時，解除野獸形態。"},{"id":"301","category":"野獸形態","name":"群居捕食者","group":"","sub":"T1","meta":"力量","rc":"","desc":"（郊狼、鬣狗、狼等）\n角色属性： 力量+2 閃避值+1\n攻擊擲骰： 近战 力量 d8+2 物理\n獲得優勢： 攻擊，疾跑，追踪\n蹒跚打擊： 当你成功攻擊一個近戰範圍內的目標時，你可以標記 1 壓力點使目標暫時处於 「脆弱」 狀态。\n群體狩獵： 当你与緊接著在你之前行動的盟友攻擊了同一個目標時，将一個 d8 加入你的傷害擲骰。"},{"id":"302","category":"野獸形態","name":"深洋斥候","group":"","sub":"T1","meta":"敏捷","rc":"","desc":"（鳗魚、魚、章魚等）\n角色属性： 敏捷+1 閃避值+2\n攻擊擲骰： 近战 敏捷 d4 物理\n獲得優勢： 导航，潛行，遊泳\n水生： 你天生可以在水下呼吸和移動。\n脆弱： 当你受到重度傷害或更高的傷害時，你解除野獸形態。"},{"id":"303","category":"野獸形態","name":"追獵蜘蛛","group":"","sub":"T1","meta":"靈巧","rc":"","desc":"（狼蛛，穴居狼蛛等）\n角色属性： 靈巧+1 閃避值+2\n攻擊擲骰： 近战 靈巧 d6+1 物理\n獲得優勢： 攻擊，攀爬，潛行\n劇毒之咬： 当你成功攻擊一個近戰範圍內的目標時，目標暫時处於 「中毒」 狀态。每次 「中毒」 狀态的生物行動時，都會受到 1d10 点直接物理傷害。\n蛛網射手： 你可以制造堅韧的蛛網材料，可用於冒險和战鬥。蛛網足够堅韧，可以支撐一個生物。通過对其進行一次靈巧擲骰成功，你可以暫時 「束縛」 一個近距離範圍內的目標。"},{"id":"304","category":"野獸形態","name":"甲壳哨兵","group":"","sub":"T2","meta":"力量","rc":"","desc":"（犰狳、穿山甲、海龜等）\n角色属性： 力量+1 閃避值+1\n攻擊擲骰： 近战 力量 d8+2 物理\n獲得優勢： 挖掘，定位，保护\n硬化甲壳： 你堅硬的外壳使你对物理傷害具有抵抗。此外，標記 1 護甲槽以縮入壳中。在壳中時，应用抵抗後的物理傷害會再減少等於你护甲值的數值，但你無法執行其他行動，除非離开此形态。\n加農炮弹： 標記 1 壓力點允許盟友将你投擲或發射向一名敵人。為此，該盟友对一個近距離範圍內的目標進行一次使用敏捷或力量（由其選擇）的攻擊擲骰。成功時，造成使用投擲者熟練度的d12+2 点物理傷害。你可以花費 1 希望點來額外指定第一個目標鄰近範圍內的另一名敵人。第二個目標受到第一個目標所受傷害的一半。"},{"id":"305","category":"野獸形態","name":"健步行者","group":"","sub":"T2","meta":"敏捷","rc":"","desc":"（骆驼，馬，斑馬等）\n角色属性： 敏捷+1 閃避值+2\n攻擊擲骰： 近战 敏捷 d8+1 物理\n獲得優勢： 跳跃，导航，冲刺\n驮運： 你移動時可以最多驮運兩名自愿的盟友。\n踐踏： 標記 1 壓力點，在近距離範圍內沿直線移動，并对直線上近戰範圍內的所有目標進行一次攻擊。你成功攻擊的目標受到使用你的熟練度 d8+1 点物理傷害并暫時變為 「脆弱」 。"},{"id":"306","category":"野獸形態","name":"猛扑捕食者","group":"","sub":"T2","meta":"本能","rc":"","desc":"（獵豹、獅子、黑豹等）\n角色属性： 本能+1 閃避值+3\n攻擊擲骰： 近战 本能 d8+6 物理\n獲得優勢： 攻擊，攀爬，潛行\n迅捷： 花費 1 希望點，無需擲骰即可在遠距離範圍內移動。\n扑倒： 標記 1 壓力點以移動至一個目標的近戰範圍并对其進行攻擊擲骰。成功時，你的本次攻擊熟練度獲得 +2 加值，且目標必須標記 1 壓力點。"},{"id":"307","category":"野獸形態","name":"强大野獸","group":"","sub":"T2","meta":"力量","rc":"","desc":"（熊、公牛、驼鹿等）\n角色属性： 力量+1 閃避值+3\n攻擊擲骰： 近战 力量 d10+4 物理\n獲得優勢： 导航，保护，恐嚇\n殘暴： 每当你在傷害骰上擲出 1 時，你可以擲一個 d10 并将骰值加入傷害擲骰中。此外，在進行攻擊擲骰之前，你可以標記 1 壓力點，以獲得該攻擊的熟練度 +1 加值。\n厚实皮毛： 你的傷害閾值獲得 +2 加值。"},{"id":"308","category":"野獸形態","name":"突袭毒蛇","group":"","sub":"T2","meta":"靈巧","rc":"","desc":"（眼鏡蛇、響尾蛇、蝰蛇等）\n角色属性： 靈巧+1 閃避值+2\n攻擊擲骰： 鄰近 靈巧 d8+4 物理\n獲得優勢： 攀爬，欺騙，冲刺\n劇毒噬咬： 对鄰近範圍內的任意數量目標進行攻擊。成功時，目標暫時处於 「中毒」 狀态。 「中毒」 狀态生物每次行動時受到 1d10 点物理直接傷害。\n警告嘶声： 標記 1 壓力點迫使近戰範圍內的任意數量目標後退至鄰近範圍。"},{"id":"309","category":"野獸形態","name":"翔空猛禽","group":"","sub":"T2","meta":"靈巧","rc":"","desc":"（鷹，貓头鷹，渡鸦等）\n角色属性： 靈巧+1 閃避值+3\n攻擊擲骰： 近战 靈巧 d4+2 物理\n獲得優勢： 欺騙，定位，恐嚇\n鳥瞰視角： 你可以随意飛行。每次休息一次，当你在空中時，你可以無需擲骰向遊戲主持人詢問關於下方場景的一個問題。第一個根據此信息進行行動擲骰的角色，其擲骰獲得優勢。\n空心骨骼： 你的傷害閾值受到 −2 減值。"},{"id":"310","category":"野獸形態","name":"巨型捕食者","group":"","sub":"T3","meta":"力量","rc":"","desc":"（恐狼、迅猛龍、劍齒虎等）\n角色属性： 力量+2 閃避值+2\n攻擊擲骰： 近战 力量 d12+8 物理\n獲得優勢： 攻擊，潛行，冲刺\n驮運： 你移動時可以最多驮運兩名自愿的盟友。\n凶猛撕咬： 当你成功攻擊一個目標時，你可以花費 1 希望點使其暫時變為 「脆弱」 ，并且你的本次攻擊熟練度獲得 +1 加值。"},{"id":"311","category":"野獸形態","name":"翔空巨禽","group":"","sub":"T3","meta":"靈巧","rc":"","desc":"（巨鷹、獵鷹等）\n角色属性： 靈巧+2 閃避值+3\n攻擊擲骰： 近战 靈巧 d8+6 物理\n獲得優勢： 欺騙，干擾，定位\n鳥瞰視角： 你可以随意飛行。每次休息一次，当你在空中時，你可以無需擲骰向遊戲主持人詢問關於下方場景的一個問題。第一個根據此信息進行行動擲骰的角色，其擲骰獲得優勢。\n驮運： 你移動時可以最多驮運兩名自愿的盟友。"},{"id":"312","category":"野獸形態","name":"傳奇野獸","group":"","sub":"T3","meta":"（位階1選項升級）","rc":"","desc":"進化： 選擇一個位階1野獸形態選項，并成為該生物更大、更强的版本。处於此形态時，你保留原始形态的所有特性和特征，并獲得下列增益：\n- 傷害擲骰獲得 +6\n- 此形态使用的属性獲得 +1\n- 閃避值獲得 +2"},{"id":"313","category":"野獸形態","name":"巨型蜥種","group":"","sub":"T3","meta":"本能","rc":"","desc":"（短吻鳄、鳄魚、吉拉毒蜥等）\n角色属性： 本能+2 閃避值+1\n攻擊擲骰： 近战 本能 d10+7 物理\n獲得優勢： 攻擊，潛行，追踪\n體格防御： 你的傷害閾值獲得 +3 加值。\n捕食打擊： 当你成功攻擊近戰範圍內的一個目標時，你可以花費 1 希望點用你的颌部咬住該对手，使其暫時处於 「束縛」 和 「脆弱」 狀态。"},{"id":"314","category":"野獸形態","name":"深洋捕食者","group":"","sub":"T3","meta":"敏捷","rc":"","desc":"（海豚、虎鲸、鲨魚等）\n角色属性： 敏捷+2 閃避值+4\n攻擊擲骰： 近战 敏捷 d10+6 物理\n獲得優勢： 攻擊，遊泳，追踪\n水生： 你天生可以在水下呼吸和移動。\n凶猛撕咬： 当你成功攻擊一個目標時，你可以花費 1 希望點使其暫時处於 「脆弱」 狀态，并且你的本次攻擊熟練度獲得 +1 加值。"},{"id":"315","category":"野獸形態","name":"傳奇混種生物","group":"","sub":"T3","meta":"力量","rc":"","desc":"（獅鹫、斯芬克斯等）\n角色属性： 力量+2 閃避值+3\n攻擊擲骰： 近战 力量 d10+8 物理\n獲得優勢：\n混種特性： 要變形成此生物，額外標記 1 壓力點。從位階1至位階2的野獸形態選項中選擇任意兩個，從這些選項中总共選擇四個優勢和兩個特性。"},{"id":"316","category":"野獸形態","name":"庞然巨獸","group":"","sub":"T4","meta":"力量","rc":"","desc":"（大象、猛犸象、犀牛等）\n角色属性： 力量+3 閃避值+1\n攻擊擲骰： 近战 力量 d12+12 物理\n獲得優勢： 定位，保护，恐嚇，冲刺\n驮運： 你移動時可以最多驮運四名自愿的盟友。\n摧毀： 花費 1 希望點，在遠距離範圍內沿直線移動，并对直線上近戰範圍內的所有目標進行一次攻擊。你成功攻擊的目標會受到使用你的熟練度 d8+10 点物理傷害并暫時變為 「脆弱」 。\n無畏： 你的所有傷害閾值獲得 +2 加值。"},{"id":"317","category":"野獸形態","name":"神話空獵者","group":"","sub":"T4","meta":"靈巧","rc":"","desc":"（龍、翼龍、大鹏、雙足飛龍等）\n角色属性： 靈巧+3 閃避值+4\n攻擊擲骰： 近战 靈巧 d10+11 物理\n獲得優勢： 攻擊，欺騙，定位，导航\n驮運： 你移動時可以最多驮運三名自愿的盟友。\n致命猛禽： 你可以随意飛行，并且作為你的行動的一部分在遠距離範圍內移動。当你用同一個動作沿直線移動至少近距離範圍，并且攻擊敵人時，你可以重擲所有結果低於你熟練度的傷害骰。"},{"id":"318","category":"野獸形態","name":"神話野獸","group":"","sub":"T4","meta":"（升級版位階1或位階2選項）","rc":"","desc":"進化： 選擇一個位階1或位階2的野獸形態選項，并變成該生物更大、更强大的版本。处於此形态時，你保留原形态的所有属性和特性，并獲得下列增益：\n- 傷害擲骰獲得 +9\n- 該形态使用的属性獲得 +2 加成\n- 閃避值獲得 +3\n- 傷害骰增加一級大小（d6 變為 d8，d8 變為 d10等等）"},{"id":"319","category":"野獸形態","name":"可怖蜥種","group":"","sub":"T4","meta":"力量","rc":"","desc":"（腕龍、霸王龍等）\n角色属性： 力量+3 閃避值+2\n攻擊擲骰： 近战 力量 d12+10 物理\n獲得優勢： 攻擊，欺騙，恐嚇，追踪\n毀滅打擊： 当你对近戰範圍內的目標造成重傷時，你可以標記 1 壓力點，迫使其額外標記 1 生命點。\n巨獸行進： 你可以無需擲骰在遠距離範圍內移動。由於你的體型，你可以無視崎岖地形（由遊戲主持人決定）。"},{"id":"320","category":"野獸形態","name":"史詩海獸","group":"","sub":"T4","meta":"敏捷","rc":"","desc":"（巨型烏賊、鲸魚等）\n角色属性： 敏捷+3 閃避值+3\n攻擊擲骰： 近战 敏捷 d10+10 物理\n獲得優勢： 定位，保护，恐嚇，追踪\n海洋霸主： 你天生可以在水下呼吸和移動。当你对近戰範圍內的目標進行攻擊并成功時，你可以暫時使其处於 「束縛」 狀态。\n不屈： 当你将要標記 1 護甲槽時，擲一個d6。結果為5或更高時，将傷害等級降低一級且無需標記護甲槽。"},{"id":"321","category":"野獸形態","name":"神話混種生物","group":"","sub":"T4","meta":"力量","rc":"","desc":"（奇美拉、雞蛇怪、曼提柯尔等）\n角色属性： 力量+3 閃避值+2\n攻擊擲骰： 近战 力量 d12+10 物理\n獲得優勢：\n混種特性： 變形為這種生物時，額外標記 2 壓力點。從位階13中選擇任意三個野獸形態選項。從這些選項中总共選擇五個優勢和三個特性。"},{"id":"322","category":"職業","name":"刺客","group":"利刃 / 午夜","sub":"","meta":"","rc":"","desc":"死亡標記： 在使用武器成功進行攻擊時，你可以標記 1 壓力點令目標处於 「死亡標記」 狀态。你对陷入該狀态的目標進行攻擊時，在傷害擲骰中增加等同於你位階數量的d4。\n在同一時間，你只能对一個敵人維持 「死亡標記」 狀态，直至你進行一次休息、被標記的敵人被擊敗，或遊戲主持人花費數量等同於你位階的恐懼點來解除。\n來去自如： 花費 1 希望點向遊戲主持人詢問一種快速或不顯眼的方法，以進入或離开一個你所能見之处。你利用這個信息進行的下一次擲骰具有優勢。"},{"id":"323","category":"職業","name":"格鬥家","group":"勇氣 / 骸骨","sub":"","meta":"","rc":"","desc":"吾即武器： 你的徒手攻擊如同利刃一般强勁。当你未裝备其他武器時，你視為裝备了一件名為“鬥士打擊”的主武器。該武器使用你所選擇的一項属性，具有近战射程，使用你的熟練值造成 d8+d6 点物理傷害（d8和d6的骰子數量均随熟練值提升）。裝备此武器時，你的閃避值獲得 +1 加值。\n連環打擊： 当你使用近战武器進行一次成功的攻擊并擲出傷害後，你可以標記 1 壓力點來發動連環打擊。当你這样做時，擲出你的連擊骰并記录結果，然後繼續擲連擊骰，直到最新一次的擲骰結果低於前一次的結果為止。在此次攻擊中，你額外造成所有連擊骰結果总和的傷害。這些結果無法以任何方式被調整。\n你的連擊骰初始為d4。每位階一次，作為一個升級選項，你可以将連擊骰提升一個等級。"},{"id":"324","category":"職業","name":"靈巫","group":"賢者 / 恐怖","sub":"","meta":"","rc":"","desc":"诅咒術： 標記 1 壓力點，使遠距離範圍內的一個目標暫時進入 「诅咒」 狀态。处於 「诅咒」 狀态時，目標的傷害擲骰和難度獲得等同於你位階的減值。你同時能够同時诅咒的生物數量上限等同於你的施法属性。\n通靈術： 每長休一次，在平靜時刻，你可以与一位祖先、神祇、精魂或异界存在溝通。向其提出一個問題，然後擲數量等同於你施法属性的d6骰子。選擇一個骰子結果，參考下表獲得效果。\n- 1–3： 你尝到一種味道、聞到一種氣味，或感受到与答案相關的一種感覺。\n- 4–5： 你聽到声音或看到与答案相關的幻象。\n- 6： 你身臨其境地體验与問題答案相關的場景。"},{"id":"325","category":"職業","name":"邪術師","group":"恐怖 / 優雅","sub":"","meta":"","rc":"","desc":"宗主契約： 你向一個超自然实體——例如神祇、妖精或恶魔——献身以換取力量。将其名字寫在角色卡上，然後与遊戲主持人共同確定其權能領域（例如自然、混沌、智慧、恶作劇、愛、战爭、正義或死亡）。在進行与宗主權能領域相關的動作擲骰前，你可以花費 1 恩惠點祈求其援助，擲出你的宗主骰并将其結果加入擲骰总值。你的宗主骰初始為 d6，并在 5 級時提升至 d8。\n恩惠： 你初始擁有 3 恩惠點。你可以使用一個休整行動向宗主献上敬意。描述你的敬拜方式，然後獲得數量等同於你施法属性的恩惠點。此外，当你的動作擲骰擲出希望結果時，你可以選擇獲得 1 恩惠點，而非獲得 1 希望點。\n注： 你同時持有的恩惠點上限為 6。"},{"id":"326","category":"種族","name":"靈巧手指","group":"侏儒","sub":"","meta":"","rc":"","desc":"当你進行靈巧擲骰時，你可以花費 2 希望點來重擲你的希望骰。\n侏儒通常是體型矮小的類人生物，擁有锥形的头部和短距離傳送的能力。"},{"id":"327","category":"種族","name":"閃烁步伐","group":"侏儒","sub":"","meta":"","rc":"","desc":"每場景一次，你可以傳送到遠距離範圍內你能看見的另一处位置。\n侏儒通常是體型矮小的類人生物，擁有锥形的头部和短距離傳送的能力。"},{"id":"328","category":"種族","name":"石肤","group":"地裔","sub":"","meta":"","rc":"","desc":"創建角色時，你在护甲值和傷害閾值上永久獲得 +1 加值。\n地裔是身體由血肉与泥土組成的類人生物。"},{"id":"329","category":"種族","name":"磐石之固","group":"地裔","sub":"","meta":"","rc":"","desc":"当你接触地面時，你不能在違背你意愿的情况下被抬起或移動。\n地裔是身體由血肉与泥土組成的類人生物。"},{"id":"330","category":"種族","name":"聖輝靈光","group":"天輝族","sub":"","meta":"","rc":"","desc":"每長休一次，当近距離範圍內的一位盟友擲出恐惧結果時，你可以将其改為擲出希望結果。\n天輝族是一種有著翅膀和神聖印記的類人生物。"},{"id":"331","category":"種族","name":"天神之翼","group":"天輝族","sub":"","meta":"","rc":"","desc":"你擁有可以飛行的翅膀。每場景一次，当飛行時，你可以花費 1 希望點來代替標記 1 護甲槽。\n天輝族是一種有著翅膀和神聖印記的類人生物。"},{"id":"332","category":"種族","name":"兩棲","group":"潮裔","sub":"","meta":"","rc":"","desc":"你天生能够在水下呼吸和移動。\n潮裔是身體由血肉与水流構成的類人生物。"},{"id":"333","category":"種族","name":"生命之泉","group":"潮裔","sub":"","meta":"","rc":"","desc":"每次休息一次，当你能接触到少量水時，你可以標記 1 壓力點來治療自己或鄰近範圍內一名盟友 1 生命點。\n潮裔是身體由血肉与水流構成的類人生物。"},{"id":"334","category":"種族","name":"防火","group":"燼裔","sub":"","meta":"","rc":"","desc":"你对魔法或普通火焰造成的傷害免疫。\n燼裔是身體由血肉与火焰組成的類人生物。"},{"id":"335","category":"種族","name":"引燃","group":"燼裔","sub":"","meta":"","rc":"","desc":"標記 1 壓力點，用使火焰包裹你的主武器直至場景結束。当武器燃燒時，其會發出明亮光照，你使用該武器進行的傷害擲骰獲得 1d6 加值。\n燼裔是身體由血肉与火焰組成的類人生物。"},{"id":"336","category":"種族","name":"狂風之力","group":"空裔","sub":"","meta":"","rc":"","desc":"標記 1 壓力點以召喚一道强風，将你或一名鄰近範圍內的盟友攜带至多極遠距離处。此外，你总是可以控制自身的下落速度。\n空裔是身體由血肉与空氣構成的類人生物。"},{"id":"337","category":"種族","name":"風暴之眼","group":"空裔","sub":"","meta":"","rc":"","desc":"花費 2 希望點以賦予你或一名盟友的閃避值 +1 加值，直到你下次受到嚴重傷害，或你再次使用風暴之眼。\n空裔是身體由血肉与空氣構成的類人生物。"},{"id":"338","category":"社群","name":"失鄉之民","group":"","sub":"親如家人","meta":"","rc":"","desc":"每次休息一次，你可以花費 1 希望點，将一名盟友的經歷当作自己的經歷使用。当你這麼做時，描述你与該盟友相处的時光如何讓你為此刻做好了準备。\n当你加入一個新的社群，或重新找回原本的社群時，你可以永久将這张卡牌替換為对应社群的卡牌。\n你曾經属於另一個社群，但如今已不再是其中一员。 失鄉之民通常表現為：好奇、心怀希望、天真、孤獨、哀傷、异類。"},{"id":"339","category":"社群","name":"戰亂之民","group":"","sub":"勇敢面对","meta":"","rc":"","desc":"每場遊戏一次，当一次攻擊會使你標記 1 壓力點，你可以改為花費 1 希望點。\n作為戰亂之民的一员意味著你來自一個曾經或正在遭受战爭蹂躏的地方。 戰亂之民通常表現為：富有战略眼光、飽受創傷、意志堅定、精於算計、毫不動搖且忠於自身所奉行之事。"},{"id":"340","category":"社群","name":"沙丘之民","group":"","sub":"身若綠洲","meta":"","rc":"","desc":"在短休期間，你或一名盟友可以重擲一次用於休整行動的骰子并取較高的結果。\n作為沙丘之民的一员意味著你已在沙漠中那片不斷變幻的沙子与干旱氣候中安家落户。 沙丘之民通常表現為：適应力强、沉穩、善於合作、忠誠尽責、樂觀开朗且觀察敏锐。"},{"id":"341","category":"社群","name":"爐火之民","group":"","sub":"團結緊密","meta":"","rc":"","desc":"每次長休一次，你可以花費任意數量的希望點來給予遠距離範圍內一名盟友相同數量的希望點。\n作為爐火之民的一员意味著你出身寒微，曾在小村庄或農村生活過。 爐火之民通常表現為：謹慎、慷慨、封閉、健談、愛笑、重視傳統。"},{"id":"342","category":"社群","name":"自由之民","group":"","sub":"無拘無束","meta":"","rc":"","desc":"每場遊戏一次，当你擲出恐惧結果時，你可以将其改為擲出希望結果。\n作為自由之民的一员意味著你來自一個曾生活在专制統治下，如今已獲得解放的集體。 自由之民通常表現為：樂觀、警惕、勇敢、喜悦、充滿颠覆性，并背負著創傷。"},{"id":"343","category":"社群","name":"霜雪之民","group":"","sub":"吃苦耐勞","meta":"","rc":"","desc":"当你休息時，你清除 1 壓力點。\n作為霜雪之民的一员意味著你來自一個滿是冰雪之地。 霜雪之民通常表現為：機敏、合群、無畏、目標明確、寡言、溫暖。"},{"id":"344","category":"子職業","name":"執刑公會基石","group":"刺客","sub":"基石","meta":"敏捷施法","rc":"","desc":"先攻必胜： 你在每個場景的第一次成功的攻擊會造成雙倍傷害。\n伏擊： 你的“死亡標記”特性使用 d6 而不是 d4。\n選擇執刑公會，以致命的精準度擊殺目標。"},{"id":"345","category":"子職業","name":"執刑公會專精","group":"刺客","sub":"專精","meta":"敏捷施法","rc":"","desc":"絕命獵殺： 当你对一個敵人造成嚴重傷害時，你可以標記 1 壓力點使其額外標記 1 生命點。\n蝎式平衡： 对抗具有 「死亡標記」 狀态的生物对你發動的任何攻擊時，你的閃避值獲得 +2 加值。\n選擇執刑公會，以致命的精準度擊殺目標。"},{"id":"346","category":"子職業","name":"執刑公會大師","group":"刺客","sub":"大師","meta":"敏捷施法","rc":"","desc":"殺意已決： 每長休一次，当你在一次攻擊中失敗時，你可以花費 1 希望點來将其改為成功。\n背刺： 你的“死亡標記”特性使用 d8 而不是 d6。\n選擇執刑公會，以致命的精準度擊殺目標。"},{"id":"347","category":"子職業","name":"毒师公會基石","group":"刺客","sub":"基石","meta":"知識施法","rc":"","desc":"劇毒調配： 標記 1 壓力點，在此卡上放置 1d4+1 個指示物。当你進行一次成功的武器攻擊時，你可以消耗一個指示物，使目標遭受一種毒藥效果。你知曉以下毒藥：\n- 幽魂花瓣： 目標暫時处於 「脆弱」 狀态。\n- 墓穴孢子： 目標必須額外標記 1 壓力點。\n- 水蛭草： 在此次攻擊中，你額外造成 1d6 傷害。\n在你下一次長休時，清除此卡上的指示物。\n選擇毒师公會，使用嚴酷的痛苦削弱目標。"},{"id":"348","category":"子職業","name":"毒师公會專精","group":"刺客","sub":"專精","meta":"知識施法","rc":"","desc":"毒物圖鉴： 你額外掌握以下毒藥：\n- 午夜面纱： 目標的攻擊擲骰具有劣勢，直至其標記 1 壓力點以清除此狀态。\n- 戈尔貢之根： 目標暫時处於 「束縛」 狀态。\n雙生毒牙： 当你使一個具有 「死亡標記」 的目標遭受一種已知毒藥的效果時，可以額外花費 1 個指示物，使其同時遭受第二種已知毒藥的效果。\n選擇毒师公會，使用嚴酷的痛苦削弱目標。"},{"id":"349","category":"子職業","name":"毒师公會大師","group":"刺客","sub":"大師","meta":"知識施法","rc":"","desc":"毒術大師： 你額外掌握以下毒藥：\n- 凋零之種： 目標的傷害閾值永久性獲得 -3 減值，直至場景結束。此效应無法叠加。\n- 恐惧之葉： 在此次攻擊中，你額外造成等同於你恐懼骰結果的傷害。\n- 死骸荆棘： 目標反應擲骰具有劣勢，直至場景結束。\n蝮蛇赐福： 你对毒藥及其他毒素效果免疫。\n選擇毒师公會，使用嚴酷的痛苦削弱目標。"},{"id":"350","category":"子職業","name":"武藝達人基石","group":"格鬥家","sub":"基石","meta":"不可施法","rc":"","desc":"架勢武者： 你可以引导你的內心意志以施展武術架勢，在战鬥中獲得特殊增益。\n獲得武術架勢表并選擇兩個位階 1 武術架勢。每当你的角色升級時，選擇一個等於或小於你当前位階的額外架勢。\n選擇武藝達人，運用多種战鬥風格來歼敵。"},{"id":"351","category":"子職業","name":"武藝達人專精","group":"格鬥家","sub":"專精","meta":"不可施法","rc":"","desc":"敏锐防御： 当你被指定為一次攻擊的目標時，你可以花費 1 專注點，使你的閃避值在对抗此次攻擊中獲得等同於你位階的加值。\n专注轟擊： 花費 1 專注點進行一次本能擲骰，对抗近距離範圍內的一名敵人。若成功，使用你的熟練值造成 d20+3 魔法傷害。\n選擇武藝達人，運用多種战鬥風格來歼敵。"},{"id":"352","category":"子職業","name":"武藝達人大師","group":"格鬥家","sub":"大師","meta":"不可施法","rc":"","desc":"界限突破： 每次休息一次，你能够完成一項難以置信的體術壮舉，例如踏水而行、在相距甚遠的屋頂間跳跃，或無需擲骰即可攀爬建筑側面。当你這样做時，獲得 1 希望點并清除 1 壓力點。\n战鬥心流： 你可以標記 1 壓力點，而非花費專注點來轉入不同的架勢。此外，你可以花費 1 專注點，而非標記壓力點來發動連環打擊。\n選擇武藝達人，運用多種战鬥風格來歼敵。"},{"id":"353","category":"子職業","name":"重拳主宰基石","group":"格鬥家","sub":"基石","meta":"不可施法","rc":"","desc":"鋼筋鐵骨： 嚴重傷害閾值永久獲得 +3 加值。\n碾壓攻勢： 当你進行一次成功的攻擊後，你可以花費 1 希望點，将目標拋擲於近距離範圍內的某处，或强迫其標記 1 壓力點。\n選擇重拳主宰，用毀滅性重擊将对手碾碎。"},{"id":"354","category":"子職業","name":"重拳主宰專精","group":"格鬥家","sub":"專精","meta":"不可施法","rc":"","desc":"以一敵眾： 当你使用近战武器進行攻擊時，你可以花費任意數量的希望點，額外選擇等量個近戰範圍內的生物為目標。\n以眼還眼： 每次休息一次，当处於近戰範圍內的一名敵人迫使你標記任意數量的生命點時，你可以標記 1 壓力點，迫使敵人標記相同數量的生命點。\n選擇重拳主宰，用毀滅性重擊将对手碾碎。"},{"id":"355","category":"子職業","name":"重拳主宰大師","group":"格鬥家","sub":"大師","meta":"不可施法","rc":"","desc":"揮拳成瘾： 当你使用近战武器的攻擊中擲出關鍵成功時，你額外獲得 1 希望點、清除 1 壓力點，且該次攻擊熟練值 +1。\n愈战愈勇： 当你受到嚴重傷害時，你可以獲得 1 希望點或清除 1 壓力點。\n選擇重拳主宰，用毀滅性重擊将对手碾碎。"},{"id":"356","category":"子職業","name":"月亮集會基石","group":"靈巫","sub":"基石","meta":"本能施法","rc":"","desc":"夜幕魅影： 進行一次施法擲骰（難度 13） 使自身笼罩在迷人的幻象魅影之中。身披魅影期間，你在利用幻象外貌進行的擲骰上具有優勢。此外，近距離範圍內的敵人必須標記 1 壓力點才能攻擊你。\n除非你標記 1 壓力點來維持魅影，否則当你標記 1 生命點或造成傷害時，魅影效果會終止。\n選擇月亮集會，使用天穹之力來强化魔法。"},{"id":"357","category":"子職業","name":"月亮集會專精","group":"靈巫","sub":"專精","meta":"本能施法","rc":"","desc":"月華光束： 每場遊戏一次，你可以召喚一道月光，照亮近距離範圍內的區域，直至場景結束。沐浴在此月光下時，你和你的盟友在施法擲骰上獲得 +1 加值，并且可以看穿幻象。\n白光之怒： 当極遠範圍內的一個被诅咒的生物攻擊失敗時，其必須標記 1 壓力點。\n選擇月亮集會，使用天穹之力來强化魔法。"},{"id":"358","category":"子職業","name":"月亮集會大師","group":"靈巫","sub":"大師","meta":"本能施法","rc":"","desc":"月相變化： 在每場遊戏开始時，擲一枚d6并放在此卡上。你獲得与之对应的效果，直至本場遊戏結束。\n- 1 新月： 花費 1 希望點以抵消輕度傷害。\n- 2–3 盈月： 傷害擲骰獲得 +2 加值。\n- 4 滿月： 傷害閾值獲得 +3 加值。\n- 5–6 殘月： 閃避值獲得 +1 加值。\n每次休息一次，你可以花費 1 希望點，使此骰值增加 1 点。若從 6 增加，則變為 1。\n選擇月亮集會，使用天穹之力來强化魔法。"},{"id":"359","category":"子職業","name":"樹篱集會基石","group":"靈巫","sub":"基石","meta":"知識施法","rc":"","desc":"草藥療法： 当場景中的你或一名盟友因使用消耗品而清除 1 点或更多的生命值或壓力時，其清除量增加 1 点。\n附魔护符： 每次休息一次，你可以将自己的防护性魔力灌注於一件小物品中。花費任意數量的希望點，在此卡上放置等量的指示物。当持有护符者承受傷害時，花費 1 個指示物，使其標記的生命點減少 1 点。当你休息時，移除此卡上的所有指示物。\n選擇樹篱集會，運用技藝强化隊伍与自身。"},{"id":"360","category":"子職業","name":"樹篱集會專精","group":"靈巫","sub":"專精","meta":"知識施法","rc":"","desc":"行走兩界： 在平靜時刻，進行一次施法擲骰（難度 13）。每休息一次，成功時，你可以標記 1 壓力點，越過死亡的帷幕，与附近的任何精魂交談。在此卡上放置數量等同於你施法属性的指示物，每当一個精魂回答一個問題時，移除 1 個指示物。当最後一個指示物被移除或場景結束時，你返回到離开凡人界域時身处的相同位置。\n煩擾诅咒： 你对被诅咒的生物進行的攻擊具有優勢。\n選擇樹篱集會，運用技藝强化隊伍与自身。"},{"id":"361","category":"子職業","name":"樹篱集會大師","group":"靈巫","sub":"大師","meta":"知識施法","rc":"","desc":"力量之環： 每次休息一次，在地上畫出一個環繞你周圍、大小為鄰近範圍的圓圈，并在此卡上放置數量等同於你施法属性的指示物。在此圓圈內時，你和你的盟友在傷害閾值、攻擊擲骰和閃避上獲得 +2 加值。每当圓圈內的你或一名盟友進行一次動作擲骰或閃避一次攻擊時，移除 1 個指示物。此法術持續至最後一個指示物被移除或你離开圓圈為止。\n選擇樹篱集會，運用技藝强化隊伍与自身。"},{"id":"362","category":"子職業","name":"愤怒之契基石","group":"邪術師","sub":"基石","meta":"風度施法","rc":"","desc":"宗主之怒： 花費 1 恩惠點，将宗主的力量灌注於你的攻擊中，持續至你造成嚴重傷害或場景結束。此效果激活期間，当你進行傷害擲骰時，額外擲出數量等同於你位階的宗主骰，并将其总和加入造成的傷害。\n致命复仇： 当你因一次攻擊而標記任意數量的生命點時，你可以花費 1 恩惠點，擲出等量的宗主骰。每有一個結果為 4 或更高，攻擊者標記 1 生命點。\n選擇愤怒之契，彻底消滅所有与你為敵者。"},{"id":"363","category":"子職業","name":"愤怒之契專精","group":"邪術師","sub":"專精","meta":"風度施法","rc":"","desc":"威嚇延伸： 花費 1 恩惠點，将你主武器的射程提升一級（例如從近战至鄰近，或從鄰近至近距離），最高可達極遠。此效果在以此武器進行一次成功的攻擊後結束。\n削弱吾敵： 当你以希望成功对目標進行動作擲骰時，你可以花費任意數量的恩惠點，迫使目標標記等量的壓力點。\n選擇愤怒之契，彻底消滅所有与你為敵者。"},{"id":"364","category":"子職業","name":"愤怒之契大師","group":"邪術師","sub":"大師","meta":"風度施法","rc":"","desc":"恐怖攻擊： 花費 1 恩惠點重擲任意數量的傷害骰。你可以在同一次傷害擲骰中繼續花費恩惠點以使用此特性。\n超凡怒火： 每休息一次，当你承受傷害時，你可以花費任意數量的恩惠點，擲出等量的宗主骰，并選擇近距離範圍內、數量等同於最高結果的生物為目標。每個目標必須標記 1 生命點。\n選擇愤怒之契，彻底消滅所有与你為敵者。"},{"id":"365","category":"子職業","name":"無尽之契基石","group":"邪術師","sub":"基石","meta":"風度施法","rc":"","desc":"宗主邪披： 花費 1 恩惠點，使自身笼罩在宗主的恐怖形貌中，直至你承受嚴重傷害或該場景結束。此效果激活期間，你的傷害閾值獲得等同於你位階的加值，且你在威嚇目標的動作擲骰上具有優勢。\n不死之擁： 每次休息一次，花費任意數量的恩惠點并擲出等量的宗主骰。每有一個結果為 4 或更高，恢复 1 生命點。\n選擇無尽之契，以不死之姿屹立於强敵前。"},{"id":"366","category":"子職業","name":"無尽之契專精","group":"邪術師","sub":"專精","meta":"風度施法","rc":"","desc":"骇人祈喚： 当一名敵人以你或鄰近範圍內的盟友為攻擊目標時，你可以花費 1 恩惠點，使其在本次擲骰中具有劣勢。若該敵人此次擲骰失敗，其必須標記 1 壓力點。\n傷害吸收： 每次休息一次，你可以花費 1 恩惠點，将所受傷害減半。\n選擇無尽之契，以不死之姿屹立於强敵前。"},{"id":"367","category":"子職業","name":"無尽之契大師","group":"邪術師","sub":"大師","meta":"風度施法","rc":"","desc":"黑暗庇护： 每長休一次，当你将要承受傷害時，你可以花費 1 恩寵點，而非標記生命點。\n汲能災禍： 当一名敵人以你或鄰近範圍內的盟友為攻擊目標時，你可以花費 1 恩寵點來汲取其能量。当你這样做時，目標必須標記 1 壓力點且你可以清除 1 壓力點。在被汲取期間，目標在攻擊擲骰上（包括優勢或劣勢擲骰）使用d12替代d20，直至其擲出失敗結果為止。\n選擇無尽之契，以不死之姿屹立於强敵前。"},{"id":"368","category":"領域卡","name":"凋零一擊","group":"恐怖領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時：\n- 若為希望結果，目標受到使用你熟練值的d6+1魔法傷害；若為恐惧結果，目標受到使用你熟練值的d10+1魔法傷害。\n- 目標下一次成功造成傷害時傷害減半。\n失敗時，你必須花費 1 希望點或標記 1 壓力點。"},{"id":"369","category":"領域卡","name":"召喚恐魔","group":"恐怖領域","sub":"Lv.4","meta":"法術","rc":"RC.2","desc":"每場景一次，標記 1 壓力點以召喚一個异界生物攻擊一個遠距離範圍內的目標，造成使用你施法属性的d8+1魔法傷害。如果該目標因此次攻擊標記任意生命點，其必須進行一次反應擲骰（12） 以維持心智，失敗時，目標標記同等數量的壓力點。\n在完成攻擊後，該生物消散。"},{"id":"370","category":"領域卡","name":"同享傷痛","group":"恐怖領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"你能将痛苦從一個生物轉移至另一個生物。每次休息一次，对一個近戰範圍內的自愿生物，標記任意數量的生命點，恢复另一個近戰範圍內自愿生物同等數量的生命點。"},{"id":"371","category":"領域卡","name":"吸魂取魄","group":"恐怖領域","sub":"Lv.2","meta":"法術","rc":"RC.1","desc":"对鄰近範圍內一個目標進行一次施法擲骰。成功時，每長休一次，目標受到使用你熟練值的d20魔法傷害。如果擲骰結果為恐惧成功，此次攻擊的熟練值獲得 +1 加值。\n你可以恢复与目標在這次攻擊中標記生命點同等數量的生命點。"},{"id":"372","category":"領域卡","name":"品味苦痛","group":"恐怖領域","sub":"Lv.9","meta":"能力","rc":"RC.1","desc":"当一個位於近距離範圍內的敵人受到嚴重傷害時，你可以清除 1 壓力點。"},{"id":"373","category":"領域卡","name":"天谴咒罰","group":"恐怖領域","sub":"Lv.9","meta":"法術","rc":"RC.2","desc":"对遠距離範圍內的一個目標進行一次施法擲骰。成功時，標記任意數量的壓力點，擲同等數量的 d20，对其造成合計的魔法傷害。如果目標被這次攻擊擊敗，該目標遠距離內的其他所有敵人都要標記 1 壓力點。"},{"id":"374","category":"領域卡","name":"幽影罩纱","group":"恐怖領域","sub":"Lv.1","meta":"法術","rc":"RC.1","desc":"每次休息一次，你可以標記 1 壓力點使自己被暗影能量包裹。当你這样做時，放置与遊戲主持人恐惧池中的恐懼點同等數量的指示物在此卡上。当你被攻擊時，你可以花費任意數量的指示物，将這個攻擊擲骰的結果減去同等數量。\n在場景結束時，移除此卡上的所有指示物。"},{"id":"375","category":"領域卡","name":"恐怖恩澤","group":"恐怖領域","sub":"Lv.7","meta":"能力","rc":"RC.2","desc":"当你的配置中有 4 张或更多領域卡來自恐怖領域時，獲得下列增益：\n- 当你擲出恐惧成功時，你可以標記 2 壓力點以阻止遊戲主持人獲得 1 恐懼點。\n- 每次休息一次，当進行一次動作擲骰時，你獲得与遊戲主持人恐惧池內恐懼點同等數量的加值。"},{"id":"376","category":"領域卡","name":"恐怖話音","group":"恐怖領域","sub":"Lv.1","meta":"法術","rc":"RC.0","desc":"你可以魔法般地直接与一個你能看到的生物交談，用你的話语折磨該生物。对其進行一次施法擲骰。成功時，其必須標記 1 壓力點，并且因害怕僵住暫時陷入 「束縛」 狀态。"},{"id":"377","category":"領域卡","name":"恶意化身","group":"恐怖領域","sub":"Lv.10","meta":"法術","rc":"RC.2","desc":"標記 1 壓力點，變身為一個恐惧驅使的生物。在此形态下，你的傷害骰獲得等同於遊戲主持人恐惧池中恐懼點數量的 d6 加值。此外，当遊戲主持人花費 1 恐懼點聚焦你近距離範圍內的敵人時，你獲得 1 希望點。\n每当你進行動作擲骰時，必須花費 1 希望點。否則将回到你的普通形态。"},{"id":"378","category":"領域卡","name":"惊骇可怖","group":"恐怖領域","sub":"Lv.3","meta":"法術","rc":"RC.1","desc":"对近距離範圍內的一個目標進行一次施法擲骰。成功時，目標標記 1d4 壓力點，且你可以使目標逃離你一個距離單位（近距離到遠距離，遠距離到極遠，以此類推）。当擲出恐惧成功時，目標暫時陷入 「脆弱」 狀态。"},{"id":"379","category":"領域卡","name":"折磨鎖链","group":"恐怖領域","sub":"Lv.4","meta":"法術","rc":"RC.2","desc":"標記 2 壓力點，使近距離範圍內的一個目標暫時陷入 「鎖定」 狀态。当一個被 「鎖定」 的生物造成傷害時，標記的生命點數量 -1。你同時只能 「鎖定」 一個生物。"},{"id":"380","category":"領域卡","name":"暗黑大軍","group":"恐怖領域","sub":"Lv.8","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰（14）。每長休一次，成功時在近距離範圍內召喚一群邪魔跟随你移動，在此卡牌上放置 8 個指示物。每当你对鄰近範圍內的一名目標造成傷害時，你可以花費任意數量指示物增加同等數量的 1d8傷害。此外，每当你受到傷害時，你可以花費任意數量指示物降低同等數量的1d8傷害。每次你花費 1 指示物時，一只邪魔将依據你的指令執行相应行動，然後消散。\n在你下次休息時，移除此卡上的所有指示物。"},{"id":"381","category":"領域卡","name":"狰狞報应","group":"恐怖領域","sub":"Lv.2","meta":"法術","rc":"RC.2","desc":"当一名近距離範圍內的盟友受到來自一名你能看見的目標的傷害時，你可以使用你的施法属性進行一次反應擲骰对抗該目標。成功時，標記 1 壓力點对其造成使用你熟練值的d6魔法傷害。"},{"id":"382","category":"領域卡","name":"祈喚磨難","group":"恐怖領域","sub":"Lv.10","meta":"能力","rc":"RC.2","desc":"你对壓力點標記已滿的目標造成雙倍傷害。\n此外，如果近距離範圍內的一個敵人被擊敗時標記了所有壓力點，你獲得 1 希望點。"},{"id":"383","category":"領域卡","name":"跳嚇惊魂","group":"恐怖領域","sub":"Lv.6","meta":"法術","rc":"RC.1","desc":"当你对一個目標造成魔法傷害後，你可以標記 1 壓力點，立即傳送至其近戰範圍內。当你這样做時，目標处於 「脆弱」 狀态直到其標記生命點。"},{"id":"384","category":"領域卡","name":"邪能血肉","group":"恐怖領域","sub":"Lv.8","meta":"法術","rc":"RC.1","desc":"你的傷害閾值獲得等同你已標記壓力點數量的加值。\n此外，当你擲出恐惧結果時，你可以花費 2 希望點來清除 1 護甲槽。"},{"id":"385","category":"領域卡","name":"锥心刺骨","group":"恐怖領域","sub":"Lv.5","meta":"法術","rc":"RC.2","desc":"当你攻擊一個目標使其標記任意數量生命點時，你可以花費 1 希望點從該目標处吸取能量。遊戲主持人失去 1 恐懼點。"},{"id":"386","category":"領域卡","name":"饥饿墙體","group":"恐怖領域","sub":"Lv.7","meta":"法術","rc":"RC.2","desc":"進行一次施法擲骰（10）。成功時，你可以花費 1 希望點在遠距離範圍內的兩点之間創造一道翻湧的、充滿著扭曲死靈能量的可見墙體。這會持續至你標記下一個生命點或再次釋放此法術為止。任何在墙體生成時位於墙體內或穿過墙體的生物需標記 2 壓力點。"},{"id":"387","category":"領域卡","name":"鬼靈迷霧","group":"恐怖領域","sub":"Lv.5","meta":"法術","rc":"RC.0","desc":"花費 2 希望點，召喚詭异的迷霧，使你及近距離範圍內你選擇的盟友暫時靈體化。处於 「靈體」 狀态時，生物可穿越固體且免疫物理傷害。靈體生物穿越固體或進行動作擲骰後，或当前場景結束時，将恢复实體。"},{"id":"388","category":"領域卡","name":"黑暗火焰","group":"恐怖領域","sub":"Lv.6","meta":"法術","rc":"RC.2","desc":"每場景一次，花費任意數量希望點将同等數量的近距離範圍內的敵人視為火焰目標。每個目標進行一次反應擲骰（15）。失敗時，其受到使用你施法属性的d8+6魔法傷害并被黑暗火焰笼罩。成功時，其受到一半的傷害。"},{"id":"389","category":"轉變卡","name":"半神","group":"","sub":"","meta":"","rc":"","desc":"半神是體內流淌著神祇之血的生物。他們通常因神系出身、完成非凡壮舉，或接受神明的馈贈而獲得力量。\n神之所赐： 你在動作擲骰、反應擲骰和傷害擲骰中獲得 +1 加值。\n神聖重負： 当你擲骰失敗時，你必須標記 1 壓力點，或遊戲主持人獲得 1 恐懼點。"},{"id":"390","category":"轉變卡","name":"變形者","group":"","sub":"","meta":"","rc":"","desc":"變形者是能够改變自身形态的生物。無論這種能力是与生俱來，還是通過魔法或诅咒獲得，抑或是從异界存在得到此種能力，變形者与其身份之間都存在著獨特的聯系。\n改變外貌： 在休息期間，你可以使用一項休整行動以改變你的当前種族。当你這样做時，描述你的外貌發生了怎样的變化。\n略知皮毛： 当你改變種族時，你只能獲得所選種族的一項種族特性。你可以使用一項休整行動來切換另一項種族特性。"},{"id":"391","category":"轉變卡","name":"吸血鬼","group":"","sub":"","meta":"","rc":"","desc":"吸血鬼是擁有尖牙的不死生物，以活物之血為食。他們并非生來就是吸血鬼，而是被創造出來的——由另一名吸血鬼通過咬噬和血液交換而衍生，或通過神秘儀式轉化，抑或經由其他神秘手段轉變。\n尖牙： 使用你選擇的一種属性進行一次攻擊，以啃咬一個近戰範圍內的目標。成功時，造成使用你熟練值的d8物理傷害。\n飽餐： 若成功用尖牙攻擊可流血的生物，你可以標記 1 壓力點以飽餐。放置數量等同於你使目標標記的生命點數的指示物於此卡上。你可以同時儲存至多 6 個指示物。在進行動作擲骰前，你可以花費 1 指示物将恐懼骰替換為 d20。当你進行長休時，移除一個指示物。若此卡上沒有指示物，你的所有動作擲骰和反應擲骰都具有劣勢。"},{"id":"392","category":"轉變卡","name":"复生者","group":"","sub":"","meta":"","rc":"","desc":"复生者是被重新喚醒的尸體。無論是通過法術、神聖儀式、奧術实验，還是其他非自然手段，這些凡人都已作為不死生物從死亡的帷幕之後归來，并被束縛於自己腐坏的躯體之中。\n尸身： 休息期間，只有在你能獲取近期死亡生物的遺骸時，才能恢复生命點。描述你是如何利用這些材料來維护自己的身體的。\n不死不滅： 当你在死亡行動中選擇“孤注一擲”且失敗時，你可以選擇永久性地標記 1 生命點來換取成功。当你這样做時，你依舊使用希望骰的骰值來恢复生命點和清除壓力點。当你永久性地標記最後一個生命點時，你将穿越死亡的帷幕。"},{"id":"393","category":"轉變卡","name":"狼人","group":"","sub":"","meta":"","rc":"","desc":"狼人是能變身為大型超自然狼形的生物。有些是天生狼人，而另一些則因诅咒、被其他狼人咬傷导致的感染或其他非自然原因才發生這種轉變。\n狼形： 当你標記 1 或更多的生命點時，你可以標記 1 壓力點進入狼形态。当处於該形态時，你所有的攻擊擲骰和傷害擲骰獲得1d10的加值。当你在狼形态下擲出希望結果時，你必須標記 1 壓力點。你的狼形态将持續至你進入 「狂暴狼嚎」 狀态或休息為止。\n狂暴狼嚎： 当你在狼形态中標記最後一個壓力點時，将進入狂暴。擲出數量等同於你位階的d20，对鄰近範圍內的所有生物造成等同於擲骰結果的物理傷害，然後退出狼形态。"},{"id":"394","category":"轉變卡","name":"鬼魂","group":"","sub":"","meta":"","rc":"","desc":"鬼魂是徘徊於凡人界域的逝者靈體。他們在穿過死亡的帷幕之後，可能通過亡靈儀式、煉金实验或至愛的絕望而被召喚出來——也可能靈魂根本就從未穿過那片帷幕。\n未竟之事： 与你的遊戲主持人商定，是什麼意圖或愿望讓你流連於凡人界域。当你了却此事，便能穿越死亡的帷幕。\n轉瞬即逝： 你的躯體時而有形，時而無形。你对物理傷害具有抗性，承受雙倍魔法傷害，并可標記 2 壓力點以短暫穿過实體物質。"}];
+
+    const STORAGE_KEY = 'dh_handbook_state_v1';
+
+    let state = {
+      handIds: [],
+      usedIds: [],
+      theme: 'anemo',
+      font: 'kaisei',
+      activeView: 'hand', // 'hand' | 'library'
+      handMode: 'cover'   // 'cover' (3D 扇形) | 'list'
+    };
+
+    /* 3D 扇形手牌物理引擎狀態 */
+    let activeHandFilter = '全部';
+    let filteredHandCards = [];
+    let fanCardEls = [];
+    let targetIndex = 0;
+    let currentIndex = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startIndex = 0;
+    let movedDistance = 0;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.handIds = Array.isArray(parsed.handIds) ? parsed.handIds : [];
+          state.usedIds = Array.isArray(parsed.usedIds) ? parsed.usedIds : [];
+          state.theme = parsed.theme || 'anemo';
+          state.font = parsed.font || 'kaisei';
+        } else {
+          state.handIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+        }
+      } catch (e) {
+        state.handIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+      }
+      applyAppearance();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        handIds: state.handIds,
+        usedIds: state.usedIds,
+        theme: state.theme,
+        font: state.font
+      }));
+    }
+
+    function applyAppearance() {
+      document.body.setAttribute('data-theme', state.theme);
+      document.body.setAttribute('data-font', state.font);
+      document.querySelectorAll('#theme-grid .theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === state.theme);
+      });
+      document.querySelectorAll('#font-grid .theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.font === state.font);
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCardById(id) {
+      return ALL_CARDS.find(c => c.id === String(id));
+    }
+
+    /* === 奇幻星塵粒子動畫 === */
+    (function initParticles() {
+      const canvas = document.getElementById('magic-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      for (let i = 0; i < 52; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.08,
+          a: Math.random() * 0.7 + 0.2
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const rgb = getComputedStyle(document.body).getPropertyValue('--particle-color').trim() || '108, 232, 202';
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${p.a})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = `rgba(${rgb}, 0.8)`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    /* === 3D 扇形手牌區 === */
+    const fanStageEl = document.getElementById('fan-stage');
+    const fanDeckEl = document.getElementById('fan-deck');
+    const handFilterBarEl = document.getElementById('hand-filter-bar');
+    const activeInfoEl = document.getElementById('active-info');
+    const scrubberEl = document.getElementById('fan-scrubber');
+    const btnFanTap = document.getElementById('btn-fan-tap');
+    const btnFanRemove = document.getElementById('btn-fan-remove');
+    const btnFanDetail = document.getElementById('btn-fan-detail');
+
+    function renderHandFilterBar(handCards) {
+      const cats = new Set(['全部']);
+      handCards.forEach(c => cats.add(c.category || '其他'));
+      const list = Array.from(cats);
+      if (!list.includes(activeHandFilter)) activeHandFilter = '全部';
+
+      handFilterBarEl.innerHTML = '';
+      list.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (cat === activeHandFilter ? ' is-active' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          activeHandFilter = cat;
+          renderHand(true);
+        });
+        handFilterBarEl.appendChild(btn);
+      });
+    }
+
+    function renderHand(resetCenter = false) {
+      const handCards = state.handIds.map(getCardById).filter(Boolean);
+      document.getElementById('hand-count').textContent = handCards.length;
+      document.getElementById('total-count').textContent = ALL_CARDS.length;
+
+      const listWrap = document.getElementById('hand-list-wrap');
+      const controls = document.getElementById('fan-controls');
+      const isFan = state.handMode === 'cover';
+
+      handFilterBarEl.style.display = isFan ? 'flex' : 'none';
+      fanStageEl.style.display = isFan ? 'flex' : 'none';
+      controls.style.display = isFan ? 'block' : 'none';
+      listWrap.classList.toggle('active', !isFan);
+      document.getElementById('btn-toggle-hand-mode').textContent = isFan ? '☰ 列表' : '✦ 扇形';
+
+      renderHandFilterBar(handCards);
+
+      filteredHandCards = activeHandFilter === '全部'
+        ? handCards
+        : handCards.filter(c => (c.category || '其他') === activeHandFilter);
+
+      fanDeckEl.innerHTML = '';
+      fanCardEls = [];
+
+      if (handCards.length === 0) {
+        const emptyHtml = `<div class="empty-state">
+          <h3>手牌區目前是空的</h3>
+          <p>點擊右下角「✦ 圖鑑庫」，從 Daggerheart 卡牌中加入你的裝備與法術吧！</p>
+          <button class="icon-btn" onclick="switchView('library')">前往圖鑑庫</button>
+        </div>`;
+        fanDeckEl.innerHTML = emptyHtml;
+        listWrap.innerHTML = emptyHtml;
+        activeInfoEl.innerHTML = '無手牌';
+        scrubberEl.max = 0;
+        scrubberEl.value = 0;
+        return;
+      }
+
+      if (filteredHandCards.length === 0) {
+        fanDeckEl.innerHTML = `<div class="empty-state"><p>此分類暫無手牌</p></div>`;
+        activeInfoEl.innerHTML = '無手牌';
+        scrubberEl.max = 0;
+        scrubberEl.value = 0;
+      } else {
+        const maxIdx = filteredHandCards.length - 1;
+        scrubberEl.max = maxIdx;
+        targetIndex = resetCenter
+          ? Math.floor(filteredHandCards.length / 2)
+          : clamp(targetIndex, 0, maxIdx);
+        currentIndex = clamp(currentIndex, 0, maxIdx);
+
+        fanCardEls = filteredHandCards.map((card, i) => {
+          const used = state.usedIds.includes(card.id);
+          const metaParts = [card.group, card.sub, card.meta].filter(Boolean).map(escapeHtml);
+          const el = document.createElement('article');
+          el.className = 'fan-card' + (used ? ' is-tapped' : '');
+          el.innerHTML = `
+            ${used ? '<div class="card-status-badge">已使用 / 橫置</div>' : ''}
+            <div class="card-header">
+              <span class="card-cat">${escapeHtml(card.category)}</span>
+              ${card.rc ? `<span class="card-rc">${escapeHtml(card.rc)}</span>` : ''}
+            </div>
+            <div class="card-title">${escapeHtml(card.name)}</div>
+            <div class="card-meta-row">${metaParts.map(m => `<span>${m}</span>`).join(' · ') || '<span>基本卡牌</span>'}</div>
+            <div class="card-body">${escapeHtml(card.desc)}</div>
+          `;
+          el.addEventListener('click', () => {
+            if (movedDistance < 8) {
+              targetIndex = i;
+            }
+          });
+          fanDeckEl.appendChild(el);
+          return el;
+        });
+      }
+
+      // 列表檢視渲染
+      listWrap.innerHTML = handCards.map(card => {
+        const used = state.usedIds.includes(card.id);
+        const metaParts = [card.group, card.sub, card.meta].filter(Boolean).map(escapeHtml);
+        return `
+          <article class="mini-card" style="${used ? 'opacity:0.65;' : ''}">
+            <div class="card-header" style="margin-bottom:0;">
+              <span class="card-cat">${escapeHtml(card.category)}</span>
+              ${card.rc ? `<span class="card-rc">${escapeHtml(card.rc)}</span>` : ''}
+            </div>
+            <div class="card-title" style="font-size:1.05rem;">${escapeHtml(card.name)} ${used ? '<small style="color:#ff9f9d;">(已用)</small>' : ''}</div>
+            <div class="card-meta-row" style="margin-bottom:4px;padding-bottom:4px;">${metaParts.join(' · ')}</div>
+            <div class="mini-card-desc">${escapeHtml(card.desc)}</div>
+            <div class="mini-card-foot">
+              <button class="card-act-btn" onclick="openDetail('${card.id}')">詳情</button>
+              <button class="card-act-btn primary" onclick="toggleUsed('${card.id}')">${used ? '恢復' : '已用'}</button>
+              <button class="card-act-btn danger" onclick="removeFromHand('${card.id}')">移除</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function animateFanDeck() {
+      if (state.activeView === 'hand' && state.handMode === 'cover' && filteredHandCards.length && fanCardEls.length) {
+        const maxIdx = filteredHandCards.length - 1;
+        currentIndex += (targetIndex - currentIndex) * (isDragging ? 0.35 : 0.14);
+        if (Math.abs(targetIndex - currentIndex) < 0.001 && !isDragging) {
+          currentIndex = targetIndex;
+        }
+
+        const isMobile = window.innerWidth <= 480;
+        const spreadX = isMobile ? 64 : 92;
+        const centerLiftZ = isMobile ? 110 : 160;
+        const sideDepthZ = isMobile ? -90 : -130;
+        const maxRotY = 58;
+        const fanRotZ = 5.5;
+        const nearest = Math.round(clamp(currentIndex, 0, maxIdx));
+
+        fanCardEls.forEach((el, i) => {
+          const offset = i - currentIndex;
+          const abs = Math.abs(offset);
+          const sign = Math.sign(offset);
+
+          const x = offset * spreadX + sign * Math.min(abs, 1) * (isMobile ? 42 : 76);
+          const z = abs < 1
+            ? centerLiftZ * (1 - abs) + sideDepthZ * abs
+            : sideDepthZ - (abs - 1) * 55;
+
+          const rotY = -sign * Math.min(abs, 1) * maxRotY;
+          const rotZ = offset * fanRotZ;
+          const y = abs * abs * (isMobile ? 6 : 8);
+          const scale = Math.max(0.72, 1 - abs * 0.08);
+          const opacity = abs > 3.6 ? 0 : Math.max(0.25, 1 - abs * 0.22);
+          const used = state.usedIds.includes(filteredHandCards[i].id);
+          const brightness = (used ? 0.62 : 1) * Math.max(0.45, 1 - abs * 0.2);
+
+          el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+          el.style.zIndex = String(100 - Math.round(abs * 10));
+          el.style.opacity = opacity.toFixed(3);
+          el.style.filter = `brightness(${brightness.toFixed(2)})`;
+          el.classList.toggle('is-active', i === nearest);
+        });
+
+        const activeCard = filteredHandCards[nearest];
+        const activeUsed = state.usedIds.includes(activeCard.id);
+        activeInfoEl.innerHTML = `${escapeHtml(activeCard.name)}<span>(${nearest + 1} / ${filteredHandCards.length})</span>`;
+        btnFanTap.textContent = activeUsed ? '恢復就緒' : '標記已用';
+
+        if (!isDragging && document.activeElement !== scrubberEl) {
+          scrubberEl.value = currentIndex.toFixed(2);
+        }
+      }
+      requestAnimationFrame(animateFanDeck);
+    }
+
+    // 拖曳互動
+    fanStageEl.addEventListener('pointerdown', e => {
+      if (!filteredHandCards.length) return;
+      isDragging = true;
+      startX = e.clientX;
+      startIndex = targetIndex;
+      movedDistance = 0;
+      fanStageEl.setPointerCapture(e.pointerId);
+    });
+    fanStageEl.addEventListener('pointermove', e => {
+      if (!isDragging || !filteredHandCards.length) return;
+      const dx = e.clientX - startX;
+      movedDistance = Math.max(movedDistance, Math.abs(dx));
+      const sensitivity = window.innerWidth <= 480 ? 115 : 150;
+      targetIndex = clamp(startIndex - dx / sensitivity, -0.35, filteredHandCards.length - 0.65);
+    });
+    function endFanDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (filteredHandCards.length) {
+        targetIndex = clamp(Math.round(targetIndex), 0, filteredHandCards.length - 1);
+      }
+    }
+    fanStageEl.addEventListener('pointerup', endFanDrag);
+    fanStageEl.addEventListener('pointercancel', endFanDrag);
+
+    // 滑鼠滾輪
+    fanStageEl.addEventListener('wheel', e => {
+      if (!filteredHandCards.length) return;
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      targetIndex = clamp(targetIndex + delta * 0.004, 0, filteredHandCards.length - 1);
+      clearTimeout(fanStageEl._wheelSnap);
+      fanStageEl._wheelSnap = setTimeout(() => {
+        targetIndex = clamp(Math.round(targetIndex), 0, filteredHandCards.length - 1);
+      }, 140);
+    }, { passive: false });
+
+    // 底部拉條
+    scrubberEl.addEventListener('input', e => {
+      targetIndex = parseFloat(e.target.value);
+    });
+    scrubberEl.addEventListener('change', () => {
+      if (filteredHandCards.length) {
+        targetIndex = clamp(Math.round(targetIndex), 0, filteredHandCards.length - 1);
+      }
+    });
+
+    // 底部快速按鈕
+    btnFanDetail.addEventListener('click', () => {
+      if (!filteredHandCards.length) return;
+      const idx = Math.round(clamp(targetIndex, 0, filteredHandCards.length - 1));
+      openDetail(filteredHandCards[idx].id);
+    });
+    btnFanTap.addEventListener('click', () => {
+      if (!filteredHandCards.length) return;
+      const idx = Math.round(clamp(targetIndex, 0, filteredHandCards.length - 1));
+      toggleUsed(filteredHandCards[idx].id);
+    });
+    btnFanRemove.addEventListener('click', () => {
+      if (!filteredHandCards.length) return;
+      const idx = Math.round(clamp(targetIndex, 0, filteredHandCards.length - 1));
+      removeFromHand(filteredHandCards[idx].id);
+    });
+
+    function toggleUsed(id) {
+      const idx = state.usedIds.indexOf(id);
+      if (idx >= 0) state.usedIds.splice(idx, 1);
+      else state.usedIds.push(id);
+      saveState();
+      renderHand(false);
+    }
+
+    function addToHand(id) {
+      if (!state.handIds.includes(id)) {
+        state.handIds.push(id);
+        saveState();
+        showToast('已加入手牌區 ✦');
+        renderLibrary();
+        renderHand(false);
+      } else {
+        showToast('此卡牌已在手牌中');
+      }
+    }
+
+    function removeFromHand(id) {
+      state.handIds = state.handIds.filter(x => x !== id);
+      state.usedIds = state.usedIds.filter(x => x !== id);
+      saveState();
+      showToast('已放回牌庫');
+      renderHand(false);
+      renderLibrary();
+    }
+
+    /* === 圖鑑庫與篩選 === */
+    const CATEGORIES = ['全部', '職業', '子職業', '種族', '社群', '領域卡', '野獸形態', '轉變卡', '其他'];
+    let selectedCat = '全部';
+
+    function initFilters() {
+      const chipsWrap = document.getElementById('category-chips');
+      chipsWrap.innerHTML = CATEGORIES.map(cat =>
+        `<button class="chip ${cat === selectedCat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
+      chipsWrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCat = btn.dataset.cat;
+          chipsWrap.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', b === btn));
+          populateSubFilters();
+          renderLibrary();
+        });
+      });
+      populateSubFilters();
+    }
+
+    function populateSubFilters() {
+      const pool = selectedCat === '全部' ? ALL_CARDS : ALL_CARDS.filter(c => c.category === selectedCat);
+      const groups = [...new Set(pool.map(c => c.group).filter(Boolean))].sort();
+      const levels = [...new Set(pool.map(c => c.sub).filter(Boolean))].sort();
+
+      const gSel = document.getElementById('group-filter');
+      const lSel = document.getElementById('level-filter');
+      const prevG = gSel.value, prevL = lSel.value;
+
+      gSel.innerHTML = `<option value="">全部領域 / 所屬</option>` + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      lSel.innerHTML = `<option value="">全部等級 / 位階</option>` + levels.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+      if (groups.includes(prevG)) gSel.value = prevG;
+      if (levels.includes(prevL)) lSel.value = prevL;
+    }
+
+    function renderLibrary() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const g = document.getElementById('group-filter').value;
+      const l = document.getElementById('level-filter').value;
+
+      const filtered = ALL_CARDS.filter(c => {
+        if (selectedCat !== '全部' && c.category !== selectedCat) return false;
+        if (g && c.group !== g) return false;
+        if (l && c.sub !== l) return false;
+        if (q) {
+          const hay = `${c.name} ${c.category} ${c.group} ${c.sub} ${c.meta} ${c.desc}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('lib-count').textContent = `${filtered.length} 張`;
+      const grid = document.getElementById('library-grid');
+      grid.innerHTML = filtered.map(c => {
+        const inHand = state.handIds.includes(c.id);
+        const metaParts = [c.group, c.sub, c.meta].filter(Boolean).map(escapeHtml);
+        return `
+          <article class="mini-card">
+            <div class="card-header" style="margin-bottom:0;">
+              <span class="card-cat">${escapeHtml(c.category)}</span>
+              ${c.rc ? `<span class="card-rc">${escapeHtml(c.rc)}</span>` : ''}
+            </div>
+            <div class="card-title" style="font-size:1.05rem;">${escapeHtml(c.name)}</div>
+            <div class="card-meta-row" style="margin-bottom:4px;padding-bottom:4px;">${metaParts.join(' · ') || 'Daggerheart'}</div>
+            <div class="mini-card-desc">${escapeHtml(c.desc)}</div>
+            <div class="mini-card-foot">
+              <button class="card-act-btn" onclick="openDetail('${c.id}')">詳情</button>
+              <button class="card-act-btn ${inHand ? 'danger' : 'primary'}" onclick="${inHand ? `removeFromHand('${c.id}')` : `addToHand('${c.id}')`}">
+                ${inHand ? '移除手牌' : '+ 加入手牌'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const c = getCardById(id);
+      if (!c) return;
+      const inHand = state.handIds.includes(c.id);
+      const metaParts = [c.group, c.sub, c.meta, c.rc].filter(Boolean).map(escapeHtml);
+      document.getElementById('detail-content').innerHTML = `
+        <div class="modal-title">
+          <span>${escapeHtml(c.name)}</span>
+          <button class="icon-btn" onclick="closeDetail()">✕</button>
+        </div>
+        <div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="card-cat">${escapeHtml(c.category)}</span>
+          ${metaParts.map(m => `<span class="card-rc" style="background:rgba(255,255,255,0.06);border-color:var(--gold-dim);color:var(--text-sub);">${m}</span>`).join('')}
+        </div>
+        <div style="font-size:0.9rem;line-height:1.75;white-space:pre-wrap;color:#f4f1ea;margin-bottom:16px;">${escapeHtml(c.desc)}</div>
+        <div style="display:flex;gap:8px;">
+          <button class="card-act-btn ${inHand ? 'danger' : 'primary'}" onclick="${inHand ? `removeFromHand('${c.id}')` : `addToHand('${c.id}')`};closeDetail();">
+            ${inHand ? '放回牌庫' : '+ 加入手牌區'}
+          </button>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+    function closeDetail() {
+      document.getElementById('detail-modal').classList.remove('open');
+    }
+
+    /* === 視圖切換 === */
+    function switchView(view) {
+      state.activeView = view;
+      document.getElementById('view-hand').classList.toggle('active', view === 'hand');
+      document.getElementById('view-library').classList.toggle('active', view === 'library');
+      document.getElementById('fab-switch').textContent = view === 'hand' ? '✦ 圖鑑庫' : '‹ 返回手牌';
+      if (view === 'library') renderLibrary();
+      else renderHand(false);
+    }
+
+    /* === 事件綁定 === */
+    document.getElementById('fab-switch').addEventListener('click', () => {
+      switchView(state.activeView === 'hand' ? 'library' : 'hand');
+    });
+    document.getElementById('btn-toggle-hand-mode').addEventListener('click', () => {
+      state.handMode = state.handMode === 'cover' ? 'list' : 'cover';
+      renderHand(false);
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderLibrary);
+    document.getElementById('group-filter').addEventListener('change', renderLibrary);
+    document.getElementById('level-filter').addEventListener('change', renderLibrary);
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      document.getElementById('settings-modal').classList.add('open');
+    });
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      document.getElementById('settings-modal').classList.remove('open');
+    });
+    document.getElementById('settings-modal').addEventListener('click', e => {
+      if (e.target.id === 'settings-modal') e.target.classList.remove('open');
+    });
+    document.getElementById('detail-modal').addEventListener('click', e => {
+      if (e.target.id === 'detail-modal') closeDetail();
+    });
+
+    document.querySelectorAll('#theme-grid .theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.theme;
+        applyAppearance();
+        saveState();
+      });
+    });
+    document.querySelectorAll('#font-grid .theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.font = btn.dataset.font;
+        applyAppearance();
+        saveState();
+      });
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ handIds: state.handIds, usedIds: state.usedIds, theme: state.theme, font: state.font }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'daggerheart-hand.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON');
+    });
+    document.getElementById('input-import-json').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.handIds)) state.handIds = data.handIds;
+          if (Array.isArray(data.usedIds)) state.usedIds = data.usedIds;
+          if (data.theme) state.theme = data.theme;
+          if (data.font) state.font = data.font;
+          applyAppearance();
+          saveState();
+          renderHand(true);
+          renderLibrary();
+          showToast('匯入成功 ✦');
+        } catch (err) {
+          showToast('JSON 格式錯誤');
+        }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('btn-reset-used').addEventListener('click', () => {
+      state.usedIds = [];
+      saveState();
+      renderHand(false);
+      showToast('已重置所有卡牌狀態');
+    });
+
+    // 初始化
+    loadState();
+    initFilters();
+    renderHand(true);
+    animateFanDeck();
+    // 註冊 PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
