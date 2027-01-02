@@ -248,6 +248,46 @@
       backdrop-filter: blur(6px);
     }
     .hand-badge strong { color: var(--accent); }
+    .hand-status-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .sort-btn {
+      border: 1px solid var(--gold-dim);
+      background: rgba(12, 20, 34, 0.72);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+    .sort-btn:hover, .sort-btn:active {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .mini-card[draggable="true"] { cursor: grab; }
+    .mini-card.is-dragging { opacity: 0.45; border-style: dashed; border-color: var(--accent); }
+    .mini-card.drag-over { border-color: var(--gold); box-shadow: 0 0 0 2px var(--accent-glow), 0 8px 20px rgba(0, 0, 0, 0.45); transform: translateY(-2px); }
+    .move-btn {
+      flex: 0 0 auto;
+      min-width: 30px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+    }
+    .move-btn:disabled { opacity: 0.3; cursor: default; }
 
     .hand-filter-bar {
       position: relative;
@@ -340,7 +380,7 @@
     }
     .card-status-badge {
       position: absolute;
-      top: 10px;
+      top: 34px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.64rem;
@@ -357,12 +397,94 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 6px;
+      margin: -14px -14px 8px -14px;
+      padding: 6px 14px;
       position: relative;
       z-index: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--cat-bg, rgba(235, 208, 150, 0.18));
+      border-radius: 16px 16px 0 0;
     }
+    .mini-card {
+      overflow: visible;
+      height: auto;
+      min-height: 0;
+    }
+    .mini-card .card-header {
+      margin: -12px -14px 2px -14px;
+      padding: 5px 14px;
+      border-radius: 13px 13px 0 0;
+    }
+    .card-header .card-cat {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--cat-text, #fff);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .card-header .card-rc {
+      background: rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #fff;
+    }
+    /* 不同類別使用不同顏色橫條 */
+    .cat-職業 { --cat-bg: linear-gradient(90deg, rgba(184, 134, 45, 0.92), rgba(120, 82, 20, 0.78)); --cat-text: #fff8e7; }
+    .cat-子職業 { --cat-bg: linear-gradient(90deg, rgba(196, 98, 56, 0.92), rgba(130, 56, 28, 0.78)); --cat-text: #fff1eb; }
+    .cat-種族 { --cat-bg: linear-gradient(90deg, rgba(46, 139, 108, 0.92), rgba(26, 88, 68, 0.78)); --cat-text: #ebfff7; }
+    .cat-社群 { --cat-bg: linear-gradient(90deg, rgba(58, 118, 178, 0.92), rgba(30, 70, 118, 0.78)); --cat-text: #ebf5ff; }
+    .cat-領域卡 { --cat-bg: linear-gradient(90deg, rgba(122, 74, 178, 0.92), rgba(74, 40, 120, 0.78)); --cat-text: #f5ecff; }
+    .cat-野獸形態 { --cat-bg: linear-gradient(90deg, rgba(120, 146, 48, 0.92), rgba(72, 92, 24, 0.78)); --cat-text: #f7ffe5; }
+    .cat-轉變卡 { --cat-bg: linear-gradient(90deg, rgba(168, 48, 72, 0.92), rgba(108, 24, 44, 0.78)); --cat-text: #ffebf0; }
+    .cat-其他 { --cat-bg: linear-gradient(90deg, rgba(96, 108, 128, 0.92), rgba(56, 66, 82, 0.78)); --cat-text: #f0f4f8; }
+
+    /* 領域卡各分類發光次橫條（左右對齊但較短、顏色不與現有類別重複） */
+.domain-subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: auto; /* 配合負邊距撐滿卡片左右 */
+      box-sizing: border-box;
+      margin: -8px -14px 6px -14px; /* 負邊距抵消卡片的左右 padding: 14px，與上方 .card-header 左右切齊 */
+      padding: 4px 14px;
+      border-radius: 0; /* 取消膠囊圓角，改為直角貼合邊緣 */
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--dom-text, #fff);
+      background: var(--dom-bg, linear-gradient(90deg, #334, #223));
+      border: 1px solid var(--dom-border, rgba(255,255,255,0.45));
+      border-left: none;
+      border-right: none;
+      box-shadow: 0 0 10px var(--dom-glow, rgba(255,255,255,0.4)), inset 0 1px 0 rgba(255,255,255,0.3);
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .mini-card .domain-subbar {
+      margin: -2px -14px 4px -14px; /* 列表模式同樣與卡片左右邊緣切齊 */
+      padding: 3px 14px;
+      font-size: 0.62rem;
+    }
+    .domain-subbar .dom-lv {
+      opacity: 0.92;
+      font-weight: 600;
+      font-size: 0.6rem;
+    }
+    /* 十個領域各具獨立色系與發光效果 */
+    .dom-奧術領域 { --dom-bg: linear-gradient(90deg, #0097a7, #006064); --dom-border: #4dd0e1; --dom-glow: rgba(0, 229, 255, 0.65); --dom-text: #e0f7fa; }
+    .dom-利刃領域 { --dom-bg: linear-gradient(90deg, #c62828, #6d1b1b); --dom-border: #ff8a80; --dom-glow: rgba(255, 82, 82, 0.65); --dom-text: #ffebee; }
+    .dom-骸骨領域 { --dom-bg: linear-gradient(90deg, #78909c, #37474f); --dom-border: #eceff1; --dom-glow: rgba(207, 216, 220, 0.65); --dom-text: #ffffff; }
+    .dom-典籍領域 { --dom-bg: linear-gradient(90deg, #283593, #1a237e); --dom-border: #8c9eff; --dom-glow: rgba(83, 109, 254, 0.7); --dom-text: #e8eaf6; }
+    .dom-優雅領域 { --dom-bg: linear-gradient(90deg, #ad1457, #6a0f3b); --dom-border: #ff80ab; --dom-glow: rgba(255, 64, 129, 0.68); --dom-text: #fce4ec; }
+    .dom-午夜領域 { --dom-bg: linear-gradient(90deg, #1b1b3a, #09091a); --dom-border: #7c4dff; --dom-glow: rgba(124, 77, 255, 0.75); --dom-text: #ede7f6; }
+    .dom-賢者領域 { --dom-bg: linear-gradient(90deg, #2e7d32, #1b5e20); --dom-border: #b9f6ca; --dom-glow: rgba(105, 240, 174, 0.62); --dom-text: #e8f5e9; }
+    .dom-輝耀領域 { --dom-bg: linear-gradient(90deg, #f9a825, #c17900); --dom-border: #fff59d; --dom-glow: rgba(255, 238, 88, 0.72); --dom-text: #1c1600; text-shadow: none; }
+    .dom-勇氣領域 { --dom-bg: linear-gradient(90deg, #ef6c00, #a33f00); --dom-border: #ffd180; --dom-glow: rgba(255, 145, 0, 0.68); --dom-text: #fff3e0; }
+    .dom-恐怖領域 { --dom-bg: linear-gradient(90deg, #4a148c, #1a0033); --dom-border: #ea80fc; --dom-glow: rgba(213, 0, 249, 0.72); --dom-text: #f3e5f5; }
     .card-cat {
       font-size: 0.7rem;
       padding: 2px 8px;
@@ -510,6 +632,71 @@
       display: grid;
     }
 
+    /* 手牌區 / 牌庫區 分頁切換 */
+    .hand-subtabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(10, 18, 30, 0.72);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 3px;
+      margin: 0 14px 6px;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+    .subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-family: var(--app-font);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .subtab-btn.active {
+      background: var(--accent);
+      color: #0b1622;
+      font-weight: 700;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .subtab-count {
+      opacity: 0.85;
+      font-size: 0.7rem;
+      margin-left: 3px;
+    }
+    .deck-pool-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 14px calc(92px + var(--safe-bottom));
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-auto-rows: max-content;
+      gap: 12px;
+      align-items: start;
+      align-content: start;
+    }
+    .deck-pool-wrap.active {
+      display: grid;
+    }
+    .pool-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 14px 6px;
+      flex-shrink: 0;
+    }
+    .pool-toolbar.active {
+      display: flex;
+    }
+    .pool-hint {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+
     .empty-state {
       text-align: center;
       padding: 28px 20px;
@@ -595,11 +782,14 @@
 
     .library-grid {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       padding: 12px 14px calc(92px + var(--safe-bottom));
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-auto-rows: max-content;
       gap: 12px;
+      align-items: start;
       align-content: start;
       -webkit-overflow-scrolling: touch;
     }
@@ -616,14 +806,13 @@
     }
     .mini-card:hover { border-color: var(--accent); transform: translateY(-2px); }
     .mini-card-desc {
-      font-size: 0.78rem;
-      line-height: 1.52;
-      color: var(--text-sub);
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      display: block;
+      font-size: 0.8rem;
+      line-height: 1.56;
+      color: #eae6dc;
       white-space: pre-wrap;
+      word-break: break-word;
+      overflow: visible;
     }
     .mini-card-foot { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; }
     .card-act-btn {
@@ -808,7 +997,22 @@
     <section id="view-hand" class="view active">
       <div class="hand-status-bar">
         <div class="hand-badge">目前角色：<strong id="current-char-name">未命名</strong></div>
-        <div class="hand-badge">手牌：<strong id="hand-count">0</strong> 張 · 庫藏：<strong id="total-count">0</strong> 張</div>
+        <div class="hand-status-right">
+          <button class="sort-btn" id="btn-sort-hand" title="依分類順序一鍵排好手牌">⇅ 按分類排序</button>
+          <div class="hand-badge">手牌：<strong id="hand-count">0</strong> 張 · 庫藏：<strong id="total-count">0</strong> 張</div>
+        </div>
+      </div>
+
+      <!-- 手牌 / 牌庫區 分頁 -->
+      <div class="hand-subtabs" id="hand-subtabs">
+        <button class="subtab-btn active" id="tab-active-hand" data-tab="active">✦ 手牌區<span class="subtab-count" id="tab-hand-count">(0)</span></button>
+        <button class="subtab-btn" id="tab-deck-pool" data-tab="pool">📚 卡牌庫區<span class="subtab-count" id="tab-pool-count">(0)</span></button>
+      </div>
+
+      <!-- 牌庫區工具列 -->
+      <div class="pool-toolbar" id="pool-toolbar">
+        <span class="pool-hint">從已加入牌庫的卡牌中，挑選帶入「手牌區」</span>
+        <button class="sort-btn" id="btn-sort-pool" title="依分類順序排好牌庫">⇅ 按分類排序</button>
       </div>
 
       <!-- 手牌分類篩選列 -->
@@ -822,11 +1026,16 @@
       <!-- 列表檢視 -->
       <div class="hand-list-wrap" id="hand-list-wrap"></div>
 
+      <!-- 卡牌庫區檢視 -->
+      <div class="deck-pool-wrap" id="deck-pool-wrap"></div>
+
       <!-- 底部 3D 扇形控制與拉條 -->
       <footer class="fan-controls" id="fan-controls">
         <div class="active-row">
           <div class="active-info" id="active-info">—</div>
           <div class="quick-actions">
+            <button class="q-btn" id="btn-fan-left" title="向左移動此卡">←</button>
+            <button class="q-btn" id="btn-fan-right" title="向右移動此卡">→</button>
             <button class="q-btn" id="btn-fan-detail">詳情</button>
             <button class="q-btn primary" id="btn-fan-tap">標記已用</button>
             <button class="q-btn danger" id="btn-fan-remove">放回</button>
@@ -925,11 +1134,13 @@
 
     let state = {
       charName: '',
-      handIds: [],
+      deckPoolIds: [],    // 角色卡牌庫（從圖鑑加入的卡牌池）
+      handIds: [],        // 目前手牌區（從牌庫挑選出的卡牌）
       usedIds: [],
       theme: 'anemo',
       font: 'kaisei',
       activeView: 'hand', // 'hand' | 'library'
+      handSubTab: 'active', // 'active' (手牌) | 'pool' (牌庫區)
       handMode: 'cover'   // 'cover' (3D 扇形) | 'list'
     };
 
@@ -955,14 +1166,23 @@
           const parsed = JSON.parse(raw);
           state.charName = parsed.charName || '';
           state.handIds = Array.isArray(parsed.handIds) ? parsed.handIds : [];
+          state.deckPoolIds = Array.isArray(parsed.deckPoolIds)
+            ? parsed.deckPoolIds
+            : [...state.handIds];
+          // 確保目前手牌一定也在牌庫中
+          state.handIds.forEach(id => {
+            if (!state.deckPoolIds.includes(id)) state.deckPoolIds.push(id);
+          });
           state.usedIds = Array.isArray(parsed.usedIds) ? parsed.usedIds : [];
           state.theme = parsed.theme || 'anemo';
           state.font = parsed.font || 'kaisei';
         } else {
-          state.handIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+          state.deckPoolIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+          state.handIds = [...state.deckPoolIds];
         }
       } catch (e) {
-        state.handIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+        state.deckPoolIds = ALL_CARDS.slice(0, 6).map(c => c.id);
+        state.handIds = [...state.deckPoolIds];
       }
       applyAppearance();
     }
@@ -970,6 +1190,7 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         charName: state.charName,
+        deckPoolIds: state.deckPoolIds,
         handIds: state.handIds,
         usedIds: state.usedIds,
         theme: state.theme,
@@ -1002,6 +1223,13 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function renderDomainSubbar(card) {
+      if (!card || card.category !== '領域卡' || !card.group) return '';
+      const domClass = 'dom-' + escapeHtml(card.group);
+      const rightText = card.sub ? escapeHtml(card.sub) : (card.meta ? escapeHtml(card.meta) : '');
+      return `<div class="domain-subbar ${domClass}"><span>${escapeHtml(card.group)}</span>${rightText ? `<span class="dom-lv">${rightText}</span>` : ''}</div>`;
     }
 
     function getCardById(id) {
@@ -1087,14 +1315,31 @@
       document.getElementById('total-count').textContent = ALL_CARDS.length;
 
       const listWrap = document.getElementById('hand-list-wrap');
+      const poolWrap = document.getElementById('deck-pool-wrap');
+      const poolToolbar = document.getElementById('pool-toolbar');
       const controls = document.getElementById('fan-controls');
-      const isFan = state.handMode === 'cover';
+      const isPool = state.handSubTab === 'pool';
+      const isFan = !isPool && state.handMode === 'cover';
+
+      document.getElementById('tab-hand-count').textContent = `(${handCards.length})`;
+      document.getElementById('tab-pool-count').textContent = `(${state.deckPoolIds.length})`;
+      document.getElementById('tab-active-hand').classList.toggle('active', !isPool);
+      document.getElementById('tab-deck-pool').classList.toggle('active', isPool);
 
       handFilterBarEl.style.display = isFan ? 'flex' : 'none';
       fanStageEl.style.display = isFan ? 'flex' : 'none';
       controls.style.display = isFan ? 'block' : 'none';
-      listWrap.classList.toggle('active', !isFan);
-      document.getElementById('btn-toggle-hand-mode').textContent = isFan ? '☰ 列表' : '✦ 扇形';
+      listWrap.classList.toggle('active', !isPool && !isFan);
+      poolWrap.classList.toggle('active', isPool);
+      poolToolbar.classList.toggle('active', isPool);
+      document.getElementById('btn-toggle-hand-mode').style.display = isPool ? 'none' : 'inline-flex';
+      document.getElementById('btn-sort-hand').style.display = isPool ? 'none' : 'inline-flex';
+      document.getElementById('btn-toggle-hand-mode').textContent = state.handMode === 'cover' ? '☰ 列表' : '✦ 扇形';
+
+      if (isPool) {
+        renderDeckPool();
+        return;
+      }
 
       renderHandFilterBar(handCards);
 
@@ -1139,10 +1384,11 @@
           el.className = 'fan-card' + (used ? ' is-tapped' : '');
           el.innerHTML = `
             ${used ? '<div class="card-status-badge">已使用 / 橫置</div>' : ''}
-            <div class="card-header">
+            <div class="card-header cat-${escapeHtml(card.category || '其他')}">
               <span class="card-cat">${escapeHtml(card.category)}</span>
               ${card.rc ? `<span class="card-rc">${escapeHtml(card.rc)}</span>` : ''}
             </div>
+            ${renderDomainSubbar(card)}
             <div class="card-title">${escapeHtml(card.name)}</div>
             <div class="card-meta-row">${metaParts.map(m => `<span>${m}</span>`).join(' · ') || '<span>基本卡牌</span>'}</div>
             <div class="card-body">${escapeHtml(card.desc)}</div>
@@ -1157,20 +1403,23 @@
         });
       }
 
-      // 列表檢視渲染
-      listWrap.innerHTML = handCards.map(card => {
+      // 列表檢視渲染（支援拖曳與按鈕調整順序）
+      listWrap.innerHTML = handCards.map((card, idx) => {
         const used = state.usedIds.includes(card.id);
         const metaParts = [card.group, card.sub, card.meta].filter(Boolean).map(escapeHtml);
         return `
-          <article class="mini-card" style="${used ? 'opacity:0.65;' : ''}">
-            <div class="card-header" style="margin-bottom:0;">
+          <article class="mini-card" draggable="true" data-card-id="${card.id}" style="${used ? 'opacity:0.65;' : ''}">
+            <div class="card-header cat-${escapeHtml(card.category || '其他')}">
               <span class="card-cat">${escapeHtml(card.category)}</span>
               ${card.rc ? `<span class="card-rc">${escapeHtml(card.rc)}</span>` : ''}
             </div>
+            ${renderDomainSubbar(card)}
             <div class="card-title" style="font-size:1.05rem;">${escapeHtml(card.name)} ${used ? '<small style="color:#ff9f9d;">(已用)</small>' : ''}</div>
             <div class="card-meta-row" style="margin-bottom:4px;padding-bottom:4px;">${metaParts.join(' · ')}</div>
             <div class="mini-card-desc">${escapeHtml(card.desc)}</div>
             <div class="mini-card-foot">
+              <button class="move-btn" title="前移" onclick="moveHandCard('${card.id}', -1)" ${idx === 0 ? 'disabled' : ''}>←</button>
+              <button class="move-btn" title="後移" onclick="moveHandCard('${card.id}', 1)" ${idx === handCards.length - 1 ? 'disabled' : ''}>→</button>
               <button class="card-act-btn" onclick="openDetail('${card.id}')">詳情</button>
               <button class="card-act-btn primary" onclick="toggleUsed('${card.id}')">${used ? '恢復' : '已用'}</button>
               <button class="card-act-btn danger" onclick="removeFromHand('${card.id}')">移除</button>
@@ -1178,6 +1427,7 @@
           </article>
         `;
       }).join('');
+      bindListDragAndDrop(listWrap);
     }
 
     function animateFanDeck() {
@@ -1306,11 +1556,36 @@
       renderHand(false);
     }
 
+    function addToDeckPool(id) {
+      if (!state.deckPoolIds.includes(id)) {
+        state.deckPoolIds.push(id);
+        saveState();
+        showToast('已加入卡牌庫區 ✦');
+        renderLibrary();
+        renderHand(false);
+      } else {
+        showToast('此卡牌已在牌庫中');
+      }
+    }
+
+    function removeFromDeckPool(id) {
+      state.deckPoolIds = state.deckPoolIds.filter(x => x !== id);
+      state.handIds = state.handIds.filter(x => x !== id);
+      state.usedIds = state.usedIds.filter(x => x !== id);
+      saveState();
+      showToast('已從牌庫移除');
+      renderHand(false);
+      renderLibrary();
+    }
+
     function addToHand(id) {
+      if (!state.deckPoolIds.includes(id)) {
+        state.deckPoolIds.push(id);
+      }
       if (!state.handIds.includes(id)) {
         state.handIds.push(id);
         saveState();
-        showToast('已加入手牌區 ✦');
+        showToast('已從牌庫放入手牌區 ✦');
         renderLibrary();
         renderHand(false);
       } else {
@@ -1322,10 +1597,172 @@
       state.handIds = state.handIds.filter(x => x !== id);
       state.usedIds = state.usedIds.filter(x => x !== id);
       saveState();
-      showToast('已放回牌庫');
+      showToast('已收回卡牌庫區');
       renderHand(false);
       renderLibrary();
     }
+
+    function sortDeckPoolByCategory() {
+      if (state.deckPoolIds.length <= 1) {
+        showToast('牌庫數量不足以排序');
+        return;
+      }
+      const order = ['職業', '子職業', '種族', '社群', '領域卡', '野獸形態', '轉變卡', '其他'];
+      const rank = cat => {
+        const i = order.indexOf(cat || '其他');
+        return i >= 0 ? i : order.length;
+      };
+      state.deckPoolIds.sort((aId, bId) => {
+        const a = getCardById(aId);
+        const b = getCardById(bId);
+        if (!a || !b) return 0;
+        const rDiff = rank(a.category) - rank(b.category);
+        if (rDiff !== 0) return rDiff;
+        const gDiff = (a.group || '').localeCompare(b.group || '', 'zh-Hant');
+        if (gDiff !== 0) return gDiff;
+        return Number(a.id) - Number(b.id);
+      });
+      saveState();
+      renderHand(false);
+      showToast('已按分類排好牌庫 ✦');
+    }
+
+    function renderDeckPool() {
+      const poolWrap = document.getElementById('deck-pool-wrap');
+      const poolCards = state.deckPoolIds.map(getCardById).filter(Boolean);
+      if (!poolCards.length) {
+        poolWrap.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3>卡牌庫區目前是空的</h3>
+          <p>請先到「圖鑑庫」點擊「+ 加入牌庫」，收集你的角色卡牌後，就能在這裡自由挑選帶入手牌！</p>
+          <button class="icon-btn" onclick="switchView('library')">前往圖鑑庫</button>
+        </div>`;
+        return;
+      }
+      poolWrap.innerHTML = poolCards.map(card => {
+        const inHand = state.handIds.includes(card.id);
+        const metaParts = [card.group, card.sub, card.meta].filter(Boolean).map(escapeHtml);
+        return `
+          <article class="mini-card">
+            <div class="card-header cat-${escapeHtml(card.category || '其他')}">
+              <span class="card-cat">${escapeHtml(card.category)}</span>
+              ${card.rc ? `<span class="card-rc">${escapeHtml(card.rc)}</span>` : ''}
+            </div>
+            ${renderDomainSubbar(card)}
+            <div class="card-title" style="font-size:1.05rem;">${escapeHtml(card.name)} ${inHand ? '<small style="color:var(--accent);">· 手牌中</small>' : ''}</div>
+            <div class="card-meta-row" style="margin-bottom:4px;padding-bottom:4px;">${metaParts.join(' · ') || 'Daggerheart'}</div>
+            <div class="mini-card-desc">${escapeHtml(card.desc)}</div>
+            <div class="mini-card-foot">
+              <button class="card-act-btn" onclick="openDetail('${card.id}')">詳情</button>
+              <button class="card-act-btn ${inHand ? '' : 'primary'}" onclick="${inHand ? `removeFromHand('${card.id}')` : `addToHand('${card.id}')`}">
+                ${inHand ? '收回牌庫' : '+ 放入手牌'}
+              </button>
+              <button class="card-act-btn danger" onclick="removeFromDeckPool('${card.id}')">移除</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function sortHandByCategory() {
+      if (state.handIds.length <= 1) {
+        showToast('手牌數量不足以排序');
+        return;
+      }
+      const order = ['職業', '子職業', '種族', '社群', '領域卡', '野獸形態', '轉變卡', '其他'];
+      const rank = cat => {
+        const i = order.indexOf(cat || '其他');
+        return i >= 0 ? i : order.length;
+      };
+      state.handIds.sort((aId, bId) => {
+        const a = getCardById(aId);
+        const b = getCardById(bId);
+        if (!a || !b) return 0;
+        const rDiff = rank(a.category) - rank(b.category);
+        if (rDiff !== 0) return rDiff;
+        const gDiff = (a.group || '').localeCompare(b.group || '', 'zh-Hant');
+        if (gDiff !== 0) return gDiff;
+        return Number(a.id) - Number(b.id);
+      });
+      saveState();
+      targetIndex = 0;
+      currentIndex = 0;
+      renderHand(false);
+      showToast('已按分類順序排好手牌 ✦');
+    }
+
+    function moveHandCard(id, dir) {
+      const idx = state.handIds.indexOf(id);
+      if (idx < 0) return;
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= state.handIds.length) return;
+      const temp = state.handIds[idx];
+      state.handIds[idx] = state.handIds[newIdx];
+      state.handIds[newIdx] = temp;
+      saveState();
+      if (state.handMode === 'cover') {
+        const fIdx = filteredHandCards.findIndex(c => c.id === id);
+        if (fIdx >= 0) {
+          targetIndex = clamp(fIdx + dir, 0, Math.max(0, filteredHandCards.length - 1));
+          currentIndex = targetIndex;
+        }
+      }
+      renderHand(false);
+    }
+
+    let draggingCardId = null;
+    function bindListDragAndDrop(container) {
+      const cards = container.querySelectorAll('.mini-card[draggable="true"]');
+      cards.forEach(cardEl => {
+        cardEl.addEventListener('dragstart', e => {
+          draggingCardId = cardEl.dataset.cardId;
+          cardEl.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggingCardId);
+          }
+        });
+        cardEl.addEventListener('dragend', () => {
+          cardEl.classList.remove('is-dragging');
+          container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+          draggingCardId = null;
+        });
+        cardEl.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (draggingCardId && draggingCardId !== cardEl.dataset.cardId) {
+            cardEl.classList.add('drag-over');
+          }
+        });
+        cardEl.addEventListener('dragleave', () => {
+          cardEl.classList.remove('drag-over');
+        });
+        cardEl.addEventListener('drop', e => {
+          e.preventDefault();
+          cardEl.classList.remove('drag-over');
+          const targetId = cardEl.dataset.cardId;
+          if (!draggingCardId || draggingCardId === targetId) return;
+          const fromIdx = state.handIds.indexOf(draggingCardId);
+          const toIdx = state.handIds.indexOf(targetId);
+          if (fromIdx < 0 || toIdx < 0) return;
+          const [moved] = state.handIds.splice(fromIdx, 1);
+          state.handIds.splice(toIdx, 0, moved);
+          saveState();
+          renderHand(false);
+          showToast('已更新手牌順序');
+        });
+      });
+    }
+
+    document.getElementById('btn-sort-hand').addEventListener('click', sortHandByCategory);
+    document.getElementById('btn-fan-left').addEventListener('click', () => {
+      if (!filteredHandCards.length) return;
+      const idx = Math.round(clamp(targetIndex, 0, filteredHandCards.length - 1));
+      moveHandCard(filteredHandCards[idx].id, -1);
+    });
+    document.getElementById('btn-fan-right').addEventListener('click', () => {
+      if (!filteredHandCards.length) return;
+      const idx = Math.round(clamp(targetIndex, 0, filteredHandCards.length - 1));
+      moveHandCard(filteredHandCards[idx].id, 1);
+    });
 
     /* === 圖鑑庫與篩選 === */
     const CATEGORIES = ['全部', '職業', '子職業', '種族', '社群', '領域卡', '野獸形態', '轉變卡', '其他'];
@@ -1381,21 +1818,23 @@
       document.getElementById('lib-count').textContent = `${filtered.length} 張`;
       const grid = document.getElementById('library-grid');
       grid.innerHTML = filtered.map(c => {
+        const inPool = state.deckPoolIds.includes(c.id);
         const inHand = state.handIds.includes(c.id);
         const metaParts = [c.group, c.sub, c.meta].filter(Boolean).map(escapeHtml);
         return `
           <article class="mini-card">
-            <div class="card-header" style="margin-bottom:0;">
+            <div class="card-header cat-${escapeHtml(c.category || '其他')}">
               <span class="card-cat">${escapeHtml(c.category)}</span>
               ${c.rc ? `<span class="card-rc">${escapeHtml(c.rc)}</span>` : ''}
             </div>
-            <div class="card-title" style="font-size:1.05rem;">${escapeHtml(c.name)}</div>
+            ${renderDomainSubbar(c)}
+            <div class="card-title" style="font-size:1.05rem;">${escapeHtml(c.name)} ${inHand ? '<small style="color:var(--accent);">· 手牌中</small>' : (inPool ? '<small style="color:var(--gold);">· 已入庫</small>' : '')}</div>
             <div class="card-meta-row" style="margin-bottom:4px;padding-bottom:4px;">${metaParts.join(' · ') || 'Daggerheart'}</div>
             <div class="mini-card-desc">${escapeHtml(c.desc)}</div>
             <div class="mini-card-foot">
               <button class="card-act-btn" onclick="openDetail('${c.id}')">詳情</button>
-              <button class="card-act-btn ${inHand ? 'danger' : 'primary'}" onclick="${inHand ? `removeFromHand('${c.id}')` : `addToHand('${c.id}')`}">
-                ${inHand ? '移除手牌' : '+ 加入手牌'}
+              <button class="card-act-btn ${inPool ? 'danger' : 'primary'}" onclick="${inPool ? `removeFromDeckPool('${c.id}')` : `addToDeckPool('${c.id}')`}">
+                ${inPool ? '移出牌庫' : '+ 加入牌庫'}
               </button>
             </div>
           </article>
@@ -1419,8 +1858,11 @@
         </div>
         <div style="font-size:0.9rem;line-height:1.75;white-space:pre-wrap;color:#f4f1ea;margin-bottom:16px;">${escapeHtml(c.desc)}</div>
         <div style="display:flex;gap:8px;">
-          <button class="card-act-btn ${inHand ? 'danger' : 'primary'}" onclick="${inHand ? `removeFromHand('${c.id}')` : `addToHand('${c.id}')`};closeDetail();">
-            ${inHand ? '放回牌庫' : '+ 加入手牌區'}
+          <button class="card-act-btn ${state.deckPoolIds.includes(c.id) ? 'danger' : ''}" onclick="${state.deckPoolIds.includes(c.id) ? `removeFromDeckPool('${c.id}')` : `addToDeckPool('${c.id}')`};closeDetail();">
+            ${state.deckPoolIds.includes(c.id) ? '移出牌庫' : '+ 加入牌庫'}
+          </button>
+          <button class="card-act-btn ${inHand ? '' : 'primary'}" onclick="${inHand ? `removeFromHand('${c.id}')` : `addToHand('${c.id}')`};closeDetail();">
+            ${inHand ? '收回牌庫' : '+ 放入手牌區'}
           </button>
         </div>
       `;
@@ -1448,6 +1890,15 @@
       state.handMode = state.handMode === 'cover' ? 'list' : 'cover';
       renderHand(false);
     });
+    document.getElementById('tab-active-hand').addEventListener('click', () => {
+      state.handSubTab = 'active';
+      renderHand(false);
+    });
+    document.getElementById('tab-deck-pool').addEventListener('click', () => {
+      state.handSubTab = 'pool';
+      renderHand(false);
+    });
+    document.getElementById('btn-sort-pool').addEventListener('click', sortDeckPoolByCategory);
 
     document.getElementById('search-input').addEventListener('input', renderLibrary);
     document.getElementById('group-filter').addEventListener('change', renderLibrary);
@@ -1482,7 +1933,7 @@
     });
 
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ handIds: state.handIds, usedIds: state.usedIds, theme: state.theme, font: state.font }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ deckPoolIds: state.deckPoolIds, handIds: state.handIds, usedIds: state.usedIds, theme: state.theme, font: state.font }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1498,7 +1949,9 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
+          if (Array.isArray(data.deckPoolIds)) state.deckPoolIds = data.deckPoolIds;
           if (Array.isArray(data.handIds)) state.handIds = data.handIds;
+          if (!Array.isArray(data.deckPoolIds)) state.deckPoolIds = [...state.handIds];
           if (Array.isArray(data.usedIds)) state.usedIds = data.usedIds;
           if (data.theme) state.theme = data.theme;
           if (data.font) state.font = data.font;
@@ -1558,6 +2011,7 @@
 
       const record = {
         name,
+        deckPoolIds: [...state.deckPoolIds],
         handIds: [...state.handIds],
         usedIds: [...state.usedIds],
         updatedAt
@@ -1611,6 +2065,7 @@
       if (!target) return;
       state.charName = target.name;
       state.handIds = Array.isArray(target.handIds) ? [...target.handIds] : [];
+      state.deckPoolIds = Array.isArray(target.deckPoolIds) ? [...target.deckPoolIds] : [...state.handIds];
       state.usedIds = Array.isArray(target.usedIds) ? [...target.usedIds] : [];
       saveState();
       renderHand(true);
@@ -1641,6 +2096,7 @@
     loadState();
     initFilters();
     renderHand(true);
+    renderLibrary();
     animateFanDeck();
     // 註冊 Service Worker（讓手機 Chrome 允許安裝為 App）
     if ('serviceWorker' in navigator) {
